@@ -33,6 +33,7 @@
   .marca .logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:44px;letter-spacing:.06em;line-height:1}
   .marca .logo span{color:var(--ouro)}
   .marca .sub{letter-spacing:.35em;font-size:12px;margin-top:6px;opacity:.85}
+  .marca .logo-img{width:min(300px,78vw);height:auto;display:block;margin:0 auto 18px}
   .marca .linha{width:56px;height:2px;background:var(--ouro);margin:18px auto 14px}
   .marca .titulo{font-size:15px;opacity:.9}
   .cartao-login{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;max-width:420px;width:100%;margin:0 auto;backdrop-filter:blur(6px)}
@@ -107,6 +108,12 @@
   .btn-sec{background:var(--areia);color:var(--tinta)}
   .btn-verde{background:var(--verde);color:#fff}
   .btn-verm{background:var(--verm);color:#fff}
+  .passo{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 4px}
+  .passo button{width:44px;height:44px;border-radius:50%;background:var(--areia);font-size:22px;font-weight:700;color:var(--verde)}
+  .passo button[disabled]{opacity:.35}
+  .passo b{font-size:28px;min-width:40px;text-align:center}
+  .nota{font-size:12.5px;color:var(--ouro2);margin-top:8px;font-weight:600}
+  .ingressos{font-size:12px;opacity:.8;margin:-8px 0 12px}
   .regras{font-size:12.5px;color:var(--cinza);text-align:center;padding:18px 10px 6px;line-height:1.5}
   .carregando{text-align:center;padding:60px 0;color:var(--cinza)}
   @media(min-width:700px){main,.filtros{max-width:720px;margin:0 auto}header .wrap{max-width:720px;margin:0 auto}}
@@ -117,9 +124,7 @@
 <!-- ================= LOGIN ================= -->
 <section id="login">
   <div class="marca">
-    <div class="logo">MAR<span>’</span>D</div>
-    <div class="sub">P A R A T Y</div>
-    <div class="linha"></div>
+    <img class="logo-img" src="logo.png" alt="Réveillon Mar'D Paraty 2027">
     <div class="titulo" id="subtitulo">Arena de Esportes &amp; Wellness</div>
   </div>
   <form class="cartao-login" id="formLogin" autocomplete="on">
@@ -138,7 +143,7 @@
   <header>
     <div class="wrap">
       <div class="topo">
-        <div class="logo">MAR<span>’</span>D <small style="font-size:13px;letter-spacing:.2em;font-family:Inter;font-weight:500;opacity:.8">ARENA</small></div>
+        <div class="logo"><img src="logo-header.png" alt="Mar'D Paraty" style="height:34px;width:auto;display:block"></div>
         <button class="sair" id="btnSair">Sair</button>
       </div>
       <div class="ola" id="ola"></div>
@@ -182,15 +187,22 @@
     NAO_HABILITADO: "Não encontramos esse e-mail na lista de participantes. Use o mesmo e-mail da compra do ingresso.",
     SESSAO_EXPIRADA: "Sua sessão expirou. Entre de novo.",
     LOTADA: "Essa aula acabou de lotar.",
+    SEM_DIREITO_DIA: "Seu ingresso não dá acesso às aulas desse dia.",
+    ACIMA_DO_DIREITO: "Você escolheu mais pessoas do que seus ingressos permitem para esse dia.",
+    LUGARES_INVALIDOS: "Escolha para quantas pessoas é a reserva.",
     JA_RESERVADO: "Você já está nessa aula.",
-    CONFLITO_HORARIO: "Você já tem outra aula nesse mesmo horário.",
+    CONFLITO_HORARIO: "Já existe uma aula agendada por você nesse horário. Para trocar, cancele a outra primeiro.",
+    VAGAS_INSUFICIENTES: "Não há vagas suficientes para essa quantidade de pessoas.",
     LIMITE_DIA: "Você atingiu o limite de aulas para esse dia.",
     LIMITE_TOTAL: "Você atingiu o limite de aulas do evento.",
     RESERVAS_ENCERRADAS: "As reservas para essa aula já foram encerradas.",
     CANCELAMENTO_ENCERRADO: "O prazo para cancelar essa aula já passou.",
     AULA_NAO_ENCONTRADA: "Essa aula não está mais disponível."
   };
-  const msgErro = e => { const m = (e && e.message) || ""; for (const k in ERROS) if (m.includes(k)) return ERROS[k];
+  const msgErro = e => { const m = (e && e.message) || "";
+                         if (m.includes("CONFLITO_HORARIO|")) return `Você já tem ${m.split("|")[1]} agendada nesse horário. Para trocar, cancele essa reserva primeiro.`;
+                         if (m.includes("VAGAS_INSUFICIENTES|")) { const n = m.split("|")[1]; return n === "1" ? "Só resta 1 vaga nessa aula." : `Só restam ${n} vagas nessa aula.`; }
+                         for (const k in ERROS) if (m.includes(k)) return ERROS[k];
                          return "Não foi possível concluir agora. Verifique sua internet e tente de novo."; };
 
   let token = null, dados = null, diaSel = null, catSel = "Todas", aba = "agenda", ocupado = false;
@@ -213,10 +225,11 @@
   let tt;
   function toast(t, tipo) { const x = $("#toast"); x.textContent = t; x.className = "toast show " + (tipo || "");
     clearTimeout(tt); tt = setTimeout(() => x.className = "toast", 3200); }
-  function modal(titulo, linhas, botoes) {
+  function modal(titulo, linhas, botoes, extra) {
     const f = $("#folha"); f.replaceChildren();
     f.appendChild(el("h4", "serif", titulo));
     linhas.forEach(l => f.appendChild(el("p", null, l)));
+    if (extra) f.appendChild(extra);
     const b = el("div", "botoes");
     botoes.forEach(([txt, cls, fn]) => { const bt = el("button", "btn " + cls, txt);
       bt.onclick = async () => { if (fn) { bt.disabled = true; await fn(); } fecharModal(); }; b.appendChild(bt); });
@@ -264,11 +277,13 @@
     if (!dados) return;
     const nome = (dados.nome || "").split(" ")[0];
     $("#ola").textContent = nome ? `Olá, ${nome}! Escolha suas aulas.` : "Escolha suas aulas.";
+    let ing = $("#ingressosTxt"); if (!ing) { ing = el("div", "ingressos"); ing.id = "ingressosTxt"; $("#ola").after(ing); }
+    ing.textContent = (dados.ingressos || []).map(i => `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
     const av = $("#avisoBox"); av.replaceChildren();
     if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
 
     const aulas = dados.aulas;
-    const minhas = aulas.filter(a => a.minha);
+    const minhas = aulas.filter(a => a.meus_lugares > 0);
     const q = $("#qtdMinhas"); q.textContent = minhas.length; q.style.display = minhas.length ? "inline" : "none";
 
     // dias
@@ -312,7 +327,7 @@
     if (c.cancelar_ate_min) r.push(`Cancelamentos até ${tempo(c.cancelar_ate_min)} antes da aula.`);
     if (c.max_por_dia) r.push(`Até ${c.max_por_dia} aula(s) por dia.`);
     if (c.max_total) r.push(`Até ${c.max_total} aula(s) no evento.`);
-    r.push("Chegue 10 minutos antes. Sua vaga é pessoal.");
+    r.push("Não é possível ter duas aulas no mesmo horário. Chegue 10 minutos antes.");
     $("#regras").textContent = r.join(" ");
   }
   const tempo = m => m % 60 === 0 ? (m / 60 === 1 ? "1 hora" : m / 60 + " horas") : m + " min";
@@ -336,7 +351,9 @@
     if (a.instrutor) det.push("Com " + a.instrutor);
     if (det.length) c.appendChild(el("div", "det", det.join(" · ")));
     if (a.observacao) c.appendChild(el("div", "det", a.observacao));
-    if (a.minha) c.appendChild(el("span", "selo", "✓ Você está inscrito"));
+    if (a.meus_lugares > 0) c.appendChild(el("span", "selo", a.meus_lugares > 1 ? `✓ Reservado para ${a.meus_lugares} pessoas` : "✓ Você está inscrito"));
+    const conflito = !a.meus_lugares && conflitoCom(a);
+    if (conflito && !encerrada && livres > 0) c.appendChild(el("div", "nota", `⚠️ Horário ocupado: você já tem ${conflito.atividade} às ${hora(conflito.inicio)}.`));
 
     const rod = el("div", "rodape"); const vg = el("div", "vagas");
     const tx = el("div", "txt");
@@ -347,28 +364,50 @@
     vg.appendChild(tx); vg.appendChild(br); rod.appendChild(vg);
 
     let bt;
-    if (a.minha) {
+    if (a.meus_lugares > 0) {
       bt = el("button", "btn acao " + (podeCancelar ? "cancelar" : "off"), podeCancelar ? "Cancelar" : "Confirmado");
-      if (podeCancelar) bt.onclick = () => modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, "Sua vaga vai ser liberada para outra pessoa."],
+      if (podeCancelar) bt.onclick = () => modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, a.meus_lugares > 1 ? `As ${a.meus_lugares} vagas da sua reserva vão ser liberadas.` : "Sua vaga vai ser liberada para outra pessoa."],
         [["Voltar", "btn-sec"], ["Cancelar aula", "btn-verm", () => acao("cancelar", a)]]);
       else bt.disabled = true;
     } else if (encerrada) { bt = el("button", "btn acao off", "Encerrada"); bt.disabled = true; }
     else if (livres === 0) { bt = el("button", "btn acao off", "Lotada"); bt.disabled = true; }
+    else if (conflito) {
+      bt = el("button", "btn acao off", "Reservar");
+      bt.onclick = () => modal("Horário ocupado", [`Você já tem ${conflito.atividade} agendada das ${hora(conflito.inicio)} às ${hora(fim(conflito))}.`, "Não é possível agendar duas aulas no mesmo horário. Se quiser trocar, cancele a outra reserva primeiro."],
+        [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]);
+    }
     else {
       bt = el("button", "btn acao reservar", "Reservar");
-      bt.onclick = () => modal("Confirmar reserva", [`${a.atividade}`, `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" })}, das ${hora(a.inicio)} às ${hora(fim(a))}`, a.local ? "📍 " + a.local : ""].filter(Boolean),
-        [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => acao("reservar", a)]]);
+      const max = Math.max(1, Math.min(a.direito || 1, livres));
+      bt.onclick = () => {
+        let qtd = 1, extra = null;
+        if (max > 1) {
+          extra = el("div");
+          extra.appendChild(el("p", null, `Para quantas pessoas? Seus ingressos permitem até ${Math.min(a.direito, max)} nesta aula.`));
+          const passo = el("div", "passo"); const menos = el("button", null, "−"), mais = el("button", null, "+"), n = el("b", null, "1");
+          const upd = () => { n.textContent = qtd; menos.disabled = qtd <= 1; mais.disabled = qtd >= max; };
+          menos.onclick = () => { if (qtd > 1) qtd--; upd(); }; mais.onclick = () => { if (qtd < max) qtd++; upd(); };
+          passo.appendChild(menos); passo.appendChild(n); passo.appendChild(mais); extra.appendChild(passo); upd();
+        }
+        modal("Confirmar reserva", [`${a.atividade}`, `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" })}, das ${hora(a.inicio)} às ${hora(fim(a))}`, a.local ? "📍 " + a.local : ""].filter(Boolean),
+          [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => acao("reservar", a, qtd)]], extra);
+      };
     }
     rod.appendChild(bt); c.appendChild(rod);
     return c;
   }
 
-  async function acao(tipo, a) {
+  function conflitoCom(a) {
+    const i1 = new Date(a.inicio).getTime(), f1 = i1 + a.duracao_min * 60000;
+    return dados.aulas.find(o => o.meus_lugares > 0 && o.id !== a.id && new Date(o.inicio).getTime() < f1 && i1 < new Date(o.inicio).getTime() + o.duracao_min * 60000);
+  }
+  async function acao(tipo, a, qtd) {
     if (ocupado) return; ocupado = true;
-    const { error } = await sb.rpc(tipo, { p_token: token, p_aula: a.id });
+    const args = { p_token: token, p_aula: a.id }; if (tipo === "reservar") args.p_lugares = qtd || 1;
+    const { error } = await sb.rpc(tipo, args);
     ocupado = false;
     if (error) toast(msgErro(error), "erro");
-    else toast(tipo === "reservar" ? "Reserva confirmada! 🎉" : "Reserva cancelada.", "ok");
+    else toast(tipo === "reservar" ? (qtd > 1 ? `Reserva confirmada para ${qtd} pessoas! 🎉` : "Reserva confirmada! 🎉") : "Reserva cancelada.", "ok");
     await carregar(true);
   }
 

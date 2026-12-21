@@ -57,6 +57,7 @@
 <body>
 
 <div id="login">
+  <div style="background:#0E3B36;border-radius:12px;padding:16px;margin:-6px -6px 16px;text-align:center"><img src="logo-header.png" alt="Mar'D Paraty" style="height:46px"></div>
   <h1>Painel da equipe</h1>
   <div class="muted" style="margin-bottom:16px">Mar'D Paraty · Agenda da Arena</div>
   <div class="msg" id="loginMsg"></div>
@@ -69,7 +70,7 @@
 
 <div id="painel" class="hide">
   <header>
-    <div class="logo">MAR<span>’</span>D <small style="font-family:Inter;font-size:12px;letter-spacing:.2em">PAINEL</small></div>
+    <div class="logo" style="display:flex;align-items:center;gap:10px"><img src="logo-header.png" alt="Mar'D Paraty" style="height:30px"><small style="font-family:Inter;font-size:11px;letter-spacing:.2em;opacity:.8">PAINEL</small></div>
     <nav>
       <button data-t="aulas" class="on">Aulas e inscritos</button>
       <button data-t="hab">Participantes</button>
@@ -136,9 +137,10 @@
   <div class="wrap hide" id="t-hab">
     <div class="card">
       <h2>Importar participantes habilitados</h2>
-      <p class="muted" style="margin-top:-6px">Cole as colunas da planilha (exportada da Ingresse). Precisa ter o <b>e-mail</b>; nome e tipo de ingresso são opcionais.
-        Pode colar com ou sem a linha de títulos. Quem já existir é atualizado.</p>
-      <textarea id="hCola" rows="7" placeholder="Nome&#9;E-mail&#9;Ingresso&#10;Ana Souza&#9;ana@email.com&#9;Passaporte"></textarea>
+      <p class="muted" style="margin-top:-6px">Cole as colunas da planilha exportada da Ingresse (com a linha de títulos). Precisa ter <b>e-mail</b> e <b>tipo de ingresso</b>; nome e quantidade são opcionais.
+        Cada linha conta como 1 ingresso (ou a quantidade, se houver a coluna). Só entram ingressos com <b>"Passaporte"</b> ou <b>"Mini"</b> no nome; os demais são ignorados.
+        Reimportar a lista atualizada substitui as quantidades de quem estiver nela.</p>
+      <textarea id="hCola" rows="7" placeholder="Nome&#9;E-mail&#9;Ingresso&#10;Ana Souza&#9;ana@email.com&#9;Passaporte&#10;Ana Souza&#9;ana@email.com&#9;Passaporte&#10;Bruno Lima&#9;bruno@email.com&#9;Mini pacote"></textarea>
       <div class="row" style="margin-top:10px">
         <button class="p" id="btImport">Importar</button>
         <span class="msg" id="hMsg" style="margin:0"></span>
@@ -148,10 +150,12 @@
       <div class="row" style="justify-content:space-between">
         <h2 style="margin:0">Participantes (<span id="hTot">0</span>)</h2>
         <div class="row"><input id="hBusca" placeholder="Buscar nome ou e-mail" style="width:240px">
-          <input id="hNovoEmail" placeholder="adicionar e-mail" style="width:200px"><input id="hNovoNome" placeholder="nome" style="width:160px">
+          <input id="hNovoEmail" placeholder="adicionar e-mail" style="width:190px"><input id="hNovoNome" placeholder="nome" style="width:140px">
+          <select id="hNovoTipo" style="width:130px"><option>Passaporte</option><option>Mini pacote</option></select>
+          <input id="hNovoQtd" type="number" min="1" value="1" style="width:64px" title="quantidade">
           <button class="s mini" id="btAddHab">Adicionar</button></div>
       </div>
-      <table style="margin-top:10px"><thead><tr><th>Nome</th><th>E-mail</th><th>Ingresso</th><th>Reservas</th><th>Acesso</th><th></th></tr></thead><tbody id="hLista"></tbody></table>
+      <table style="margin-top:10px"><thead><tr><th>Nome</th><th>E-mail</th><th>Passaportes</th><th>Mini pacotes</th><th>Reservas</th><th>Acesso</th><th></th></tr></thead><tbody id="hLista"></tbody></table>
       <div class="muted" id="hMais" style="margin-top:8px"></div>
     </div>
   </div>
@@ -277,7 +281,7 @@
   }
   async function inscritos(a, td) {
     const box = el("div", "insc", "Carregando…"); td.appendChild(box);
-    const { data, error } = await sb.from("reservas").select("id,presente,criada_em,email,habilitados(nome)").eq("aula_id", a.id).order("criada_em");
+    const { data, error } = await sb.from("reservas").select("id,presente,criada_em,email,lugares,habilitados(nome)").eq("aula_id", a.id).order("criada_em");
     box.replaceChildren();
     if (error) { box.textContent = erroTxt(error); return; }
     if (!data.length) { box.appendChild(el("span", "muted", "Ninguém inscrito ainda.")); return; }
@@ -287,6 +291,7 @@
       tr.appendChild(el("td", "muted", String(i + 1)));
       tr.appendChild(el("td", null, (r.habilitados && r.habilitados.nome) || "—"));
       tr.appendChild(el("td", "muted", r.email));
+      tr.appendChild(el("td", null, r.lugares > 1 ? `${r.lugares} pessoas` : "1 pessoa"));
       const tdp = el("td"); const lb = el("label"); lb.style.cssText = "display:flex;gap:6px;align-items:center;margin:0;color:var(--tinta)";
       const cb = el("input"); cb.type = "checkbox"; cb.style.width = "auto"; cb.checked = r.presente;
       cb.onchange = async () => { const { error } = await sb.from("reservas").update({ presente: cb.checked }).eq("id", r.id); if (error) { alert(erroTxt(error)); cb.checked = !cb.checked; } };
@@ -297,12 +302,13 @@
     });
     const bAdd = el("div", "row"); bAdd.style.marginTop = "8px";
     const inp = el("input"); inp.placeholder = "e-mail do participante"; inp.style.width = "240px";
+    const nq = el("input"); nq.type = "number"; nq.min = "1"; nq.value = "1"; nq.style.width = "70px"; nq.title = "pessoas";
     const ba = el("button", "s mini", "Incluir na aula");
     ba.onclick = async () => { const em = inp.value.trim().toLowerCase(); if (!em) return;
-      const { error } = await sb.from("reservas").insert({ aula_id: a.id, email: em });
+      const { error } = await sb.from("reservas").insert({ aula_id: a.id, email: em, lugares: Math.max(1, +nq.value || 1) });
       if (error) alert(error.code === "23503" ? "Esse e-mail não está na lista de participantes." : error.code === "23505" ? "Já está inscrito." : erroTxt(error));
       carregarAulas(); };
-    bAdd.appendChild(inp); bAdd.appendChild(ba);
+    bAdd.appendChild(inp); bAdd.appendChild(nq); bAdd.appendChild(document.createTextNode("pessoa(s)")); bAdd.appendChild(ba);
     box.appendChild(t); box.appendChild(bAdd);
   }
 
@@ -345,23 +351,25 @@
 
   // ---------- EXPORTAR ----------
   $("#btExport").onclick = async () => {
-    const { data, error } = await buscarTudo(() => sb.from("reservas").select("id,presente,criada_em,email,habilitados(nome,ingresso),aulas(atividade,categoria,inicio,local)").order("id"));
+    const { data, error } = await buscarTudo(() => sb.from("reservas").select("id,presente,criada_em,email,lugares,habilitados(nome),aulas(atividade,categoria,inicio,local)").order("id"));
     if (error) return alert(erroTxt(error));
     data.sort((a, b) => (a.aulas.inicio + a.aulas.atividade).localeCompare(b.aulas.inicio + b.aulas.atividade));
     const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const linhas = [["Data", "Hora", "Atividade", "Categoria", "Local", "Nome", "E-mail", "Ingresso", "Presente", "Reservado em"].map(q).join(";")];
+    const linhas = [["Data", "Hora", "Atividade", "Categoria", "Local", "Nome", "E-mail", "Pessoas", "Presente", "Reservado em"].map(q).join(";")];
     data.forEach(r => linhas.push([fmt(r.aulas.inicio, { day: "2-digit", month: "2-digit", year: "numeric" }), hm(r.aulas.inicio), r.aulas.atividade, r.aulas.categoria, r.aulas.local,
-      r.habilitados && r.habilitados.nome, r.email, r.habilitados && r.habilitados.ingresso, r.presente ? "Sim" : "Não", fmt(r.criada_em, { dateStyle: "short", timeStyle: "short" })].map(q).join(";")));
+      r.habilitados && r.habilitados.nome, r.email, r.lugares, r.presente ? "Sim" : "Não", fmt(r.criada_em, { dateStyle: "short", timeStyle: "short" })].map(q).join(";")));
     const blob = new Blob(["\ufeff" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = el("a"); a.href = URL.createObjectURL(blob); a.download = "reservas-mard-paraty.csv"; a.click();
   };
 
   // ---------- PARTICIPANTES ----------
-  let habs = [], contagem = {};
+  let habs = [], contagem = {}, ingr = {};
   async function carregarHab() {
     const { data: all, error } = await buscarTudo(() => sb.from("habilitados").select("*").order("nome", { nullsFirst: false }).order("email"));
     if (error) { $("#hLista").replaceChildren(); $("#hMais").textContent = erroTxt(error); return; }
-    habs = all; contagem = {};
+    habs = all; contagem = {}; ingr = {};
+    const { data: ig } = await buscarTudo(() => sb.from("ingressos").select("email,tipo,qtd").order("email").order("tipo"));
+    (ig || []).forEach(i => { (ingr[i.email] = ingr[i.email] || {})[i.tipo] = i.qtd; });
     const { data: rs } = await buscarTudo(() => sb.from("reservas").select("id,email").order("id"));
     (rs || []).forEach(r => contagem[r.email] = (contagem[r.email] || 0) + 1);
     renderHab();
@@ -373,7 +381,9 @@
     const tb = $("#hLista"); tb.replaceChildren();
     f.slice(0, 300).forEach(h => {
       const tr = el("tr", h.ativo ? "" : "inativa");
-      tr.appendChild(el("td", null, h.nome || "—")); tr.appendChild(el("td", null, h.email)); tr.appendChild(el("td", "muted", h.ingresso || ""));
+      tr.appendChild(el("td", null, h.nome || "—")); tr.appendChild(el("td", null, h.email));
+      const ii = ingr[h.email] || {};
+      tr.appendChild(el("td", null, String(ii["Passaporte"] || 0))); tr.appendChild(el("td", null, String(ii["Mini pacote"] || 0)));
       tr.appendChild(el("td", null, String(contagem[h.email] || 0)));
       tr.appendChild(el("td", null, h.ativo ? "Liberado" : "Bloqueado"));
       const td = el("td"); const bt = el("button", h.ativo ? "d mini" : "s mini", h.ativo ? "Bloquear" : "Liberar");
@@ -386,28 +396,36 @@
   $("#btAddHab").onclick = async () => {
     const email = $("#hNovoEmail").value.trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(email)) return alert("E-mail inválido.");
     const { error } = await sb.from("habilitados").upsert({ email, nome: $("#hNovoNome").value.trim() || null, ativo: true });
-    if (error) return alert(erroTxt(error)); $("#hNovoEmail").value = ""; $("#hNovoNome").value = ""; carregarHab();
+    if (error) return alert(erroTxt(error));
+    const { error: e2 } = await sb.from("ingressos").upsert({ email, tipo: $("#hNovoTipo").value, qtd: Math.max(1, +$("#hNovoQtd").value || 1) }, { onConflict: "email,tipo" });
+    if (e2) return alert(erroTxt(e2)); $("#hNovoEmail").value = ""; $("#hNovoNome").value = ""; carregarHab();
   };
+  const tipoDe = t => { t = (t || "").toLowerCase(); if (t.includes("passaporte")) return "Passaporte"; if (t.includes("mini")) return "Mini pacote"; return null; };
   $("#btImport").onclick = async () => {
     const txt = $("#hCola").value.trim(); if (!txt) return;
     const linhas = txt.split(/\r?\n/).filter(l => l.trim());
     const sep = linhas[0].includes("\t") ? "\t" : linhas[0].includes(";") ? ";" : ",";
     const cel = l => l.split(sep).map(c => c.trim().replace(/^"|"$/g, ""));
-    let cab = cel(linhas[0]).map(c => c.toLowerCase());
-    let iE = cab.findIndex(c => /e-?mail/.test(c)), iN = cab.findIndex(c => /nome|name|comprador|participante/.test(c)), iI = cab.findIndex(c => /ingresso|tipo|lote|setor|ticket/.test(c));
-    let ini = 1;
-    if (iE < 0) { ini = 0; const amostra = cel(linhas[0]); iE = amostra.findIndex(c => /@/.test(c)); iN = amostra.findIndex((c, i) => i !== iE && c && !/@/.test(c)); iI = -1; }
-    if (iE < 0) return msg("#hMsg", "Não encontrei a coluna de e-mail.", "erro");
-    const mapa = new Map(); let inval = 0;
-    linhas.slice(ini).forEach(l => { const c = cel(l); const email = (c[iE] || "").toLowerCase().trim();
+    const cab = cel(linhas[0]).map(c => c.toLowerCase());
+    const iE = cab.findIndex(c => /e-?mail/.test(c));
+    const iN = cab.findIndex(c => /nome|name|comprador|participante|titular/.test(c));
+    const iT = cab.findIndex(c => /ingresso|tipo|lote|setor|ticket|categoria|produto/.test(c));
+    const iQ = cab.findIndex(c => /^(qtd|qtde|quantidade|qty)/.test(c));
+    if (iE < 0 || iT < 0) return msg("#hMsg", "Não encontrei as colunas de e-mail e de tipo de ingresso. Cole a planilha com a linha de títulos.", "erro");
+    const pessoas = new Map(), qtds = new Map(); let inval = 0; const ignorados = {};
+    linhas.slice(1).forEach(l => { const c = cel(l); const email = (c[iE] || "").toLowerCase().trim();
       if (!/^\S+@\S+\.\S+$/.test(email)) { inval++; return; }
-      mapa.set(email, { email, nome: iN >= 0 ? (c[iN] || null) : null, ingresso: iI >= 0 ? (c[iI] || null) : null, ativo: true }); });
-    const regs = [...mapa.values()];
-    for (let i = 0; i < regs.length; i += 500) {
-      const { error } = await sb.from("habilitados").upsert(regs.slice(i, i + 500), { onConflict: "email" });
-      if (error) return msg("#hMsg", "Erro: " + erroTxt(error), "erro");
-    }
-    msg("#hMsg", `${regs.length} participante(s) importado(s)` + (inval ? `, ${inval} linha(s) sem e-mail válido ignorada(s).` : "."), "ok");
+      const tipo = tipoDe(c[iT]); if (!tipo) { const k = c[iT] || "(vazio)"; ignorados[k] = (ignorados[k] || 0) + 1; return; }
+      const q = iQ >= 0 ? Math.max(1, parseInt(c[iQ]) || 1) : 1;
+      if (!pessoas.has(email) || (!pessoas.get(email).nome && iN >= 0 && c[iN])) pessoas.set(email, { email, nome: iN >= 0 ? (c[iN] || null) : null, ativo: true });
+      const k = email + "|" + tipo; qtds.set(k, (qtds.get(k) || 0) + q); });
+    const regs = [...pessoas.values()];
+    const ings = [...qtds.entries()].map(([k, qtd]) => { const [email, tipo] = k.split("|"); return { email, tipo, qtd }; });
+    for (let i = 0; i < regs.length; i += 500) { const { error } = await sb.from("habilitados").upsert(regs.slice(i, i + 500), { onConflict: "email" }); if (error) return msg("#hMsg", "Erro: " + erroTxt(error), "erro"); }
+    for (let i = 0; i < ings.length; i += 500) { const { error } = await sb.from("ingressos").upsert(ings.slice(i, i + 500), { onConflict: "email,tipo" }); if (error) return msg("#hMsg", "Erro: " + erroTxt(error), "erro"); }
+    const tot = t => ings.filter(x => x.tipo === t).reduce((s, x) => s + x.qtd, 0);
+    const ign = Object.entries(ignorados).map(([k, v]) => `${k} (${v})`).join(", ");
+    msg("#hMsg", `${regs.length} e-mail(s) importado(s): ${tot("Passaporte")} passaporte(s) e ${tot("Mini pacote")} mini pacote(s).` + (ign ? ` Ignorados por não darem acesso às aulas: ${ign}.` : "") + (inval ? ` ${inval} linha(s) sem e-mail válido.` : ""), "ok");
     $("#hCola").value = ""; carregarHab();
   };
 
