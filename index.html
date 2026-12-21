@@ -47,6 +47,10 @@
   .abas-login{display:flex;background:rgba(0,0,0,.18);border-radius:12px;padding:4px;margin-bottom:16px}
   .abas-login button{flex:1;background:transparent;color:#fff;opacity:.75;padding:10px 6px;border-radius:9px;font-weight:600;font-size:14px}
   .abas-login button.on{background:rgba(255,255,255,.16);opacity:1}
+  .info-ing{background:rgba(194,155,87,.18);border:1px solid rgba(194,155,87,.45);border-radius:12px;padding:12px;font-size:14px;line-height:1.45;margin-bottom:14px}
+  .bloco{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;margin-top:4px}
+  .bloco h5{margin:0 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ouro)}
+  .bloco .opc{font-size:11.5px;opacity:.75;font-weight:400}
   .dica{font-size:12.5px;opacity:.85;line-height:1.45;margin:-2px 0 14px}
   .pessoas{margin:12px 0 4px;display:flex;flex-direction:column;gap:8px}
   .pessoa{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--areia2);border-radius:12px;cursor:pointer}
@@ -152,14 +156,20 @@
       <button class="btn btn-ouro" type="submit">Entrar</button>
     </form>
     <form id="formCadastro" autocomplete="on" style="display:none">
-      <div class="campo"><label for="cNome">Nome completo</label>
-        <input id="cNome" autocomplete="name" placeholder="Nome e sobrenome" required></div>
-      <div class="campo"><label for="cTel">Telefone / WhatsApp</label>
-        <input id="cTel" class="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></div>
-      <div class="campo"><label for="cEmail">E-mail usado na compra do ingresso</label>
-        <input id="cEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required></div>
-      <p class="dica">Comprou mais de um ingresso com o mesmo e-mail? Cada pessoa pode fazer o próprio cadastro com esse e-mail (1 cadastro por ingresso).</p>
-      <button class="btn btn-ouro" type="submit">Cadastrar e entrar</button>
+      <div id="passo1">
+        <div class="campo"><label for="cEmail">E-mail usado na compra do ingresso</label>
+          <input id="cEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com"></div>
+        <button class="btn btn-ouro" type="submit">Continuar</button>
+      </div>
+      <div id="passo2" style="display:none">
+        <div class="info-ing" id="infoIng"></div>
+        <div id="blocos"></div>
+        <button class="btn btn-ouro" type="submit">Cadastrar e entrar</button>
+        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px">
+          <button type="button" class="linkbtn" id="trocarEmail">← Trocar e-mail</button>
+          <button type="button" class="linkbtn" id="soEu">Cadastrar só eu agora</button>
+        </div>
+      </div>
     </form>
     <div class="ajuda" id="ajuda"></div>
   </div>
@@ -226,7 +236,10 @@
   };
   function msgErro(e) {
     const m = (e && e.message) || ""; const p = m.split("|");
-    if (m.startsWith("LIMITE_CADASTROS")) return `Esse e-mail já tem os ${p[1]} cadastro(s) permitidos (1 por ingresso). Se você já se cadastrou, toque em "Já tenho cadastro".`;
+    if (m.startsWith("LIMITE_CADASTROS")) return `Esse e-mail permite ${p[1]} cadastro(s) (1 por ingresso)${p[2] ? ` e já tem ${p[2]}` : ""}. Se você já se cadastrou, toque em "Já tenho cadastro".`;
+    if (m.startsWith("NOME_INVALIDO|")) return p[1] === "1" ? "Digite o seu nome completo (nome e sobrenome)." : `Digite o nome completo do participante ${p[1]}.`;
+    if (m.startsWith("TELEFONE_INVALIDO|")) return p[1] === "1" ? ERROS.TELEFONE_INVALIDO : `O WhatsApp do participante ${p[1]} está incompleto (use DDD + número) ou deixe em branco.`;
+    if (m.startsWith("TELEFONE_REPETIDO")) return p[1] ? `O WhatsApp do participante ${p[1]} já está em uso neste e-mail. Cada pessoa precisa de um número diferente (ou deixe em branco).` : "Esse WhatsApp já está em uso neste e-mail.";
     if (m.startsWith("CONFLITO_HORARIO")) return `${p[1]} já tem ${p[2]} nesse horário. Cada pessoa só pode estar em uma aula por horário.`;
     if (m.startsWith("ACIMA_DO_DIREITO")) return `Seus ingressos permitem ${p[1]} pessoa(s) nas atividades desse dia.`;
     if (m.startsWith("VAGAS_INSUFICIENTES")) return p[1] === "1" ? "Só resta 1 vaga nessa aula." : `Só restam ${p[1]} vagas nessa aula.`;
@@ -271,6 +284,7 @@
     e.target.value = v.length > 6 ? `(${v.slice(0, 2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}` : v.length > 2 ? `(${v.slice(0, 2)}) ${v.slice(2)}` : v; };
   document.querySelectorAll("input.tel").forEach(i => i.addEventListener("input", mascaraTel));
   function modo(m) {
+    if (typeof passo === "function") passo(1);
     $("#tabEntrar").classList.toggle("on", m === "entrar"); $("#tabCadastro").classList.toggle("on", m === "cadastro");
     $("#formEntrar").style.display = m === "entrar" ? "block" : "none"; $("#formCadastro").style.display = m === "cadastro" ? "block" : "none";
     $("#erroLogin").style.display = "none";
@@ -279,7 +293,7 @@
   try { if (!localStorage.getItem("mard_ja_cadastrou")) modo("cadastro"); } catch (e) {}
   function erroLogin(t) { const x = $("#erroLogin"); x.textContent = t; x.style.display = "block"; }
   async function logar(fn, args, form) {
-    const b = form.querySelector("button[type=submit]"), txt = b.textContent; b.disabled = true; b.textContent = "Aguarde…";
+    const b = [...form.querySelectorAll("button[type=submit]")].find(x => x.offsetParent) || form.querySelector("button[type=submit]"), txt = b.textContent; b.disabled = true; b.textContent = "Aguarde…";
     const { data, error } = await sb.rpc(fn, args);
     b.disabled = false; b.textContent = txt;
     if (error) { erroLogin(msgErro(error)); return; }
@@ -288,10 +302,46 @@
   }
   $("#formEntrar").addEventListener("submit", e => { e.preventDefault();
     logar("cliente_entrar", { p_email: $("#eEmail").value.trim().toLowerCase(), p_telefone: $("#eTel").value }, e.target); });
-  $("#formCadastro").addEventListener("submit", e => { e.preventDefault();
-    if (!/\S+\s+\S+/.test($("#cNome").value.trim())) return erroLogin(ERROS.NOME_INVALIDO);
-    if ($("#cTel").value.replace(/\D/g, "").length < 10) return erroLogin(ERROS.TELEFONE_INVALIDO);
-    logar("cliente_cadastrar", { p_nome: $("#cNome").value, p_telefone: $("#cTel").value, p_email: $("#cEmail").value.trim().toLowerCase() }, e.target); });
+  let verif = null, soEu = false;
+  function passo(n) { $("#passo1").style.display = n === 1 ? "block" : "none"; $("#passo2").style.display = n === 2 ? "block" : "none"; }
+  function montarBlocos(email) {
+    const faltam = verif.limite - verif.cadastrados, box = $("#blocos"); box.replaceChildren();
+    $("#infoIng").textContent = `O e-mail ${email} tem ${verif.limite} ingresso(s) com direito às atividades.` +
+      (verif.cadastrados ? ` ${verif.cadastrados} pessoa(s) já se cadastraram; faltam ${faltam}.` : "") +
+      (faltam > 1 ? ` Preencha os dados de todos os ${faltam} participantes:` : " Preencha seus dados:");
+    for (let k = 1; k <= faltam; k++) {
+      const bl = el("div", k > 1 ? "bloco" : ""); const h = el("h5", null, k === 1 ? "Você" : `Participante ${k}`); bl.appendChild(h);
+      const c1 = el("div", "campo"); c1.appendChild(el("label", null, "Nome completo")); const n = el("input"); n.placeholder = "Nome e sobrenome"; n.className = "pNome"; if (k === 1) n.autocomplete = "name"; c1.appendChild(n); bl.appendChild(c1);
+      const c2 = el("div", "campo"); const l2 = el("label", null, "Telefone / WhatsApp "); if (k > 1) l2.appendChild(el("span", "opc", "(opcional: com ele a pessoa também entra pelo próprio celular)")); c2.appendChild(l2);
+      const t = el("input"); t.type = "tel"; t.inputMode = "tel"; t.placeholder = "(11) 99999-9999"; t.className = "pTel"; t.addEventListener("input", mascaraTel); c2.appendChild(t); bl.appendChild(c2);
+      box.appendChild(bl);
+    }
+    $("#soEu").style.display = faltam > 1 ? "inline" : "none";
+  }
+  $("#trocarEmail").onclick = () => { passo(1); $("#erroLogin").style.display = "none"; };
+  $("#soEu").onclick = () => { soEu = true; $("#formCadastro").requestSubmit(); };
+  $("#formCadastro").addEventListener("submit", async e => {
+    e.preventDefault(); const email = $("#cEmail").value.trim().toLowerCase(); $("#erroLogin").style.display = "none";
+    if ($("#passo1").style.display !== "none") {
+      if (!/^\S+@\S+\.\S+$/.test(email)) return erroLogin("Digite um e-mail válido.");
+      const b = e.target.querySelector("#passo1 button"); b.disabled = true; b.textContent = "Aguarde…";
+      const { data, error } = await sb.rpc("cliente_verificar", { p_email: email });
+      b.disabled = false; b.textContent = "Continuar";
+      if (error) return erroLogin(msgErro(error));
+      if (data.cadastrados >= data.limite) return erroLogin(`Esse e-mail já tem os ${data.limite} cadastro(s) permitidos (1 por ingresso). Toque em "Já tenho cadastro" para entrar.`);
+      verif = data; montarBlocos(email); passo(2); setTimeout(() => document.querySelector(".pNome").focus(), 50); return;
+    }
+    const nomes = [...document.querySelectorAll(".pNome")], tels = [...document.querySelectorAll(".pTel")];
+    const qtd = soEu ? 1 : nomes.length; soEu = false;
+    const pessoas = [];
+    for (let k = 0; k < qtd; k++) {
+      const n = nomes[k].value.trim(), t = tels[k].value;
+      if (!/\S+\s+\S+/.test(n)) { nomes[k].focus(); return erroLogin(k === 0 ? "Digite o seu nome completo (nome e sobrenome)." : `Digite o nome completo do participante ${k + 1}.`); }
+      if (k === 0 && t.replace(/\D/g, "").length < 10) { tels[0].focus(); return erroLogin(ERROS.TELEFONE_INVALIDO); }
+      pessoas.push({ nome: n, telefone: t });
+    }
+    logar("cliente_cadastrar_grupo", { p_email: email, p_pessoas: pessoas }, e.target);
+  });
   $("#btnSair").onclick = async () => {
     if (token) await sb.rpc("cliente_sair", { p_token: token });
     token = null; dados = null; try { localStorage.removeItem("mard_token2"); } catch (e) {}
@@ -319,7 +369,8 @@
     let ing = $("#ingressosTxt"); if (!ing) { ing = el("div", "ingressos"); ing.id = "ingressosTxt"; $("#ola").after(ing); }
     ing.replaceChildren();
     const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
-    ing.appendChild(document.createTextNode(txt + ` · Cadastros: ${dados.pessoas.length} de ${dados.limite_cadastros}`));
+    ing.appendChild(document.createTextNode(txt + " · "));
+    const bp = el("button", "linkbtn", `Participantes: ${dados.pessoas.length} de ${dados.limite_cadastros}`); bp.onclick = verPessoas; ing.appendChild(bp);
     if (dados.pessoas.length < dados.limite_cadastros) {
       ing.appendChild(document.createTextNode(" · ")); const bl = el("button", "linkbtn", "+ cadastrar pessoa"); bl.onclick = novaPessoa; ing.appendChild(bl);
     }
@@ -436,15 +487,35 @@
     await carregar(true);
   }
 
+  function verPessoas() {
+    const box = el("div", "pessoas");
+    dados.pessoas.forEach(p => { const d = el("div", "pessoa"); const t = el("div"); t.style.flex = "1";
+      t.appendChild(el("b", null, p.nome + (p.id === dados.eu.id ? " (você)" : "")));
+      t.appendChild(el("small", null, p.tem_whatsapp ? "Entra no app com o próprio WhatsApp" : "Sem WhatsApp: só você agenda por essa pessoa"));
+      d.appendChild(t);
+      if (p.id !== dados.eu.id) { const e = el("button", "btn btn-sec", "Editar"); e.style.padding = "8px 12px"; e.onclick = () => editarPessoa(p); d.appendChild(e); }
+      box.appendChild(d); });
+    const falta = dados.limite_cadastros - dados.pessoas.length;
+    const bots = [["Fechar", "btn-sec"]]; if (falta > 0) bots.push([`+ Cadastrar (${falta})`, "btn-verde", async () => { setTimeout(novaPessoa, 50); }]);
+    modal("Participantes", [`${dados.limite_cadastros} ingresso(s) com direito às atividades neste e-mail.`], bots, box);
+  }
+  function editarPessoa(p) {
+    const box = el("div");
+    const mk = (lab, val, tel) => { const d = el("div", "campo"); const l = el("label", null, lab); l.style.color = "var(--cinza)"; const i = el("input"); i.value = val || ""; if (tel) { i.type = "tel"; i.placeholder = "(11) 99999-9999"; i.addEventListener("input", mascaraTel); } d.appendChild(l); d.appendChild(i); box.appendChild(d); return i; };
+    const n = mk("Nome completo", p.nome), t = mk(p.tem_whatsapp ? "Novo WhatsApp (deixe em branco para manter)" : "WhatsApp (opcional)", "", true);
+    setTimeout(() => modal("Editar participante", [], [["Voltar", "btn-sec"], ["Salvar", "btn-verde", async () => {
+      const { error } = await sb.rpc("cliente_atualizar_pessoa", { p_token: token, p_cadastro: p.id, p_nome: n.value, p_telefone: t.value });
+      if (error) { toast(msgErro(error), "erro"); return false; } toast("Participante atualizado.", "ok"); await carregar(true); }]], box), 50);
+  }
+
   // cadastrar outra pessoa com o mesmo e-mail, sem sair
   function novaPessoa() {
     const box = el("div");
-    const campo = (lab, id, ph, tipo) => { const d = el("div", "campo"); const l = el("label", null, lab); l.style.color = "var(--cinza)"; const i = el("input"); i.id = id; i.placeholder = ph; if (tipo) { i.type = "tel"; i.inputMode = "tel"; i.addEventListener("input", mascaraTel); } d.appendChild(l); d.appendChild(i); box.appendChild(d); return i; };
-    const n = campo("Nome completo", "nNome", "Nome e sobrenome"), t = campo("Telefone / WhatsApp", "nTel", "(11) 99999-9999", true);
-    modal("Cadastrar pessoa", [`Com o e-mail ${dados.eu.email}. A pessoa poderá entrar no app com esse e-mail e o WhatsApp dela.`], [["Voltar", "btn-sec"], ["Cadastrar", "btn-verde", async () => {
-      const { data, error } = await sb.rpc("cliente_cadastrar", { p_nome: n.value, p_telefone: t.value, p_email: dados.eu.email });
+    const campo = (lab, ph, tipo) => { const d = el("div", "campo"); const l = el("label", null, lab); l.style.color = "var(--cinza)"; const i = el("input"); i.placeholder = ph; if (tipo) { i.type = "tel"; i.inputMode = "tel"; i.addEventListener("input", mascaraTel); } d.appendChild(l); d.appendChild(i); box.appendChild(d); return i; };
+    const n = campo("Nome completo", "Nome e sobrenome"), t = campo("Telefone / WhatsApp (opcional)", "(11) 99999-9999", true);
+    modal("Cadastrar participante", [`Com o e-mail ${dados.eu.email}. Com o WhatsApp, a pessoa também pode entrar no app pelo próprio celular.`], [["Voltar", "btn-sec"], ["Cadastrar", "btn-verde", async () => {
+      const { error } = await sb.rpc("cliente_adicionar_pessoa", { p_token: token, p_nome: n.value, p_telefone: t.value });
       if (error) { toast(msgErro(error), "erro"); return false; }
-      if (data && data.token) await sb.rpc("cliente_sair", { p_token: data.token });
       toast(`${primeiro(n.value)} cadastrado(a)!`, "ok"); await carregar(true);
     }]], box);
   }
