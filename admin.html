@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mar'D Paraty · Painel da equipe</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--verde:#0E3B36;--areia:#F5F0E6;--areia2:#EAE1CF;--ouro:#C29B57;--teal:#1E8A8C;--tinta:#1D2624;--cinza:#6B7672;--verm:#B4442F;--ok:#2E7D5B}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--areia);color:var(--tinta);font-family:Inter,system-ui,sans-serif;font-size:14px}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:600}
+  input,select,textarea{border:1px solid #d9cfbb;border-radius:9px;padding:9px 10px;background:#fff;width:100%}
+  label{font-size:12px;color:var(--cinza);display:block;margin-bottom:4px;font-weight:600}
+  .p{background:var(--verde);color:#fff}.s{background:#fff;border:1px solid #d9cfbb;color:var(--tinta)}
+  .o{background:var(--ouro);color:#fff}.d{background:#fff;color:var(--verm);border:1px solid #e7c3ba}
+  .mini{padding:5px 9px;font-size:12px;border-radius:8px}
+  header{background:var(--verde);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .logo{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.05em}.logo span{color:var(--ouro)}
+  nav{display:flex;gap:6px;flex:1}
+  nav button{background:transparent;color:#fff;opacity:.75}
+  nav button.on{background:rgba(255,255,255,.12);opacity:1}
+  .wrap{max-width:1150px;margin:0 auto;padding:20px}
+  .card{background:#fff;border:1px solid #eee4d2;border-radius:14px;padding:18px;margin-bottom:16px}
+  .card h2{margin:0 0 14px;font-size:16px}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .g2{grid-column:span 2}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .muted{color:var(--cinza)}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid #f0e8da;vertical-align:middle}
+  th{font-size:12px;color:var(--cinza);font-weight:600}
+  tr.inativa td:not(:last-child){opacity:.45}
+  #agenda table{table-layout:fixed}
+  #agenda th:nth-child(1){width:110px}#agenda th:nth-child(3){width:22%}#agenda th:nth-child(4){width:90px}#agenda th:nth-child(5){width:340px}
+  .dia-h{font-weight:700;font-size:15px;margin:18px 0 6px;color:var(--verde)}
+  .pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;background:var(--areia)}
+  .cheia{background:#f6dcd5;color:var(--verm)} .quase{background:#f4e6c8;color:#8a6a2e}
+  .insc{background:#fbf8f2;border-radius:10px;padding:10px 12px;margin:4px 0 10px}
+  .insc table td{border:0;padding:4px 6px}
+  #login{max-width:380px;margin:12vh auto;background:#fff;border-radius:16px;padding:26px;border:1px solid #eee4d2}
+  #login h1{font-family:"Cormorant Garamond",serif;margin:0 0 4px;color:var(--verde)}
+  .msg{padding:10px 12px;border-radius:10px;margin:10px 0;display:none}
+  .msg.erro{display:block;background:#fbe7e2;color:var(--verm)} .msg.ok{display:block;background:#e4f3ec;color:var(--ok)}
+  .dias-check{display:flex;gap:6px;flex-wrap:wrap}
+  .dias-check label{display:flex;align-items:center;gap:5px;background:var(--areia);padding:6px 10px;border-radius:8px;color:var(--tinta);font-weight:500;margin:0;cursor:pointer}
+  .dias-check input{width:auto}
+  .stat{font-size:26px;font-weight:700;color:var(--verde)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+  .stats .card{margin:0}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1>Painel da equipe</h1>
+  <div class="muted" style="margin-bottom:16px">Mar'D Paraty · Agenda da Arena</div>
+  <div class="msg" id="loginMsg"></div>
+  <form id="fLogin">
+    <label>E-mail</label><input id="lEmail" type="email" required style="margin-bottom:10px">
+    <label>Senha</label><input id="lSenha" type="password" required style="margin-bottom:16px">
+    <button class="p" style="width:100%">Entrar</button>
+  </form>
+</div>
+
+<div id="painel" class="hide">
+  <header>
+    <div class="logo">MAR<span>’</span>D <small style="font-family:Inter;font-size:12px;letter-spacing:.2em">PAINEL</small></div>
+    <nav>
+      <button data-t="aulas" class="on">Aulas e inscritos</button>
+      <button data-t="hab">Participantes</button>
+      <button data-t="cfg">Regras</button>
+    </nav>
+    <span class="muted" id="quem" style="color:#cfe0dc"></span>
+    <button class="s mini" id="sair">Sair</button>
+  </header>
+
+  <!-- ============ AULAS ============ -->
+  <div class="wrap" id="t-aulas">
+    <div class="stats">
+      <div class="card"><div class="muted">Aulas cadastradas</div><div class="stat" id="stAulas">–</div></div>
+      <div class="card"><div class="muted">Reservas feitas</div><div class="stat" id="stRes">–</div></div>
+      <div class="card"><div class="muted">Vagas livres</div><div class="stat" id="stLivres">–</div></div>
+    </div>
+
+    <div class="card">
+      <h2 id="fTitulo">Nova aula</h2>
+      <form id="fAula">
+        <div class="grid">
+          <div class="g2"><label>Atividade</label><input id="aAtiv" list="listaAtiv" required placeholder="Ex.: Beach Tennis — Clínica"></div>
+          <div><label>Categoria</label>
+            <select id="aCat"><option>Wellness</option><option>Treinos</option><option>Clínicas</option><option>Mini campeonato</option><option>Experiências</option><option>Esporte</option></select></div>
+          <div><label>Data</label><input id="aData" type="date" required></div>
+          <div><label>Horários (separe por vírgula)</label><input id="aHoras" required placeholder="07:00, 09:00"></div>
+          <div><label>Duração (min)</label><input id="aDur" type="number" min="5" value="60" required></div>
+          <div><label>Vagas</label><input id="aVagas" type="number" min="0" value="12" required></div>
+          <div class="g2"><label>Local</label><input id="aLocal"></div>
+          <div><label>Instrutor (opcional)</label><input id="aInst"></div>
+          <div class="g2"><label>Observação para o cliente (opcional)</label><input id="aObs" placeholder="Ex.: traga toalha e água"></div>
+        </div>
+        <div style="margin-top:12px" id="boxRepetir">
+          <label>Repetir também nestes dias</label>
+          <div class="dias-check" id="diasRep"></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="p" id="btSalvarAula">Adicionar aula(s)</button>
+          <button type="button" class="s hide" id="btCancelEd">Cancelar edição</button>
+          <span class="msg" id="aulaMsg" style="margin:0"></span>
+        </div>
+      </form>
+      <datalist id="listaAtiv">
+        <option>Yoga</option><option>Stand Up</option><option>Corrida 5K</option><option>Academia — treino com influencer</option>
+        <option>Aula funcional</option><option>Bike Experience</option><option>Beach Tennis — Clínica</option><option>Futevôlei — Clínica</option>
+        <option>Vôlei de Dupla — Clínica</option><option>Beach Tennis — Mini campeonato</option><option>Futevôlei — Mini campeonato</option>
+        <option>Vôlei de Dupla — Mini campeonato</option><option>Trekking Tribo Indígena</option><option>Mergulho</option><option>Passeio de escuna</option>
+      </datalist>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <h2 style="margin:0">Agenda</h2>
+        <div class="row">
+          <button class="s mini" id="btAtual">Atualizar</button>
+          <button class="o mini" id="btExport">Baixar todas as reservas (Excel/CSV)</button>
+        </div>
+      </div>
+      <div id="agenda" class="muted">Carregando…</div>
+    </div>
+  </div>
+
+  <!-- ============ PARTICIPANTES ============ -->
+  <div class="wrap hide" id="t-hab">
+    <div class="card">
+      <h2>Importar participantes habilitados</h2>
+      <p class="muted" style="margin-top:-6px">Cole as colunas da planilha (exportada da Ingresse). Precisa ter o <b>e-mail</b>; nome e tipo de ingresso são opcionais.
+        Pode colar com ou sem a linha de títulos. Quem já existir é atualizado.</p>
+      <textarea id="hCola" rows="7" placeholder="Nome&#9;E-mail&#9;Ingresso&#10;Ana Souza&#9;ana@email.com&#9;Passaporte"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="p" id="btImport">Importar</button>
+        <span class="msg" id="hMsg" style="margin:0"></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">Participantes (<span id="hTot">0</span>)</h2>
+        <div class="row"><input id="hBusca" placeholder="Buscar nome ou e-mail" style="width:240px">
+          <input id="hNovoEmail" placeholder="adicionar e-mail" style="width:200px"><input id="hNovoNome" placeholder="nome" style="width:160px">
+          <button class="s mini" id="btAddHab">Adicionar</button></div>
+      </div>
+      <table style="margin-top:10px"><thead><tr><th>Nome</th><th>E-mail</th><th>Ingresso</th><th>Reservas</th><th>Acesso</th><th></th></tr></thead><tbody id="hLista"></tbody></table>
+      <div class="muted" id="hMais" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <!-- ============ REGRAS ============ -->
+  <div class="wrap hide" id="t-cfg">
+    <div class="card">
+      <h2>Regras de agendamento</h2>
+      <div class="grid">
+        <div><label>Cancelar até (min antes)</label><input id="cCanc" type="number" min="0"></div>
+        <div><label>Reservar até (min antes)</label><input id="cRes" type="number" min="0"></div>
+        <div><label>Máx. de aulas por dia (vazio = sem limite)</label><input id="cDia" type="number" min="1"></div>
+        <div><label>Máx. de aulas no evento (vazio = sem limite)</label><input id="cTot" type="number" min="1"></div>
+        <div style="grid-column:1/-1"><label>Aviso no topo do app (opcional)</label><input id="cAviso" placeholder="Ex.: Em caso de chuva, as aulas de praia vão para a tenda."></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="p" id="btCfg">Salvar regras</button><span class="msg" id="cMsg" style="margin:0"></span></div>
+    </div>
+    <div class="card muted">Link para os clientes: <b id="linkCli"></b></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const CFG = window.MARD_CONFIG;
+  const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  const TZ = "America/Sao_Paulo", OFF = "-03:00";
+  const $ = s => document.querySelector(s);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const fmt = (iso, op) => new Intl.DateTimeFormat("pt-BR", Object.assign({ timeZone: TZ }, op)).format(new Date(iso));
+  const ymd = iso => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+  const hm = iso => fmt(iso, { hour: "2-digit", minute: "2-digit" });
+  function msg(id, t, tipo) { const m = $(id); m.textContent = t; m.className = "msg " + (tipo || ""); if (tipo === "ok") setTimeout(() => m.className = "msg", 4000); }
+  const erroTxt = e => (e && e.message) || String(e);
+  // O Supabase devolve no máximo 1000 linhas por vez: busca em páginas
+  async function buscarTudo(fazer) {
+    let all = [], de = 0;
+    while (true) {
+      const { data, error } = await fazer().range(de, de + 999);
+      if (error) return { error };
+      all = all.concat(data); if (data.length < 1000) return { data: all };
+      de += 1000;
+    }
+  }
+
+  $("#aLocal").value = CFG.LOCAL_PADRAO || "";
+  $("#linkCli").textContent = location.href.replace(/admin\.html.*$/, "");
+
+  // ---------- login ----------
+  $("#fLogin").onsubmit = async e => {
+    e.preventDefault();
+    const { error } = await sb.auth.signInWithPassword({ email: $("#lEmail").value.trim(), password: $("#lSenha").value });
+    if (error) return msg("#loginMsg", "E-mail ou senha incorretos.", "erro");
+    entrar();
+  };
+  $("#sair").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  async function entrar() {
+    const { data: s } = await sb.auth.getSession();
+    if (!s.session) return;
+    const { data: ok } = await sb.rpc("is_admin");
+    if (!ok) { await sb.auth.signOut(); return msg("#loginMsg", "Esse usuário não está na lista da equipe (tabela admins).", "erro"); }
+    $("#quem").textContent = s.session.user.email;
+    $("#login").classList.add("hide"); $("#painel").classList.remove("hide");
+    carregarAulas(); carregarCfg();
+  }
+
+  // ---------- abas ----------
+  document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+    ["aulas", "hab", "cfg"].forEach(t => $("#t-" + t).classList.toggle("hide", t !== b.dataset.t));
+    if (b.dataset.t === "hab") carregarHab();
+  });
+
+  // ---------- dias do evento p/ repetir ----------
+  const DIAS_EVENTO = ["2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"];
+  DIAS_EVENTO.forEach(d => { const l = el("label"); const c = el("input"); c.type = "checkbox"; c.value = d;
+    l.appendChild(c); l.appendChild(document.createTextNode(fmt(d + "T12:00:00" + OFF, { weekday: "short", day: "2-digit", month: "2-digit" }))); $("#diasRep").appendChild(l); });
+
+  // ---------- AULAS ----------
+  let aulas = [], editando = null, abertas = new Set();
+  async function carregarAulas() {
+    const { data, error } = await buscarTudo(() => sb.from("aulas_resumo").select("*").order("inicio").order("atividade").order("id"));
+    if (error) { $("#agenda").textContent = "Erro ao carregar: " + erroTxt(error); return; }
+    aulas = data; renderAulas();
+  }
+  function renderAulas() {
+    const ag = $("#agenda"); ag.replaceChildren();
+    const ativas = aulas.filter(a => a.ativa);
+    $("#stAulas").textContent = ativas.length;
+    $("#stRes").textContent = aulas.reduce((s, a) => s + a.ocupadas, 0);
+    $("#stLivres").textContent = ativas.reduce((s, a) => s + Math.max(0, a.vagas - a.ocupadas), 0);
+    if (!aulas.length) { ag.appendChild(el("div", "muted", "Nenhuma aula cadastrada ainda. Use o formulário acima.")); return; }
+    let dia = null, tb = null;
+    aulas.forEach(a => {
+      const d = ymd(a.inicio);
+      if (d !== dia) {
+        dia = d;
+        const t = fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" });
+        ag.appendChild(el("div", "dia-h", t.charAt(0).toUpperCase() + t.slice(1)));
+        const table = el("table"); const th = el("thead"); const tr = el("tr");
+        ["Horário", "Atividade", "Local", "Inscritos", ""].forEach(h => tr.appendChild(el("th", null, h)));
+        th.appendChild(tr); table.appendChild(th); tb = el("tbody"); table.appendChild(tb); ag.appendChild(table);
+      }
+      const tr = el("tr", a.ativa ? "" : "inativa");
+      const fimIso = new Date(new Date(a.inicio).getTime() + a.duracao_min * 60000).toISOString();
+      tr.appendChild(el("td", null, `${hm(a.inicio)}–${hm(fimIso)}`));
+      const tdA = el("td"); tdA.appendChild(el("b", null, a.atividade)); tdA.appendChild(el("div", "muted", a.categoria + (a.instrutor ? " · " + a.instrutor : "") + (a.ativa ? "" : " · OCULTA"))); tr.appendChild(tdA);
+      tr.appendChild(el("td", "muted", a.local || ""));
+      const pct = a.vagas ? a.ocupadas / a.vagas : 1;
+      const tdI = el("td"); tdI.appendChild(el("span", "pill " + (pct >= 1 ? "cheia" : pct >= .75 ? "quase" : ""), `${a.ocupadas}/${a.vagas}`)); tr.appendChild(tdI);
+      const tdB = el("td"); const r = el("div", "row");
+      const b1 = el("button", "s mini", abertas.has(a.id) ? "Fechar lista" : "Ver inscritos"); b1.onclick = () => { abertas.has(a.id) ? abertas.delete(a.id) : abertas.add(a.id); renderAulas(); };
+      const b2 = el("button", "s mini", "Editar"); b2.onclick = () => editar(a);
+      const b3 = el("button", "s mini", a.ativa ? "Ocultar" : "Mostrar"); b3.onclick = async () => { await sb.from("aulas").update({ ativa: !a.ativa }).eq("id", a.id); carregarAulas(); };
+      const b4 = el("button", "d mini", "Excluir"); b4.onclick = async () => {
+        if (!confirm(`Excluir "${a.atividade}" de ${fmt(a.inicio, { day: "2-digit", month: "2-digit" })} às ${hm(a.inicio)}?` + (a.ocupadas ? `\n\nAtenção: ${a.ocupadas} reserva(s) serão apagadas.` : ""))) return;
+        const { error } = await sb.from("aulas").delete().eq("id", a.id); if (error) alert(erroTxt(error)); carregarAulas(); };
+      [b1, b2, b3, b4].forEach(b => r.appendChild(b)); tdB.appendChild(r); tr.appendChild(tdB);
+      tb.appendChild(tr);
+      if (abertas.has(a.id)) { const tr2 = el("tr"); const td = el("td"); td.colSpan = 5; tr2.appendChild(td); tb.appendChild(tr2); inscritos(a, td); }
+    });
+  }
+  async function inscritos(a, td) {
+    const box = el("div", "insc", "Carregando…"); td.appendChild(box);
+    const { data, error } = await sb.from("reservas").select("id,presente,criada_em,email,habilitados(nome)").eq("aula_id", a.id).order("criada_em");
+    box.replaceChildren();
+    if (error) { box.textContent = erroTxt(error); return; }
+    if (!data.length) { box.appendChild(el("span", "muted", "Ninguém inscrito ainda.")); return; }
+    const t = el("table");
+    data.forEach((r, i) => {
+      const tr = el("tr");
+      tr.appendChild(el("td", "muted", String(i + 1)));
+      tr.appendChild(el("td", null, (r.habilitados && r.habilitados.nome) || "—"));
+      tr.appendChild(el("td", "muted", r.email));
+      const tdp = el("td"); const lb = el("label"); lb.style.cssText = "display:flex;gap:6px;align-items:center;margin:0;color:var(--tinta)";
+      const cb = el("input"); cb.type = "checkbox"; cb.style.width = "auto"; cb.checked = r.presente;
+      cb.onchange = async () => { const { error } = await sb.from("reservas").update({ presente: cb.checked }).eq("id", r.id); if (error) { alert(erroTxt(error)); cb.checked = !cb.checked; } };
+      lb.appendChild(cb); lb.appendChild(document.createTextNode("Presente")); tdp.appendChild(lb); tr.appendChild(tdp);
+      const tdr = el("td"); const br = el("button", "d mini", "Remover");
+      br.onclick = async () => { if (!confirm("Remover essa pessoa da aula?")) return; await sb.from("reservas").delete().eq("id", r.id); carregarAulas(); };
+      tdr.appendChild(br); tr.appendChild(tdr); t.appendChild(tr);
+    });
+    const bAdd = el("div", "row"); bAdd.style.marginTop = "8px";
+    const inp = el("input"); inp.placeholder = "e-mail do participante"; inp.style.width = "240px";
+    const ba = el("button", "s mini", "Incluir na aula");
+    ba.onclick = async () => { const em = inp.value.trim().toLowerCase(); if (!em) return;
+      const { error } = await sb.from("reservas").insert({ aula_id: a.id, email: em });
+      if (error) alert(error.code === "23503" ? "Esse e-mail não está na lista de participantes." : error.code === "23505" ? "Já está inscrito." : erroTxt(error));
+      carregarAulas(); };
+    bAdd.appendChild(inp); bAdd.appendChild(ba);
+    box.appendChild(t); box.appendChild(bAdd);
+  }
+
+  function editar(a) {
+    editando = a.id; $("#fTitulo").textContent = "Editar aula";
+    $("#aAtiv").value = a.atividade; $("#aCat").value = a.categoria; $("#aData").value = ymd(a.inicio); $("#aHoras").value = hm(a.inicio);
+    $("#aDur").value = a.duracao_min; $("#aVagas").value = a.vagas; $("#aLocal").value = a.local || ""; $("#aInst").value = a.instrutor || ""; $("#aObs").value = a.observacao || "";
+    $("#boxRepetir").classList.add("hide"); $("#btCancelEd").classList.remove("hide"); $("#btSalvarAula").textContent = "Salvar alterações";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function limparForm() {
+    editando = null; $("#fTitulo").textContent = "Nova aula"; $("#btSalvarAula").textContent = "Adicionar aula(s)";
+    $("#boxRepetir").classList.remove("hide"); $("#btCancelEd").classList.add("hide");
+    ["#aAtiv", "#aHoras", "#aInst", "#aObs"].forEach(s => $(s).value = "");
+    document.querySelectorAll("#diasRep input").forEach(c => c.checked = false);
+  }
+  $("#btCancelEd").onclick = limparForm;
+  $("#fAula").onsubmit = async e => {
+    e.preventDefault();
+    const horas = $("#aHoras").value.split(/[,;\s]+/).map(h => h.trim()).filter(Boolean);
+    const ruim = horas.find(h => !/^\d{1,2}[:h]\d{2}$/.test(h)); if (ruim || !horas.length) return msg("#aulaMsg", `Horário inválido: ${ruim || ""}. Use o formato 07:00.`, "erro");
+    const norm = h => { const [x, y] = h.split(/[:h]/); return x.padStart(2, "0") + ":" + y; };
+    const base = { atividade: $("#aAtiv").value.trim(), categoria: $("#aCat").value, duracao_min: +$("#aDur").value, vagas: +$("#aVagas").value,
+                   local: $("#aLocal").value.trim() || null, instrutor: $("#aInst").value.trim() || null, observacao: $("#aObs").value.trim() || null };
+    let error;
+    if (editando) {
+      if (horas.length > 1) return msg("#aulaMsg", "Na edição, informe só um horário.", "erro");
+      ({ error } = await sb.from("aulas").update({ ...base, inicio: `${$("#aData").value}T${norm(horas[0])}:00${OFF}` }).eq("id", editando));
+    } else {
+      const datas = new Set([$("#aData").value, ...[...document.querySelectorAll("#diasRep input:checked")].map(c => c.value)]);
+      const linhas = []; datas.forEach(d => horas.forEach(h => linhas.push({ ...base, inicio: `${d}T${norm(h)}:00${OFF}` })));
+      ({ error } = await sb.from("aulas").insert(linhas));
+      if (!error) msg("#aulaMsg", `${linhas.length} aula(s) adicionada(s).`, "ok");
+    }
+    if (error) return msg("#aulaMsg", erroTxt(error), "erro");
+    if (editando) msg("#aulaMsg", "Aula atualizada.", "ok");
+    limparForm(); carregarAulas();
+  };
+  $("#btAtual").onclick = carregarAulas;
+
+  // ---------- EXPORTAR ----------
+  $("#btExport").onclick = async () => {
+    const { data, error } = await buscarTudo(() => sb.from("reservas").select("id,presente,criada_em,email,habilitados(nome,ingresso),aulas(atividade,categoria,inicio,local)").order("id"));
+    if (error) return alert(erroTxt(error));
+    data.sort((a, b) => (a.aulas.inicio + a.aulas.atividade).localeCompare(b.aulas.inicio + b.aulas.atividade));
+    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const linhas = [["Data", "Hora", "Atividade", "Categoria", "Local", "Nome", "E-mail", "Ingresso", "Presente", "Reservado em"].map(q).join(";")];
+    data.forEach(r => linhas.push([fmt(r.aulas.inicio, { day: "2-digit", month: "2-digit", year: "numeric" }), hm(r.aulas.inicio), r.aulas.atividade, r.aulas.categoria, r.aulas.local,
+      r.habilitados && r.habilitados.nome, r.email, r.habilitados && r.habilitados.ingresso, r.presente ? "Sim" : "Não", fmt(r.criada_em, { dateStyle: "short", timeStyle: "short" })].map(q).join(";")));
+    const blob = new Blob(["\ufeff" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = el("a"); a.href = URL.createObjectURL(blob); a.download = "reservas-mard-paraty.csv"; a.click();
+  };
+
+  // ---------- PARTICIPANTES ----------
+  let habs = [], contagem = {};
+  async function carregarHab() {
+    const { data: all, error } = await buscarTudo(() => sb.from("habilitados").select("*").order("nome", { nullsFirst: false }).order("email"));
+    if (error) { $("#hLista").replaceChildren(); $("#hMais").textContent = erroTxt(error); return; }
+    habs = all; contagem = {};
+    const { data: rs } = await buscarTudo(() => sb.from("reservas").select("id,email").order("id"));
+    (rs || []).forEach(r => contagem[r.email] = (contagem[r.email] || 0) + 1);
+    renderHab();
+  }
+  function renderHab() {
+    const b = $("#hBusca").value.trim().toLowerCase();
+    const f = habs.filter(h => !b || (h.nome || "").toLowerCase().includes(b) || h.email.includes(b));
+    $("#hTot").textContent = habs.length;
+    const tb = $("#hLista"); tb.replaceChildren();
+    f.slice(0, 300).forEach(h => {
+      const tr = el("tr", h.ativo ? "" : "inativa");
+      tr.appendChild(el("td", null, h.nome || "—")); tr.appendChild(el("td", null, h.email)); tr.appendChild(el("td", "muted", h.ingresso || ""));
+      tr.appendChild(el("td", null, String(contagem[h.email] || 0)));
+      tr.appendChild(el("td", null, h.ativo ? "Liberado" : "Bloqueado"));
+      const td = el("td"); const bt = el("button", h.ativo ? "d mini" : "s mini", h.ativo ? "Bloquear" : "Liberar");
+      bt.onclick = async () => { await sb.from("habilitados").update({ ativo: !h.ativo }).eq("email", h.email); carregarHab(); };
+      td.appendChild(bt); tr.appendChild(td); tb.appendChild(tr);
+    });
+    $("#hMais").textContent = f.length > 300 ? `Mostrando 300 de ${f.length}. Use a busca para encontrar alguém.` : "";
+  }
+  $("#hBusca").oninput = renderHab;
+  $("#btAddHab").onclick = async () => {
+    const email = $("#hNovoEmail").value.trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(email)) return alert("E-mail inválido.");
+    const { error } = await sb.from("habilitados").upsert({ email, nome: $("#hNovoNome").value.trim() || null, ativo: true });
+    if (error) return alert(erroTxt(error)); $("#hNovoEmail").value = ""; $("#hNovoNome").value = ""; carregarHab();
+  };
+  $("#btImport").onclick = async () => {
+    const txt = $("#hCola").value.trim(); if (!txt) return;
+    const linhas = txt.split(/\r?\n/).filter(l => l.trim());
+    const sep = linhas[0].includes("\t") ? "\t" : linhas[0].includes(";") ? ";" : ",";
+    const cel = l => l.split(sep).map(c => c.trim().replace(/^"|"$/g, ""));
+    let cab = cel(linhas[0]).map(c => c.toLowerCase());
+    let iE = cab.findIndex(c => /e-?mail/.test(c)), iN = cab.findIndex(c => /nome|name|comprador|participante/.test(c)), iI = cab.findIndex(c => /ingresso|tipo|lote|setor|ticket/.test(c));
+    let ini = 1;
+    if (iE < 0) { ini = 0; const amostra = cel(linhas[0]); iE = amostra.findIndex(c => /@/.test(c)); iN = amostra.findIndex((c, i) => i !== iE && c && !/@/.test(c)); iI = -1; }
+    if (iE < 0) return msg("#hMsg", "Não encontrei a coluna de e-mail.", "erro");
+    const mapa = new Map(); let inval = 0;
+    linhas.slice(ini).forEach(l => { const c = cel(l); const email = (c[iE] || "").toLowerCase().trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) { inval++; return; }
+      mapa.set(email, { email, nome: iN >= 0 ? (c[iN] || null) : null, ingresso: iI >= 0 ? (c[iI] || null) : null, ativo: true }); });
+    const regs = [...mapa.values()];
+    for (let i = 0; i < regs.length; i += 500) {
+      const { error } = await sb.from("habilitados").upsert(regs.slice(i, i + 500), { onConflict: "email" });
+      if (error) return msg("#hMsg", "Erro: " + erroTxt(error), "erro");
+    }
+    msg("#hMsg", `${regs.length} participante(s) importado(s)` + (inval ? `, ${inval} linha(s) sem e-mail válido ignorada(s).` : "."), "ok");
+    $("#hCola").value = ""; carregarHab();
+  };
+
+  // ---------- REGRAS ----------
+  async function carregarCfg() {
+    const { data } = await sb.from("config").select("*").eq("id", 1).single();
+    if (!data) return;
+    $("#cCanc").value = data.cancelar_ate_min; $("#cRes").value = data.reservar_ate_min; $("#cDia").value = data.max_por_dia ?? ""; $("#cTot").value = data.max_total ?? ""; $("#cAviso").value = data.aviso || "";
+  }
+  $("#btCfg").onclick = async () => {
+    const n = v => v === "" ? null : +v;
+    const { error } = await sb.from("config").update({ cancelar_ate_min: +$("#cCanc").value || 0, reservar_ate_min: +$("#cRes").value || 0,
+      max_por_dia: n($("#cDia").value), max_total: n($("#cTot").value), aviso: $("#cAviso").value.trim() || null }).eq("id", 1);
+    error ? msg("#cMsg", erroTxt(error), "erro") : msg("#cMsg", "Regras salvas.", "ok");
+  };
+
+  entrar();
+})();
+</script>
+</body>
+</html>

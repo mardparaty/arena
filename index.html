@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mar'D Paraty · Agenda da Arena</title>
+<meta name="theme-color" content="#0E3B36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mar'D Arena">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#0E3B36; --verde2:#14524B; --areia:#F5F0E6; --areia2:#EAE1CF;
+    --ouro:#C29B57; --ouro2:#A88140; --teal:#1E8A8C; --tinta:#1D2624; --cinza:#6B7672;
+    --verm:#B4442F; --ok:#2E7D5B; --raio:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--areia);color:var(--tinta);font-family:Inter,system-ui,sans-serif;font-size:16px}
+  button{font:inherit;cursor:pointer;border:0}
+  input{font:inherit}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+  /* ---------- LOGIN ---------- */
+  #login{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:32px 24px calc(32px + env(safe-area-inset-bottom));
+    background:radial-gradient(120% 70% at 50% 0%,#1d6a60 0%,var(--verde) 55%,#0a2b27 100%);color:#fff}
+  .marca{text-align:center;margin-bottom:36px}
+  .marca .logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:44px;letter-spacing:.06em;line-height:1}
+  .marca .logo span{color:var(--ouro)}
+  .marca .sub{letter-spacing:.35em;font-size:12px;margin-top:6px;opacity:.85}
+  .marca .linha{width:56px;height:2px;background:var(--ouro);margin:18px auto 14px}
+  .marca .titulo{font-size:15px;opacity:.9}
+  .cartao-login{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;max-width:420px;width:100%;margin:0 auto;backdrop-filter:blur(6px)}
+  .campo{margin-bottom:14px}
+  .campo label{display:block;font-size:13px;margin-bottom:6px;opacity:.9}
+  .campo input{width:100%;padding:14px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:var(--tinta);font-size:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 18px;font-weight:600}
+  .btn-ouro{background:var(--ouro);color:#fff;width:100%;font-size:16px}
+  .btn-ouro:active{background:var(--ouro2)}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .ajuda{text-align:center;font-size:13px;margin-top:16px;opacity:.85}
+  .ajuda a{color:#fff}
+  .erro-login{background:rgba(180,68,47,.18);border:1px solid rgba(255,140,120,.5);color:#ffe3dc;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px;display:none}
+
+  /* ---------- APP ---------- */
+  #app{display:none;min-height:100dvh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  header{background:var(--verde);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 0;position:sticky;top:0;z-index:5}
+  .topo{display:flex;align-items:center;justify-content:space-between}
+  .topo .logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;letter-spacing:.05em}
+  .topo .logo span{color:var(--ouro)}
+  .sair{background:transparent;color:#fff;opacity:.8;font-size:13px;padding:6px 0}
+  .ola{font-size:14px;opacity:.85;margin:2px 0 12px}
+  .dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+  .dias::-webkit-scrollbar{display:none}
+  .dia{flex:0 0 auto;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:8px 12px;text-align:center;min-width:62px}
+  .dia b{display:block;font-size:18px}
+  .dia small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+  .dia.on{background:var(--ouro);border-color:var(--ouro)}
+  .filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+  .filtros::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;background:#fff;border:1px solid var(--areia2);color:var(--tinta);border-radius:999px;padding:7px 14px;font-size:14px}
+  .chip.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+  .aviso{margin:12px 16px 0;background:#fff7e6;border:1px solid #ecd5a5;border-radius:12px;padding:10px 12px;font-size:14px}
+  main{padding:8px 16px}
+  .vazio{text-align:center;color:var(--cinza);padding:48px 12px;font-size:15px}
+  .hora-grupo{font-size:13px;font-weight:600;color:var(--cinza);margin:16px 2px 8px;letter-spacing:.04em}
+  .aula{background:#fff;border-radius:var(--raio);padding:14px 14px 14px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.05);border:1px solid #efe8da;position:relative;overflow:hidden}
+  .aula::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cat,var(--teal))}
+  .aula .linha1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .aula h3{margin:0;font-size:17px;font-weight:600}
+  .aula .cat{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--cat,var(--teal));font-weight:700;margin-bottom:3px}
+  .aula .hora{font-weight:700;font-size:16px;white-space:nowrap}
+  .aula .det{color:var(--cinza);font-size:13px;margin-top:6px;line-height:1.45}
+  .aula .rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+  .vagas{flex:1;min-width:0}
+  .vagas .txt{font-size:13px;color:var(--cinza);margin-bottom:5px}
+  .vagas .txt b{color:var(--tinta)}
+  .barra{height:6px;background:var(--areia2);border-radius:99px;overflow:hidden}
+  .barra i{display:block;height:100%;background:var(--teal);border-radius:99px}
+  .barra.quase i{background:var(--ouro)}
+  .barra.cheia i{background:var(--verm)}
+  .acao{flex:0 0 auto;min-width:118px;padding:11px 14px;font-size:15px}
+  .acao.reservar{background:var(--verde);color:#fff}
+  .acao.cancelar{background:#fff;color:var(--verm);border:1px solid #e7c3ba}
+  .acao.off{background:var(--areia2);color:var(--cinza)}
+  .selo{display:inline-block;background:#e4f3ec;color:var(--ok);font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;margin-top:8px}
+  nav.abas{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--areia2);display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:6}
+  nav.abas button{flex:1;background:transparent;color:var(--cinza);padding:8px;border-radius:12px;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+  nav.abas button.on{color:var(--verde);background:var(--areia)}
+  nav.abas svg{width:22px;height:22px}
+  .badge{background:var(--ouro);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:4px}
+  .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:calc(100% - 32px);transition:.25s;z-index:20;text-align:center;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.ok{background:var(--ok)} .toast.erro{background:var(--verm)}
+  .modal{position:fixed;inset:0;background:rgba(10,30,27,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
+  .modal.show{display:flex}
+  .folha{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
+  .folha h4{margin:0 0 4px;font-size:20px}
+  .folha p{margin:6px 0;color:var(--cinza);font-size:15px;line-height:1.45}
+  .folha .botoes{display:flex;gap:10px;margin-top:18px}
+  .folha .botoes .btn{flex:1}
+  .btn-sec{background:var(--areia);color:var(--tinta)}
+  .btn-verde{background:var(--verde);color:#fff}
+  .btn-verm{background:var(--verm);color:#fff}
+  .regras{font-size:12.5px;color:var(--cinza);text-align:center;padding:18px 10px 6px;line-height:1.5}
+  .carregando{text-align:center;padding:60px 0;color:var(--cinza)}
+  @media(min-width:700px){main,.filtros{max-width:720px;margin:0 auto}header .wrap{max-width:720px;margin:0 auto}}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="login">
+  <div class="marca">
+    <div class="logo">MAR<span>’</span>D</div>
+    <div class="sub">P A R A T Y</div>
+    <div class="linha"></div>
+    <div class="titulo" id="subtitulo">Arena de Esportes &amp; Wellness</div>
+  </div>
+  <form class="cartao-login" id="formLogin" autocomplete="on">
+    <div class="erro-login" id="erroLogin"></div>
+    <div class="campo">
+      <label for="email">E-mail usado na compra do ingresso</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+    </div>
+    <button class="btn btn-ouro" id="btnEntrar" type="submit">Entrar</button>
+    <div class="ajuda" id="ajuda"></div>
+  </form>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app">
+  <header>
+    <div class="wrap">
+      <div class="topo">
+        <div class="logo">MAR<span>’</span>D <small style="font-size:13px;letter-spacing:.2em;font-family:Inter;font-weight:500;opacity:.8">ARENA</small></div>
+        <button class="sair" id="btnSair">Sair</button>
+      </div>
+      <div class="ola" id="ola"></div>
+      <div class="dias" id="dias"></div>
+    </div>
+  </header>
+  <div id="avisoBox"></div>
+  <div class="filtros" id="filtros"></div>
+  <main id="lista"><div class="carregando">Carregando agenda…</div></main>
+  <div class="regras" id="regras"></div>
+
+  <nav class="abas">
+    <button id="abaAgenda" class="on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      Agenda
+    </button>
+    <button id="abaMinhas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>Minhas reservas<span class="badge" id="qtdMinhas" style="display:none"></span></span>
+    </button>
+  </nav>
+</section>
+
+<div class="modal" id="modal"><div class="folha" id="folha"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const CFG = window.MARD_CONFIG;
+  const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+  const TZ = "America/Sao_Paulo";
+  const $ = s => document.querySelector(s);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  const CORES = { "Wellness": "#7A9E5F", "Esporte": "#1E8A8C", "Treino": "#C29B57", "Treinos": "#C29B57",
+                  "Clínica": "#1E8A8C", "Clínicas": "#1E8A8C", "Campeonato": "#B4442F", "Mini campeonato": "#B4442F",
+                  "Experiência": "#5B6FA8", "Experiências": "#5B6FA8", "Passeio": "#5B6FA8" };
+  const ERROS = {
+    NAO_HABILITADO: "Não encontramos esse e-mail na lista de participantes. Use o mesmo e-mail da compra do ingresso.",
+    SESSAO_EXPIRADA: "Sua sessão expirou. Entre de novo.",
+    LOTADA: "Essa aula acabou de lotar.",
+    JA_RESERVADO: "Você já está nessa aula.",
+    CONFLITO_HORARIO: "Você já tem outra aula nesse mesmo horário.",
+    LIMITE_DIA: "Você atingiu o limite de aulas para esse dia.",
+    LIMITE_TOTAL: "Você atingiu o limite de aulas do evento.",
+    RESERVAS_ENCERRADAS: "As reservas para essa aula já foram encerradas.",
+    CANCELAMENTO_ENCERRADO: "O prazo para cancelar essa aula já passou.",
+    AULA_NAO_ENCONTRADA: "Essa aula não está mais disponível."
+  };
+  const msgErro = e => { const m = (e && e.message) || ""; for (const k in ERROS) if (m.includes(k)) return ERROS[k];
+                         return "Não foi possível concluir agora. Verifique sua internet e tente de novo."; };
+
+  let token = null, dados = null, diaSel = null, catSel = "Todas", aba = "agenda", ocupado = false;
+  try { token = localStorage.getItem("mard_token"); } catch (e) {}
+
+  $("#subtitulo").textContent = CFG.SUBTITULO;
+  if (CFG.WHATSAPP) {
+    const a = el("a", null, "Precisa de ajuda? Fale com a gente no WhatsApp");
+    a.href = "https://wa.me/" + CFG.WHATSAPP; a.target = "_blank"; a.rel = "noopener";
+    $("#ajuda").appendChild(a);
+  }
+
+  // ---------- helpers de data ----------
+  const fmt = (iso, op) => new Intl.DateTimeFormat("pt-BR", Object.assign({ timeZone: TZ }, op)).format(new Date(iso));
+  const chaveDia = iso => fmt(iso, { year: "numeric", month: "2-digit", day: "2-digit" });
+  const hora = iso => fmt(iso, { hour: "2-digit", minute: "2-digit" });
+  const fim = a => new Date(new Date(a.inicio).getTime() + a.duracao_min * 60000).toISOString();
+
+  // ---------- toast / modal ----------
+  let tt;
+  function toast(t, tipo) { const x = $("#toast"); x.textContent = t; x.className = "toast show " + (tipo || "");
+    clearTimeout(tt); tt = setTimeout(() => x.className = "toast", 3200); }
+  function modal(titulo, linhas, botoes) {
+    const f = $("#folha"); f.replaceChildren();
+    f.appendChild(el("h4", "serif", titulo));
+    linhas.forEach(l => f.appendChild(el("p", null, l)));
+    const b = el("div", "botoes");
+    botoes.forEach(([txt, cls, fn]) => { const bt = el("button", "btn " + cls, txt);
+      bt.onclick = async () => { if (fn) { bt.disabled = true; await fn(); } fecharModal(); }; b.appendChild(bt); });
+    f.appendChild(b); $("#modal").classList.add("show");
+  }
+  function fecharModal() { $("#modal").classList.remove("show"); }
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") fecharModal(); });
+
+  // ---------- LOGIN ----------
+  $("#formLogin").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("#email").value.trim().toLowerCase();
+    const err = $("#erroLogin"); err.style.display = "none";
+    if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Digite um e-mail válido."; err.style.display = "block"; return; }
+    const b = $("#btnEntrar"); b.disabled = true; b.textContent = "Entrando…";
+    const { data, error } = await sb.rpc("cliente_login", { p_email: email });
+    b.disabled = false; b.textContent = "Entrar";
+    if (error) { err.textContent = msgErro(error); err.style.display = "block"; return; }
+    token = data.token; try { localStorage.setItem("mard_token", token); } catch (e) {}
+    iniciarApp();
+  });
+  $("#btnSair").onclick = async () => {
+    if (token) await sb.rpc("cliente_sair", { p_token: token });
+    token = null; try { localStorage.removeItem("mard_token"); } catch (e) {}
+    $("#app").style.display = "none"; $("#login").style.display = "flex";
+  };
+
+  // ---------- DADOS ----------
+  async function carregar(silencioso) {
+    const { data, error } = await sb.rpc("cliente_dados", { p_token: token });
+    if (error) {
+      if ((error.message || "").includes("SESSAO_EXPIRADA")) { $("#btnSair").onclick(); toast(ERROS.SESSAO_EXPIRADA, "erro"); return false; }
+      if (!silencioso) $("#lista").replaceChildren(el("div", "vazio", "Não foi possível carregar a agenda. Puxe para atualizar ou tente de novo em instantes."));
+      return false;
+    }
+    dados = data; render(); return true;
+  }
+  async function iniciarApp() {
+    $("#login").style.display = "none"; $("#app").style.display = "block";
+    await carregar();
+  }
+
+  // ---------- RENDER ----------
+  function render() {
+    if (!dados) return;
+    const nome = (dados.nome || "").split(" ")[0];
+    $("#ola").textContent = nome ? `Olá, ${nome}! Escolha suas aulas.` : "Escolha suas aulas.";
+    const av = $("#avisoBox"); av.replaceChildren();
+    if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
+
+    const aulas = dados.aulas;
+    const minhas = aulas.filter(a => a.minha);
+    const q = $("#qtdMinhas"); q.textContent = minhas.length; q.style.display = minhas.length ? "inline" : "none";
+
+    // dias
+    const dias = [...new Map(aulas.map(a => [chaveDia(a.inicio), a.inicio])).entries()];
+    if (!diaSel || !dias.some(d => d[0] === diaSel)) diaSel = dias.length ? dias[0][0] : null;
+    const dv = $("#dias"); dv.replaceChildren();
+    dv.style.display = aba === "agenda" ? "flex" : "none";
+    dias.forEach(([k, iso]) => {
+      const b = el("button", "dia" + (k === diaSel ? " on" : ""));
+      b.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", "")));
+      b.appendChild(el("b", null, fmt(iso, { day: "2-digit" })));
+      b.appendChild(el("small", null, fmt(iso, { month: "short" }).replace(".", "")));
+      b.onclick = () => { diaSel = k; render(); window.scrollTo({ top: 0 }); };
+      dv.appendChild(b);
+    });
+
+    // filtros por categoria
+    const fv = $("#filtros"); fv.replaceChildren();
+    const doDia = aulas.filter(a => chaveDia(a.inicio) === diaSel);
+    const cats = ["Todas", ...new Set(doDia.map(a => a.categoria))];
+    if (!cats.includes(catSel)) catSel = "Todas";
+    fv.style.display = aba === "agenda" && cats.length > 2 ? "flex" : "none";
+    cats.forEach(c => { const b = el("button", "chip" + (c === catSel ? " on" : ""), c); b.onclick = () => { catSel = c; render(); }; fv.appendChild(b); });
+
+    // lista
+    const lista = $("#lista"); lista.replaceChildren();
+    let mostrar = aba === "agenda" ? doDia.filter(a => catSel === "Todas" || a.categoria === catSel) : minhas;
+    if (!mostrar.length) {
+      lista.appendChild(el("div", "vazio", aba === "agenda"
+        ? (aulas.length ? "Nenhuma aula nesse filtro." : "A agenda ainda não foi aberta. Volte em breve!")
+        : "Você ainda não reservou nenhuma aula. Veja a Agenda e escolha as suas."));
+    }
+    let grupo = null;
+    mostrar.forEach(a => {
+      const g = aba === "agenda" ? hora(a.inicio) : fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" });
+      if (g !== grupo) { grupo = g; lista.appendChild(el("div", "hora-grupo", aba === "agenda" ? g : g.charAt(0).toUpperCase() + g.slice(1))); }
+      lista.appendChild(cartao(a));
+    });
+
+    const c = dados.config, r = [];
+    if (c.cancelar_ate_min) r.push(`Cancelamentos até ${tempo(c.cancelar_ate_min)} antes da aula.`);
+    if (c.max_por_dia) r.push(`Até ${c.max_por_dia} aula(s) por dia.`);
+    if (c.max_total) r.push(`Até ${c.max_total} aula(s) no evento.`);
+    r.push("Chegue 10 minutos antes. Sua vaga é pessoal.");
+    $("#regras").textContent = r.join(" ");
+  }
+  const tempo = m => m % 60 === 0 ? (m / 60 === 1 ? "1 hora" : m / 60 + " horas") : m + " min";
+
+  function cartao(a) {
+    const agora = new Date(dados.agora).getTime() + (Date.now() - carregadoEm);
+    const ini = new Date(a.inicio).getTime();
+    const livres = Math.max(0, a.vagas - a.ocupadas);
+    const encerrada = agora > ini - dados.config.reservar_ate_min * 60000;
+    const podeCancelar = agora < ini - dados.config.cancelar_ate_min * 60000;
+
+    const c = el("div", "aula"); c.style.setProperty("--cat", CORES[a.categoria] || "#1E8A8C");
+    const l1 = el("div", "linha1"); const esq = el("div");
+    esq.appendChild(el("div", "cat", a.categoria));
+    esq.appendChild(el("h3", null, a.atividade));
+    l1.appendChild(esq); l1.appendChild(el("div", "hora", `${hora(a.inicio)}–${hora(fim(a))}`));
+    c.appendChild(l1);
+    const det = [];
+    if (aba !== "agenda") det.push(fmt(a.inicio, { weekday: "short", day: "2-digit", month: "2-digit" }));
+    if (a.local) det.push("📍 " + a.local);
+    if (a.instrutor) det.push("Com " + a.instrutor);
+    if (det.length) c.appendChild(el("div", "det", det.join(" · ")));
+    if (a.observacao) c.appendChild(el("div", "det", a.observacao));
+    if (a.minha) c.appendChild(el("span", "selo", "✓ Você está inscrito"));
+
+    const rod = el("div", "rodape"); const vg = el("div", "vagas");
+    const tx = el("div", "txt");
+    if (livres === 0) tx.textContent = "Lotada";
+    else { tx.appendChild(el("b", null, String(livres))); tx.appendChild(document.createTextNode(livres === 1 ? " vaga disponível" : " vagas disponíveis")); }
+    const pct = a.vagas ? Math.min(100, a.ocupadas / a.vagas * 100) : 100;
+    const br = el("div", "barra" + (pct >= 100 ? " cheia" : pct >= 75 ? " quase" : "")); const i = el("i"); i.style.width = pct + "%"; br.appendChild(i);
+    vg.appendChild(tx); vg.appendChild(br); rod.appendChild(vg);
+
+    let bt;
+    if (a.minha) {
+      bt = el("button", "btn acao " + (podeCancelar ? "cancelar" : "off"), podeCancelar ? "Cancelar" : "Confirmado");
+      if (podeCancelar) bt.onclick = () => modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, "Sua vaga vai ser liberada para outra pessoa."],
+        [["Voltar", "btn-sec"], ["Cancelar aula", "btn-verm", () => acao("cancelar", a)]]);
+      else bt.disabled = true;
+    } else if (encerrada) { bt = el("button", "btn acao off", "Encerrada"); bt.disabled = true; }
+    else if (livres === 0) { bt = el("button", "btn acao off", "Lotada"); bt.disabled = true; }
+    else {
+      bt = el("button", "btn acao reservar", "Reservar");
+      bt.onclick = () => modal("Confirmar reserva", [`${a.atividade}`, `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" })}, das ${hora(a.inicio)} às ${hora(fim(a))}`, a.local ? "📍 " + a.local : ""].filter(Boolean),
+        [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => acao("reservar", a)]]);
+    }
+    rod.appendChild(bt); c.appendChild(rod);
+    return c;
+  }
+
+  async function acao(tipo, a) {
+    if (ocupado) return; ocupado = true;
+    const { error } = await sb.rpc(tipo, { p_token: token, p_aula: a.id });
+    ocupado = false;
+    if (error) toast(msgErro(error), "erro");
+    else toast(tipo === "reservar" ? "Reserva confirmada! 🎉" : "Reserva cancelada.", "ok");
+    await carregar(true);
+  }
+
+  // ---------- abas / atualização ----------
+  $("#abaAgenda").onclick = () => { aba = "agenda"; $("#abaAgenda").classList.add("on"); $("#abaMinhas").classList.remove("on"); render(); window.scrollTo({ top: 0 }); };
+  $("#abaMinhas").onclick = () => { aba = "minhas"; $("#abaMinhas").classList.add("on"); $("#abaAgenda").classList.remove("on"); render(); window.scrollTo({ top: 0 }); };
+  let carregadoEm = Date.now();
+  const _carregar = carregar;
+  carregar = async (s) => { const ok = await _carregar(s); if (ok) carregadoEm = Date.now(); return ok; };
+  setInterval(() => { if (token && document.visibilityState === "visible" && !ocupado) carregar(true); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (token && document.visibilityState === "visible") carregar(true); });
+
+  if (token) iniciarApp();
+})();
+</script>
+</body>
+</html>
