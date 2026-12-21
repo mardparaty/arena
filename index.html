@@ -143,33 +143,11 @@
     <div class="titulo" id="subtitulo">Arena de Esportes &amp; Wellness</div>
   </div>
   <div class="cartao-login">
-    <div class="abas-login">
-      <button type="button" id="tabEntrar" class="on">Já tenho cadastro</button>
-      <button type="button" id="tabCadastro">Primeiro acesso</button>
-    </div>
     <div class="erro-login" id="erroLogin"></div>
     <form id="formEntrar" autocomplete="on">
       <div class="campo"><label for="eEmail">E-mail usado na compra do ingresso</label>
         <input id="eEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required></div>
-      <div class="campo"><label for="eTel">WhatsApp cadastrado</label>
-        <input id="eTel" class="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></div>
       <button class="btn btn-ouro" type="submit">Entrar</button>
-    </form>
-    <form id="formCadastro" autocomplete="on" style="display:none">
-      <div id="passo1">
-        <div class="campo"><label for="cEmail">E-mail usado na compra do ingresso</label>
-          <input id="cEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com"></div>
-        <button class="btn btn-ouro" type="submit">Continuar</button>
-      </div>
-      <div id="passo2" style="display:none">
-        <div class="info-ing" id="infoIng"></div>
-        <div id="blocos"></div>
-        <button class="btn btn-ouro" type="submit">Cadastrar e entrar</button>
-        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px">
-          <button type="button" class="linkbtn" id="trocarEmail">← Trocar e-mail</button>
-          <button type="button" class="linkbtn" id="soEu">Cadastrar só eu agora</button>
-        </div>
-      </div>
     </form>
     <div class="ajuda" id="ajuda"></div>
   </div>
@@ -250,7 +228,7 @@
   }
 
   let token = null, dados = null, diaSel = null, catSel = "Todas", aba = "agenda", ocupado = false, carregadoEm = Date.now();
-  try { token = localStorage.getItem("mard_token2"); localStorage.removeItem("mard_token"); } catch (e) {}
+  try { token = localStorage.getItem("mard_token3"); localStorage.removeItem("mard_token"); localStorage.removeItem("mard_token2"); } catch (e) {}
 
   $("#subtitulo").textContent = CFG.SUBTITULO;
   if (CFG.WHATSAPP) {
@@ -283,68 +261,22 @@
   const mascaraTel = e => { let v = e.target.value.replace(/\D/g, ""); if (v.startsWith("55") && v.length > 11) v = v.slice(2); v = v.slice(0, 11);
     e.target.value = v.length > 6 ? `(${v.slice(0, 2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}` : v.length > 2 ? `(${v.slice(0, 2)}) ${v.slice(2)}` : v; };
   document.querySelectorAll("input.tel").forEach(i => i.addEventListener("input", mascaraTel));
-  function modo(m) {
-    if (typeof passo === "function") passo(1);
-    $("#tabEntrar").classList.toggle("on", m === "entrar"); $("#tabCadastro").classList.toggle("on", m === "cadastro");
-    $("#formEntrar").style.display = m === "entrar" ? "block" : "none"; $("#formCadastro").style.display = m === "cadastro" ? "block" : "none";
-    $("#erroLogin").style.display = "none";
-  }
-  $("#tabEntrar").onclick = () => modo("entrar"); $("#tabCadastro").onclick = () => modo("cadastro");
-  try { if (!localStorage.getItem("mard_ja_cadastrou")) modo("cadastro"); } catch (e) {}
+  function modo() { $("#erroLogin").style.display = "none"; }
   function erroLogin(t) { const x = $("#erroLogin"); x.textContent = t; x.style.display = "block"; }
-  async function logar(fn, args, form) {
-    const b = [...form.querySelectorAll("button[type=submit]")].find(x => x.offsetParent) || form.querySelector("button[type=submit]"), txt = b.textContent; b.disabled = true; b.textContent = "Aguarde…";
-    const { data, error } = await sb.rpc(fn, args);
-    b.disabled = false; b.textContent = txt;
-    if (error) { erroLogin(msgErro(error)); return; }
-    token = data.token; try { localStorage.setItem("mard_token2", token); localStorage.setItem("mard_ja_cadastrou", "1"); } catch (e) {}
+  $("#formEntrar").addEventListener("submit", async e => {
+    e.preventDefault(); $("#erroLogin").style.display = "none";
+    const email = $("#eEmail").value.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return erroLogin("Digite um e-mail válido.");
+    const b = e.target.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Aguarde…";
+    const { data, error } = await sb.rpc("cliente_entrar_email", { p_email: email });
+    b.disabled = false; b.textContent = "Entrar";
+    if (error) return erroLogin(msgErro(error));
+    token = data.token; try { localStorage.setItem("mard_token3", token); } catch (e) {}
     iniciarApp();
-  }
-  $("#formEntrar").addEventListener("submit", e => { e.preventDefault();
-    logar("cliente_entrar", { p_email: $("#eEmail").value.trim().toLowerCase(), p_telefone: $("#eTel").value }, e.target); });
-  let verif = null, soEu = false;
-  function passo(n) { $("#passo1").style.display = n === 1 ? "block" : "none"; $("#passo2").style.display = n === 2 ? "block" : "none"; }
-  function montarBlocos(email) {
-    const faltam = verif.limite - verif.cadastrados, box = $("#blocos"); box.replaceChildren();
-    $("#infoIng").textContent = `O e-mail ${email} tem ${verif.limite} ingresso(s) com direito às atividades.` +
-      (verif.cadastrados ? ` ${verif.cadastrados} pessoa(s) já se cadastraram; faltam ${faltam}.` : "") +
-      (faltam > 1 ? ` Preencha os dados de todos os ${faltam} participantes:` : " Preencha seus dados:");
-    for (let k = 1; k <= faltam; k++) {
-      const bl = el("div", k > 1 ? "bloco" : ""); const h = el("h5", null, k === 1 ? "Você" : `Participante ${k}`); bl.appendChild(h);
-      const c1 = el("div", "campo"); c1.appendChild(el("label", null, "Nome completo")); const n = el("input"); n.placeholder = "Nome e sobrenome"; n.className = "pNome"; if (k === 1) n.autocomplete = "name"; c1.appendChild(n); bl.appendChild(c1);
-      const c2 = el("div", "campo"); const l2 = el("label", null, "Telefone / WhatsApp "); if (k > 1) l2.appendChild(el("span", "opc", "(opcional: com ele a pessoa também entra pelo próprio celular)")); c2.appendChild(l2);
-      const t = el("input"); t.type = "tel"; t.inputMode = "tel"; t.placeholder = "(11) 99999-9999"; t.className = "pTel"; t.addEventListener("input", mascaraTel); c2.appendChild(t); bl.appendChild(c2);
-      box.appendChild(bl);
-    }
-    $("#soEu").style.display = faltam > 1 ? "inline" : "none";
-  }
-  $("#trocarEmail").onclick = () => { passo(1); $("#erroLogin").style.display = "none"; };
-  $("#soEu").onclick = () => { soEu = true; $("#formCadastro").requestSubmit(); };
-  $("#formCadastro").addEventListener("submit", async e => {
-    e.preventDefault(); const email = $("#cEmail").value.trim().toLowerCase(); $("#erroLogin").style.display = "none";
-    if ($("#passo1").style.display !== "none") {
-      if (!/^\S+@\S+\.\S+$/.test(email)) return erroLogin("Digite um e-mail válido.");
-      const b = e.target.querySelector("#passo1 button"); b.disabled = true; b.textContent = "Aguarde…";
-      const { data, error } = await sb.rpc("cliente_verificar", { p_email: email });
-      b.disabled = false; b.textContent = "Continuar";
-      if (error) return erroLogin(msgErro(error));
-      if (data.cadastrados >= data.limite) return erroLogin(`Esse e-mail já tem os ${data.limite} cadastro(s) permitidos (1 por ingresso). Toque em "Já tenho cadastro" para entrar.`);
-      verif = data; montarBlocos(email); passo(2); setTimeout(() => document.querySelector(".pNome").focus(), 50); return;
-    }
-    const nomes = [...document.querySelectorAll(".pNome")], tels = [...document.querySelectorAll(".pTel")];
-    const qtd = soEu ? 1 : nomes.length; soEu = false;
-    const pessoas = [];
-    for (let k = 0; k < qtd; k++) {
-      const n = nomes[k].value.trim(), t = tels[k].value;
-      if (!/\S+\s+\S+/.test(n)) { nomes[k].focus(); return erroLogin(k === 0 ? "Digite o seu nome completo (nome e sobrenome)." : `Digite o nome completo do participante ${k + 1}.`); }
-      if (k === 0 && t.replace(/\D/g, "").length < 10) { tels[0].focus(); return erroLogin(ERROS.TELEFONE_INVALIDO); }
-      pessoas.push({ nome: n, telefone: t });
-    }
-    logar("cliente_cadastrar_grupo", { p_email: email, p_pessoas: pessoas }, e.target);
   });
   $("#btnSair").onclick = async () => {
     if (token) await sb.rpc("cliente_sair", { p_token: token });
-    token = null; dados = null; try { localStorage.removeItem("mard_token2"); } catch (e) {}
+    token = null; dados = null; try { localStorage.removeItem("mard_token3"); } catch (e) {}
     $("#app").style.display = "none"; $("#login").style.display = "flex"; modo("entrar");
   };
 
@@ -360,20 +292,16 @@
     dados = data; carregadoEm = Date.now(); render(); return true;
   }
   async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block"; await carregar(); }
-  const nomeDe = id => { const p = dados.pessoas.find(x => x.id === id); return p ? primeiro(p.nome) : "?"; };
+  const nomeDe = id => { const p = dados.pessoas.find(x => x.id === id); return p ? p.nome : "?"; };
 
   // ---------- RENDER ----------
   function render() {
     if (!dados) return;
-    $("#ola").textContent = `Olá, ${primeiro(dados.eu.nome)}! Escolha suas aulas.`;
+    $("#ola").textContent = "Olá! Escolha suas aulas.";
     let ing = $("#ingressosTxt"); if (!ing) { ing = el("div", "ingressos"); ing.id = "ingressosTxt"; $("#ola").after(ing); }
     ing.replaceChildren();
     const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
-    ing.appendChild(document.createTextNode(txt + " · "));
-    const bp = el("button", "linkbtn", `Participantes: ${dados.pessoas.length} de ${dados.limite_cadastros}`); bp.onclick = verPessoas; ing.appendChild(bp);
-    if (dados.pessoas.length < dados.limite_cadastros) {
-      ing.appendChild(document.createTextNode(" · ")); const bl = el("button", "linkbtn", "+ cadastrar pessoa"); bl.onclick = novaPessoa; ing.appendChild(bl);
-    }
+    ing.appendChild(document.createTextNode(txt));
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
 
     const aulas = dados.aulas, minhas = aulas.filter(a => a.inscritos.length);
@@ -467,13 +395,12 @@
       const travado = conflito || (ja && !st.podeCancelar) || (!ja && (st.encerrada || st.livres === 0));
       const lb = el("label", "pessoa" + (travado ? " off" : "")); const cb = el("input"); cb.type = "checkbox"; cb.checked = marcados.has(p.id); cb.disabled = !!travado;
       cb.onchange = () => cb.checked ? marcados.add(p.id) : marcados.delete(p.id);
-      const t = el("div"); t.appendChild(el("b", null, p.nome + (p.id === dados.eu.id ? " (você)" : "")));
+      const t = el("div"); t.appendChild(el("b", null, p.nome));
       if (conflito) t.appendChild(el("small", null, `Já tem ${conflito.atividade} às ${hora(conflito.inicio)}`));
       else if (ja && !st.podeCancelar) t.appendChild(el("small", null, "Prazo de cancelamento encerrado"));
       lb.appendChild(cb); lb.appendChild(t); box.appendChild(lb);
     });
-    const linhas = [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`, "Quem vai nesta aula?"];
-    if (dados.pessoas.length < dados.limite_cadastros) linhas.push(`Faltam ${dados.limite_cadastros - dados.pessoas.length} cadastro(s): só aparece aqui quem já fez o cadastro com este e-mail.`);
+    const linhas = [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`, "Marque um ingresso para cada pessoa que vai nesta aula:"];
     modal(a.inscritos.length ? "Alterar reserva" : "Reservar", linhas, [["Voltar", "btn-sec"], ["Salvar", "btn-verde", () => salvar(a, [...marcados])]], box);
   }
 
