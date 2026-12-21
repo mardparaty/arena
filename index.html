@@ -200,7 +200,9 @@
     AULA_NAO_ENCONTRADA: "Essa aula não está mais disponível."
   };
   const msgErro = e => { const m = (e && e.message) || "";
-                         if (m.includes("CONFLITO_HORARIO|")) return `Você já tem ${m.split("|")[1]} agendada nesse horário. Para trocar, cancele essa reserva primeiro.`;
+                         if (m.includes("CONFLITO_HORARIO|")) { const p = m.split("|"); const sobra = +p[2] || 0;
+                           return sobra > 0 ? `Nesse horário você só pode incluir mais ${sobra} pessoa(s): já tem ${p[1]}.`
+                                            : `Todos os seus ingressos já estão em uso nesse horário (${p[1]}). Para trocar, cancele uma reserva primeiro.`; }
                          if (m.includes("VAGAS_INSUFICIENTES|")) { const n = m.split("|")[1]; return n === "1" ? "Só resta 1 vaga nessa aula." : `Só restam ${n} vagas nessa aula.`; }
                          for (const k in ERROS) if (m.includes(k)) return ERROS[k];
                          return "Não foi possível concluir agora. Verifique sua internet e tente de novo."; };
@@ -327,7 +329,7 @@
     if (c.cancelar_ate_min) r.push(`Cancelamentos até ${tempo(c.cancelar_ate_min)} antes da aula.`);
     if (c.max_por_dia) r.push(`Até ${c.max_por_dia} aula(s) por dia.`);
     if (c.max_total) r.push(`Até ${c.max_total} aula(s) no evento.`);
-    r.push("Não é possível ter duas aulas no mesmo horário. Chegue 10 minutos antes.");
+    r.push("No mesmo horário, cada ingresso vale para 1 pessoa em 1 aula. Chegue 10 minutos antes.");
     $("#regras").textContent = r.join(" ");
   }
   const tempo = m => m % 60 === 0 ? (m / 60 === 1 ? "1 hora" : m / 60 + " horas") : m + " min";
@@ -352,8 +354,13 @@
     if (det.length) c.appendChild(el("div", "det", det.join(" · ")));
     if (a.observacao) c.appendChild(el("div", "det", a.observacao));
     if (a.meus_lugares > 0) c.appendChild(el("span", "selo", a.meus_lugares > 1 ? `✓ Reservado para ${a.meus_lugares} pessoas` : "✓ Você está inscrito"));
-    const conflito = !a.meus_lugares && conflitoCom(a);
-    if (conflito && !encerrada && livres > 0) c.appendChild(el("div", "nota", `⚠️ Horário ocupado: você já tem ${conflito.atividade} às ${hora(conflito.inicio)}.`));
+    const sob = !a.meus_lugares ? sobreposicao(a) : { usados: 0, lista: [] };
+    const disponivel = Math.max(0, (a.direito || 0) - sob.usados);
+    const conflito = sob.usados > 0 && disponivel === 0;
+    const descr = sob.lista.map(o => `${o.atividade} às ${hora(o.inicio)}${o.meus_lugares > 1 ? ` (${o.meus_lugares} pessoas)` : ""}`).join(", ");
+    if (!encerrada && livres > 0 && sob.usados > 0) c.appendChild(el("div", "nota", conflito
+      ? `⚠️ Horário ocupado: você já tem ${descr}.`
+      : `ℹ️ Nesse horário você já tem ${descr}. Ainda pode incluir ${disponivel} pessoa(s).`));
 
     const rod = el("div", "rodape"); const vg = el("div", "vagas");
     const tx = el("div", "txt");
@@ -373,17 +380,17 @@
     else if (livres === 0) { bt = el("button", "btn acao off", "Lotada"); bt.disabled = true; }
     else if (conflito) {
       bt = el("button", "btn acao off", "Reservar");
-      bt.onclick = () => modal("Horário ocupado", [`Você já tem ${conflito.atividade} agendada das ${hora(conflito.inicio)} às ${hora(fim(conflito))}.`, "Não é possível agendar duas aulas no mesmo horário. Se quiser trocar, cancele a outra reserva primeiro."],
+      bt.onclick = () => modal("Horário ocupado", [`Você já tem ${descr} nesse horário.`, a.direito > 1 ? `Seus ${a.direito} ingressos já estão em uso nesse horário. Se quiser trocar, cancele uma das reservas primeiro.` : "Não é possível agendar duas aulas no mesmo horário. Se quiser trocar, cancele a outra reserva primeiro."],
         [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]);
     }
     else {
       bt = el("button", "btn acao reservar", "Reservar");
-      const max = Math.max(1, Math.min(a.direito || 1, livres));
+      const max = Math.max(1, Math.min(disponivel || 1, livres));
       bt.onclick = () => {
         let qtd = 1, extra = null;
         if (max > 1) {
           extra = el("div");
-          extra.appendChild(el("p", null, `Para quantas pessoas? Seus ingressos permitem até ${Math.min(a.direito, max)} nesta aula.`));
+          extra.appendChild(el("p", null, `Para quantas pessoas? Você pode incluir até ${max} nesta aula.`));
           const passo = el("div", "passo"); const menos = el("button", null, "−"), mais = el("button", null, "+"), n = el("b", null, "1");
           const upd = () => { n.textContent = qtd; menos.disabled = qtd <= 1; mais.disabled = qtd >= max; };
           menos.onclick = () => { if (qtd > 1) qtd--; upd(); }; mais.onclick = () => { if (qtd < max) qtd++; upd(); };
@@ -397,9 +404,10 @@
     return c;
   }
 
-  function conflitoCom(a) {
+  function sobreposicao(a) {
     const i1 = new Date(a.inicio).getTime(), f1 = i1 + a.duracao_min * 60000;
-    return dados.aulas.find(o => o.meus_lugares > 0 && o.id !== a.id && new Date(o.inicio).getTime() < f1 && i1 < new Date(o.inicio).getTime() + o.duracao_min * 60000);
+    const lista = dados.aulas.filter(o => o.meus_lugares > 0 && o.id !== a.id && new Date(o.inicio).getTime() < f1 && i1 < new Date(o.inicio).getTime() + o.duracao_min * 60000);
+    return { usados: lista.reduce((s, o) => s + o.meus_lugares, 0), lista };
   }
   async function acao(tipo, a, qtd) {
     if (ocupado) return; ocupado = true;

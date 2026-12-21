@@ -3,7 +3,7 @@
 --  * Passaporte: agenda aulas de 26/12 a 02/01
 --  * Mini pacote: agenda aulas de 29/12 a 02/01
 --  * Cada e-mail agenda, por aula, até a quantidade de ingressos válidos naquele dia
---  * Não deixa ter duas aulas no mesmo horário
+--  * No mesmo horário, o total de pessoas nas reservas não passa da quantidade de ingressos
 -- =====================================================================
 
 -- Tipos de ingresso e período de acesso
@@ -99,7 +99,7 @@ end $$;
 drop function if exists public.reservar(uuid, uuid);
 create or replace function public.reservar(p_token uuid, p_aula uuid, p_lugares int default 1) returns void
 language plpgsql security definer set search_path = public as $$
-declare v_email text; a public.aulas; c public.config; v_ocup int; v_dia int; v_tot int; v_dir int; v_conf text;
+declare v_email text; a public.aulas; c public.config; v_ocup int; v_dia int; v_tot int; v_dir int; v_conf text; v_usados int;
 begin
   v_email := public._email_da_sessao(p_token);
   if p_lugares is null or p_lugares < 1 then raise exception 'LUGARES_INVALIDOS'; end if;
@@ -111,13 +111,18 @@ begin
   if v_dir = 0 then raise exception 'SEM_DIREITO_DIA'; end if;
   if p_lugares > v_dir then raise exception 'ACIMA_DO_DIREITO'; end if;
   if exists (select 1 from public.reservas where aula_id = a.id and email = v_email) then raise exception 'JA_RESERVADO'; end if;
-  select o.atividade || ' às ' || to_char(o.inicio at time zone 'America/Sao_Paulo', 'HH24:MI') into v_conf
+  -- No mesmo horário, a soma de pessoas em todas as reservas não pode passar dos ingressos válidos
+  select coalesce(sum(r.lugares), 0),
+         string_agg(o.atividade || ' às ' || to_char(o.inicio at time zone 'America/Sao_Paulo', 'HH24:MI')
+                    || case when r.lugares > 1 then ' (' || r.lugares || ' pessoas)' else '' end, ', ')
+    into v_usados, v_conf
     from public.reservas r join public.aulas o on o.id = r.aula_id
    where r.email = v_email
      and o.inicio < a.inicio + make_interval(mins => a.duracao_min)
-     and a.inicio < o.inicio + make_interval(mins => o.duracao_min)
-   limit 1;
-  if v_conf is not null then raise exception 'CONFLITO_HORARIO|%', v_conf; end if;
+     and a.inicio < o.inicio + make_interval(mins => o.duracao_min);
+  if v_usados > 0 and v_usados + p_lugares > v_dir then
+    raise exception 'CONFLITO_HORARIO|%|%', v_conf, greatest(v_dir - v_usados, 0);
+  end if;
   select coalesce(sum(lugares), 0) into v_ocup from public.reservas where aula_id = a.id;
   if v_ocup >= a.vagas then raise exception 'LOTADA'; end if;
   if v_ocup + p_lugares > a.vagas then raise exception 'VAGAS_INSUFICIENTES|%', a.vagas - v_ocup; end if;
