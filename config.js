@@ -16,7 +16,7 @@ window.MARD_CONFIG = {
   // Professores Bodytech: "nome" precisa ser igual ao campo Professor da aula no painel
   PROFESSORES: [
     { nome: "Pamela", funcao: "Supervisora", foto: "" },
-    { nome: "Carol Neves", funcao: "Atleta · Bike", foto: "prof/carol.jpg" },
+    { nome: "Carol Neves", funcao: "Atleta influencer", foto: "prof/carol.jpg" },
     { nome: "Laís Giannini", funcao: "Funcional", foto: "prof/lais.jpg" },
     { nome: "Ana Carolina Melo", funcao: "Pilates e Yoga", foto: "" },
     { nome: "William Rodrigues", funcao: "Bike", foto: "prof/will.jpg" }
