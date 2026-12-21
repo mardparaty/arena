@@ -128,6 +128,12 @@
   .passo button[disabled]{opacity:.35}
   .passo b{font-size:28px;min-width:40px;text-align:center}
   .nota{font-size:12.5px;color:var(--ouro2);margin-top:8px;font-weight:600}
+  .avatar{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;flex:none;background:#E9E1CF;color:#0F4A40;font-weight:700;border:2px solid #C29B57}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .prof-linha{display:flex;align-items:center;gap:8px;margin-top:8px;background:none;border:0;padding:0;font:inherit;font-size:13px;color:inherit;cursor:pointer;text-align:left}
+  .profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin-top:6px}
+  .prof{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+  .prof b{font-size:14px;margin-top:4px}.prof small{font-size:12px;color:var(--cinza)}
   .ingressos{font-size:12px;opacity:.8;margin:-8px 0 12px}
   .regras{font-size:12.5px;color:var(--cinza);text-align:center;padding:18px 10px 6px;line-height:1.5}
   .carregando{text-align:center;padding:60px 0;color:var(--cinza)}
@@ -370,6 +376,7 @@
     ing.replaceChildren();
     const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
     ing.appendChild(document.createTextNode(txt + " · "));
+    if (PROFS.length) { const bpr = el("button", "linkbtn", "Professores Bodytech"); bpr.onclick = verProfessores; ing.appendChild(bpr); ing.appendChild(document.createTextNode(" · ")); }
     const bp = el("button", "linkbtn", `Participantes: ${dados.pessoas.length} de ${dados.limite_cadastros}`); bp.onclick = verPessoas; ing.appendChild(bp);
     if (dados.pessoas.length < dados.limite_cadastros) {
       ing.appendChild(document.createTextNode(" · ")); const bl = el("button", "linkbtn", "+ cadastrar pessoa"); bl.onclick = novaPessoa; ing.appendChild(bl);
@@ -425,8 +432,10 @@
     esq.appendChild(el("div", "cat", a.categoria)); esq.appendChild(el("h3", null, a.atividade));
     l1.appendChild(esq); l1.appendChild(el("div", "hora", `${hora(a.inicio)}–${hora(fim(a))}`)); c.appendChild(l1);
     const det = []; if (aba !== "agenda") det.push(fmt(a.inicio, { weekday: "short", day: "2-digit", month: "2-digit" }));
-    if (a.local) det.push("📍 " + a.local); if (a.instrutor) det.push("Com " + a.instrutor);
+    const pf = acharProf(a.instrutor);
+    if (a.local) det.push("📍 " + a.local); if (a.instrutor && !pf) det.push("Com " + a.instrutor);
     if (det.length) c.appendChild(el("div", "det", det.join(" · ")));
+    if (pf) { const pr = el("button", "prof-linha"); pr.type = "button"; pr.appendChild(avatar(pf, 30)); const t = el("span"); t.appendChild(document.createTextNode("Com ")); t.appendChild(el("b", null, pf.nome)); pr.appendChild(t); pr.onclick = verProfessores; c.appendChild(pr); }
     if (a.observacao) c.appendChild(el("div", "det", a.observacao));
     if (a.inscritos.length) c.appendChild(el("span", "selo", "✓ " + (dados.pessoas.length > 1 ? "Inscritos: " + a.inscritos.map(nomeDe).join(", ") : "Você está inscrito")));
     if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length) {
@@ -485,6 +494,22 @@
     if (error) toast(msgErro(error), "erro");
     else toast(!ids.length ? "Reserva cancelada." : antes ? "Reserva atualizada." : (ids.length > 1 ? `Reserva confirmada para ${ids.length} pessoas! 🎉` : "Reserva confirmada! 🎉"), "ok");
     await carregar(true);
+  }
+
+  // ---------- PROFESSORES ----------
+  const PROFS = (window.MARD_CONFIG && window.MARD_CONFIG.PROFESSORES) || [];
+  const semAcento = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  function acharProf(n) { const x = semAcento(n); if (!x) return null; return PROFS.find(p => semAcento(p.nome) === x) || null; }
+  function avatar(p, tam) {
+    const d = el("span", "avatar"); d.style.width = d.style.height = tam + "px";
+    if (p.foto) { const i = el("img"); i.src = p.foto; i.alt = p.nome; i.loading = "lazy"; d.appendChild(i); }
+    else { d.textContent = p.nome.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase(); d.style.fontSize = Math.round(tam * .36) + "px"; }
+    return d;
+  }
+  function verProfessores() {
+    const box = el("div", "profs");
+    PROFS.forEach(p => { const d = el("div", "prof"); d.appendChild(avatar(p, 84)); d.appendChild(el("b", null, p.nome)); d.appendChild(el("small", null, p.funcao)); box.appendChild(d); });
+    modal("Professores Bodytech", ["Quem vai comandar as atividades da Arena."], [["Fechar", "btn-sec"]], box);
   }
 
   function verPessoas() {

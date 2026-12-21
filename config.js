@@ -11,5 +11,14 @@ window.MARD_CONFIG = {
   EVENTO: "MAR'D PARATY",
   SUBTITULO: "Arena de Esportes & Wellness",
   LOCAL_PADRAO: "Beach Club",
-  WHATSAPP: "5511999292108" // contato de ajuda que aparece no app
+  WHATSAPP: "5511999292108", // contato de ajuda que aparece no app
+
+  // Professores Bodytech: "nome" precisa ser igual ao campo Professor da aula no painel
+  PROFESSORES: [
+    { nome: "Pamela", funcao: "Supervisora", foto: "" },
+    { nome: "Carol Neves", funcao: "Atleta · Bike", foto: "prof/carol.jpg" },
+    { nome: "Laís Giannini", funcao: "Funcional", foto: "prof/lais.jpg" },
+    { nome: "Ana Carolina Melo", funcao: "Pilates e Yoga", foto: "" },
+    { nome: "William Rodrigues", funcao: "Bike", foto: "prof/will.jpg" }
+  ]
 };
