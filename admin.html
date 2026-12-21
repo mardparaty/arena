@@ -151,11 +151,11 @@
         <h2 style="margin:0">Participantes (<span id="hTot">0</span>)</h2>
         <div class="row"><input id="hBusca" placeholder="Buscar nome ou e-mail" style="width:240px">
           <input id="hNovoEmail" placeholder="adicionar e-mail" style="width:190px"><input id="hNovoNome" placeholder="nome" style="width:140px">
-          <select id="hNovoTipo" style="width:130px"><option>Passaporte</option><option>Mini pacote</option></select>
+          <select id="hNovoTipo" style="width:130px"><option>Passaporte</option><option>Mini pacote</option><option>Avulso 27/12</option><option>Avulso 29/12</option><option>Avulso 31/12</option></select>
           <input id="hNovoQtd" type="number" min="1" value="1" style="width:64px" title="quantidade">
           <button class="s mini" id="btAddHab">Adicionar</button></div>
       </div>
-      <table style="margin-top:10px"><thead><tr><th>Nome</th><th>E-mail</th><th>Passaportes</th><th>Mini pacotes</th><th>Reservas</th><th>Acesso</th><th></th></tr></thead><tbody id="hLista"></tbody></table>
+      <table style="margin-top:10px"><thead><tr><th>Nome</th><th>E-mail</th><th>Passaportes</th><th>Mini pacotes</th><th>Festa + retirada</th><th>Reservas</th><th>Acesso</th><th></th></tr></thead><tbody id="hLista"></tbody></table>
       <div class="muted" id="hMais" style="margin-top:8px"></div>
     </div>
   </div>
@@ -384,6 +384,7 @@
       tr.appendChild(el("td", null, h.nome || "—")); tr.appendChild(el("td", null, h.email));
       const ii = ingr[h.email] || {};
       tr.appendChild(el("td", null, String(ii["Passaporte"] || 0))); tr.appendChild(el("td", null, String(ii["Mini pacote"] || 0)));
+      tr.appendChild(el("td", "muted", Object.entries(ii).filter(([t]) => t.startsWith("Avulso")).map(([t, q]) => `${q}× ${t.slice(7)}`).join(", ") || "—"));
       tr.appendChild(el("td", null, String(contagem[h.email] || 0)));
       tr.appendChild(el("td", null, h.ativo ? "Liberado" : "Bloqueado"));
       const td = el("td"); const bt = el("button", h.ativo ? "d mini" : "s mini", h.ativo ? "Bloquear" : "Liberar");
