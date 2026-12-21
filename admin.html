@@ -101,6 +101,7 @@
           <div><label>Vagas</label><input id="aVagas" type="number" min="0" value="12" required></div>
           <div class="g2"><label>Local</label><input id="aLocal"></div>
           <div><label>Instrutor (opcional)</label><input id="aInst"></div>
+          <div><label>Exclusiva para ingresso</label><select id="aExig"><option value="">Todos com acesso no dia</option><option value="Escuna">Passeio de Escuna</option></select></div>
           <div class="g2"><label>Observação para o cliente (opcional)</label><input id="aObs" placeholder="Ex.: traga toalha e água"></div>
         </div>
         <div style="margin-top:12px" id="boxRepetir">
@@ -151,11 +152,11 @@
         <h2 style="margin:0">Participantes (<span id="hTot">0</span>)</h2>
         <div class="row"><input id="hBusca" placeholder="Buscar nome ou e-mail" style="width:240px">
           <input id="hNovoEmail" placeholder="adicionar e-mail" style="width:190px"><input id="hNovoNome" placeholder="nome" style="width:140px">
-          <select id="hNovoTipo" style="width:130px"><option>Passaporte</option><option>Mini pacote</option><option>Avulso 27/12</option><option>Avulso 29/12</option><option>Avulso 31/12</option></select>
+          <select id="hNovoTipo" style="width:130px"><option>Passaporte</option><option>Mini pacote</option><option>Avulso 27/12</option><option>Avulso 29/12</option><option>Avulso 31/12</option><option>Escuna</option></select>
           <input id="hNovoQtd" type="number" min="1" value="1" style="width:64px" title="quantidade">
           <button class="s mini" id="btAddHab">Adicionar</button></div>
       </div>
-      <table style="margin-top:10px"><thead><tr><th>Nome</th><th>E-mail</th><th>Passaportes</th><th>Mini pacotes</th><th>Festa + retirada</th><th>Reservas</th><th>Acesso</th><th></th></tr></thead><tbody id="hLista"></tbody></table>
+      <table style="margin-top:10px"><thead><tr><th>Nome</th><th>E-mail</th><th>Passaportes</th><th>Mini pacotes</th><th>Outros</th><th>Reservas</th><th>Acesso</th><th></th></tr></thead><tbody id="hLista"></tbody></table>
       <div class="muted" id="hMais" style="margin-top:8px"></div>
     </div>
   </div>
@@ -263,7 +264,7 @@
       const tr = el("tr", a.ativa ? "" : "inativa");
       const fimIso = new Date(new Date(a.inicio).getTime() + a.duracao_min * 60000).toISOString();
       tr.appendChild(el("td", null, `${hm(a.inicio)}–${hm(fimIso)}`));
-      const tdA = el("td"); tdA.appendChild(el("b", null, a.atividade)); tdA.appendChild(el("div", "muted", a.categoria + (a.instrutor ? " · " + a.instrutor : "") + (a.ativa ? "" : " · OCULTA"))); tr.appendChild(tdA);
+      const tdA = el("td"); tdA.appendChild(el("b", null, a.atividade)); tdA.appendChild(el("div", "muted", a.categoria + (a.instrutor ? " · " + a.instrutor : "") + (a.tipo_exigido ? " · só " + a.tipo_exigido : "") + (a.ativa ? "" : " · OCULTA"))); tr.appendChild(tdA);
       tr.appendChild(el("td", "muted", a.local || ""));
       const pct = a.vagas ? a.ocupadas / a.vagas : 1;
       const tdI = el("td"); tdI.appendChild(el("span", "pill " + (pct >= 1 ? "cheia" : pct >= .75 ? "quase" : ""), `${a.ocupadas}/${a.vagas}`)); tr.appendChild(tdI);
@@ -315,14 +316,14 @@
   function editar(a) {
     editando = a.id; $("#fTitulo").textContent = "Editar aula";
     $("#aAtiv").value = a.atividade; $("#aCat").value = a.categoria; $("#aData").value = ymd(a.inicio); $("#aHoras").value = hm(a.inicio);
-    $("#aDur").value = a.duracao_min; $("#aVagas").value = a.vagas; $("#aLocal").value = a.local || ""; $("#aInst").value = a.instrutor || ""; $("#aObs").value = a.observacao || "";
+    $("#aDur").value = a.duracao_min; $("#aVagas").value = a.vagas; $("#aLocal").value = a.local || ""; $("#aInst").value = a.instrutor || ""; $("#aObs").value = a.observacao || ""; $("#aExig").value = a.tipo_exigido || "";
     $("#boxRepetir").classList.add("hide"); $("#btCancelEd").classList.remove("hide"); $("#btSalvarAula").textContent = "Salvar alterações";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function limparForm() {
     editando = null; $("#fTitulo").textContent = "Nova aula"; $("#btSalvarAula").textContent = "Adicionar aula(s)";
     $("#boxRepetir").classList.remove("hide"); $("#btCancelEd").classList.add("hide");
-    ["#aAtiv", "#aHoras", "#aInst", "#aObs"].forEach(s => $(s).value = "");
+    ["#aAtiv", "#aHoras", "#aInst", "#aObs", "#aExig"].forEach(s => $(s).value = "");
     document.querySelectorAll("#diasRep input").forEach(c => c.checked = false);
   }
   $("#btCancelEd").onclick = limparForm;
@@ -332,7 +333,7 @@
     const ruim = horas.find(h => !/^\d{1,2}[:h]\d{2}$/.test(h)); if (ruim || !horas.length) return msg("#aulaMsg", `Horário inválido: ${ruim || ""}. Use o formato 07:00.`, "erro");
     const norm = h => { const [x, y] = h.split(/[:h]/); return x.padStart(2, "0") + ":" + y; };
     const base = { atividade: $("#aAtiv").value.trim(), categoria: $("#aCat").value, duracao_min: +$("#aDur").value, vagas: +$("#aVagas").value,
-                   local: $("#aLocal").value.trim() || null, instrutor: $("#aInst").value.trim() || null, observacao: $("#aObs").value.trim() || null };
+                   local: $("#aLocal").value.trim() || null, instrutor: $("#aInst").value.trim() || null, observacao: $("#aObs").value.trim() || null, tipo_exigido: $("#aExig").value || null };
     let error;
     if (editando) {
       if (horas.length > 1) return msg("#aulaMsg", "Na edição, informe só um horário.", "erro");
@@ -384,7 +385,7 @@
       tr.appendChild(el("td", null, h.nome || "—")); tr.appendChild(el("td", null, h.email));
       const ii = ingr[h.email] || {};
       tr.appendChild(el("td", null, String(ii["Passaporte"] || 0))); tr.appendChild(el("td", null, String(ii["Mini pacote"] || 0)));
-      tr.appendChild(el("td", "muted", Object.entries(ii).filter(([t]) => t.startsWith("Avulso")).map(([t, q]) => `${q}× ${t.slice(7)}`).join(", ") || "—"));
+      tr.appendChild(el("td", "muted", Object.entries(ii).filter(([t]) => t !== "Passaporte" && t !== "Mini pacote").map(([t, q]) => `${q}× ${t.replace("Avulso ", "Festa ")}`).join(", ") || "—"));
       tr.appendChild(el("td", null, String(contagem[h.email] || 0)));
       tr.appendChild(el("td", null, h.ativo ? "Liberado" : "Bloqueado"));
       const td = el("td"); const bt = el("button", h.ativo ? "d mini" : "s mini", h.ativo ? "Bloquear" : "Liberar");

@@ -281,7 +281,7 @@
     const nome = (dados.nome || "").split(" ")[0];
     $("#ola").textContent = nome ? `Olá, ${nome}! Escolha suas aulas.` : "Escolha suas aulas.";
     let ing = $("#ingressosTxt"); if (!ing) { ing = el("div", "ingressos"); ing.id = "ingressosTxt"; $("#ola").after(ing); }
-    ing.textContent = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
+    ing.textContent = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
     const av = $("#avisoBox"); av.replaceChildren();
     if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
 
