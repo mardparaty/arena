@@ -44,6 +44,17 @@
   .btn-ouro{background:var(--ouro);color:#fff;width:100%;font-size:16px}
   .btn-ouro:active{background:var(--ouro2)}
   .btn[disabled]{opacity:.6;cursor:default}
+  .abas-login{display:flex;background:rgba(0,0,0,.18);border-radius:12px;padding:4px;margin-bottom:16px}
+  .abas-login button{flex:1;background:transparent;color:#fff;opacity:.75;padding:10px 6px;border-radius:9px;font-weight:600;font-size:14px}
+  .abas-login button.on{background:rgba(255,255,255,.16);opacity:1}
+  .dica{font-size:12.5px;opacity:.85;line-height:1.45;margin:-2px 0 14px}
+  .pessoas{margin:12px 0 4px;display:flex;flex-direction:column;gap:8px}
+  .pessoa{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--areia2);border-radius:12px;cursor:pointer}
+  .pessoa input{width:22px;height:22px;accent-color:var(--verde)}
+  .pessoa.off{opacity:.5;cursor:default}
+  .pessoa small{display:block;color:var(--cinza);font-size:12px}
+  .folha .campo input{border:1px solid var(--areia2)}
+  .linkbtn{background:none;color:#fff;text-decoration:underline;font-size:12.5px;opacity:.9;padding:0}
   .ajuda{text-align:center;font-size:13px;margin-top:16px;opacity:.85}
   .ajuda a{color:#fff}
   .erro-login{background:rgba(180,68,47,.18);border:1px solid rgba(255,140,120,.5);color:#ffe3dc;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px;display:none}
@@ -127,15 +138,31 @@
     <img class="logo-img" src="logo.png" alt="Réveillon Mar'D Paraty 2027">
     <div class="titulo" id="subtitulo">Arena de Esportes &amp; Wellness</div>
   </div>
-  <form class="cartao-login" id="formLogin" autocomplete="on">
-    <div class="erro-login" id="erroLogin"></div>
-    <div class="campo">
-      <label for="email">E-mail usado na compra do ingresso</label>
-      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+  <div class="cartao-login">
+    <div class="abas-login">
+      <button type="button" id="tabEntrar" class="on">Já tenho cadastro</button>
+      <button type="button" id="tabCadastro">Primeiro acesso</button>
     </div>
-    <button class="btn btn-ouro" id="btnEntrar" type="submit">Entrar</button>
+    <div class="erro-login" id="erroLogin"></div>
+    <form id="formEntrar" autocomplete="on">
+      <div class="campo"><label for="eEmail">E-mail usado na compra do ingresso</label>
+        <input id="eEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required></div>
+      <div class="campo"><label for="eTel">WhatsApp cadastrado</label>
+        <input id="eTel" class="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></div>
+      <button class="btn btn-ouro" type="submit">Entrar</button>
+    </form>
+    <form id="formCadastro" autocomplete="on" style="display:none">
+      <div class="campo"><label for="cNome">Nome completo</label>
+        <input id="cNome" autocomplete="name" placeholder="Nome e sobrenome" required></div>
+      <div class="campo"><label for="cTel">Telefone / WhatsApp</label>
+        <input id="cTel" class="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></div>
+      <div class="campo"><label for="cEmail">E-mail usado na compra do ingresso</label>
+        <input id="cEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required></div>
+      <p class="dica">Comprou mais de um ingresso com o mesmo e-mail? Cada pessoa pode fazer o próprio cadastro com esse e-mail (1 cadastro por ingresso).</p>
+      <button class="btn btn-ouro" type="submit">Cadastrar e entrar</button>
+    </form>
     <div class="ajuda" id="ajuda"></div>
-  </form>
+  </div>
 </section>
 
 <!-- ================= APP ================= -->
@@ -179,55 +206,53 @@
   const TZ = "America/Sao_Paulo";
   const $ = s => document.querySelector(s);
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const primeiro = n => (n || "").trim().split(/\s+/)[0];
 
-  const CORES = { "Wellness": "#7A9E5F", "Esporte": "#1E8A8C", "Treino": "#C29B57", "Treinos": "#C29B57",
-                  "Clínica": "#1E8A8C", "Clínicas": "#1E8A8C", "Campeonato": "#B4442F", "Mini campeonato": "#B4442F",
-                  "Experiência": "#5B6FA8", "Experiências": "#5B6FA8", "Passeio": "#5B6FA8" };
+  const CORES = { "Wellness": "#7A9E5F", "Esporte": "#1E8A8C", "Treinos": "#C29B57", "Clínicas": "#1E8A8C",
+                  "Mini campeonato": "#B4442F", "Experiências": "#5B6FA8" };
   const ERROS = {
-    NAO_HABILITADO: "Não encontramos esse e-mail na lista de participantes. Use o mesmo e-mail da compra do ingresso.",
+    NAO_HABILITADO: "Esse e-mail não está na lista de participantes com acesso às atividades. Use o mesmo e-mail da compra do ingresso.",
+    CADASTRO_NAO_ENCONTRADO: "Não encontramos cadastro com esse e-mail e WhatsApp. Se é seu primeiro acesso, toque em \"Primeiro acesso\".",
+    JA_CADASTRADO: "Já existe um cadastro com esse e-mail e WhatsApp. Toque em \"Já tenho cadastro\" para entrar.",
+    NOME_INVALIDO: "Digite o nome completo (nome e sobrenome).",
+    TELEFONE_INVALIDO: "Digite o WhatsApp com DDD, por exemplo (11) 99999-9999.",
     SESSAO_EXPIRADA: "Sua sessão expirou. Entre de novo.",
     LOTADA: "Essa aula acabou de lotar.",
-    SEM_DIREITO_DIA: "Seu ingresso não dá acesso às aulas desse dia.",
-    ACIMA_DO_DIREITO: "Você escolheu mais pessoas do que seus ingressos permitem para esse dia.",
-    LUGARES_INVALIDOS: "Escolha para quantas pessoas é a reserva.",
-    JA_RESERVADO: "Você já está nessa aula.",
-    CONFLITO_HORARIO: "Já existe uma aula agendada por você nesse horário. Para trocar, cancele a outra primeiro.",
-    VAGAS_INSUFICIENTES: "Não há vagas suficientes para essa quantidade de pessoas.",
-    LIMITE_DIA: "Você atingiu o limite de aulas para esse dia.",
-    LIMITE_TOTAL: "Você atingiu o limite de aulas do evento.",
-    RESERVA_NAO_ENCONTRADA: "Essa reserva não existe mais. Atualize a página.",
+    SEM_DIREITO_DIA: "Seu ingresso não dá acesso a essa atividade.",
+    PESSOA_INVALIDA: "Pessoa inválida. Atualize a página.",
     RESERVAS_ENCERRADAS: "As reservas para essa aula já foram encerradas.",
-    CANCELAMENTO_ENCERRADO: "O prazo para cancelar essa aula já passou.",
+    CANCELAMENTO_ENCERRADO: "O prazo para cancelar ou tirar pessoas dessa aula já passou.",
     AULA_NAO_ENCONTRADA: "Essa aula não está mais disponível."
   };
-  const msgErro = e => { const m = (e && e.message) || "";
-                         if (m.includes("CONFLITO_HORARIO|")) { const p = m.split("|"); const sobra = +p[2] || 0;
-                           return sobra > 0 ? `Nesse horário você só pode incluir mais ${sobra} pessoa(s): já tem ${p[1]}.`
-                                            : `Todos os seus ingressos já estão em uso nesse horário (${p[1]}). Para trocar, cancele uma reserva primeiro.`; }
-                         if (m.includes("VAGAS_INSUFICIENTES|")) { const n = m.split("|")[1]; return n === "1" ? "Só resta 1 vaga nessa aula." : `Só restam ${n} vagas nessa aula.`; }
-                         for (const k in ERROS) if (m.includes(k)) return ERROS[k];
-                         return "Não foi possível concluir agora. Verifique sua internet e tente de novo."; };
+  function msgErro(e) {
+    const m = (e && e.message) || ""; const p = m.split("|");
+    if (m.startsWith("LIMITE_CADASTROS")) return `Esse e-mail já tem os ${p[1]} cadastro(s) permitidos (1 por ingresso). Se você já se cadastrou, toque em "Já tenho cadastro".`;
+    if (m.startsWith("CONFLITO_HORARIO")) return `${p[1]} já tem ${p[2]} nesse horário. Cada pessoa só pode estar em uma aula por horário.`;
+    if (m.startsWith("ACIMA_DO_DIREITO")) return `Seus ingressos permitem ${p[1]} pessoa(s) nas atividades desse dia.`;
+    if (m.startsWith("VAGAS_INSUFICIENTES")) return p[1] === "1" ? "Só resta 1 vaga nessa aula." : `Só restam ${p[1]} vagas nessa aula.`;
+    if (m.startsWith("LIMITE_DIA")) return `${p[1]} já atingiu o limite de aulas desse dia.`;
+    if (m.startsWith("LIMITE_TOTAL")) return `${p[1]} já atingiu o limite de aulas do evento.`;
+    for (const k in ERROS) if (m.includes(k)) return ERROS[k];
+    return "Não foi possível concluir agora. Verifique sua internet e tente de novo.";
+  }
 
-  let token = null, dados = null, diaSel = null, catSel = "Todas", aba = "agenda", ocupado = false;
-  try { token = localStorage.getItem("mard_token"); } catch (e) {}
+  let token = null, dados = null, diaSel = null, catSel = "Todas", aba = "agenda", ocupado = false, carregadoEm = Date.now();
+  try { token = localStorage.getItem("mard_token2"); localStorage.removeItem("mard_token"); } catch (e) {}
 
   $("#subtitulo").textContent = CFG.SUBTITULO;
   if (CFG.WHATSAPP) {
     const a = el("a", null, "Precisa de ajuda? Fale com a gente no WhatsApp");
-    a.href = "https://wa.me/" + CFG.WHATSAPP; a.target = "_blank"; a.rel = "noopener";
-    $("#ajuda").appendChild(a);
+    a.href = "https://wa.me/" + CFG.WHATSAPP; a.target = "_blank"; a.rel = "noopener"; $("#ajuda").appendChild(a);
   }
 
-  // ---------- helpers de data ----------
   const fmt = (iso, op) => new Intl.DateTimeFormat("pt-BR", Object.assign({ timeZone: TZ }, op)).format(new Date(iso));
   const chaveDia = iso => fmt(iso, { year: "numeric", month: "2-digit", day: "2-digit" });
   const hora = iso => fmt(iso, { hour: "2-digit", minute: "2-digit" });
   const fim = a => new Date(new Date(a.inicio).getTime() + a.duracao_min * 60000).toISOString();
+  const sobrepoe = (a, o) => { const i1 = new Date(a.inicio).getTime(), f1 = i1 + a.duracao_min * 60000, i2 = new Date(o.inicio).getTime(); return i2 < f1 && i1 < i2 + o.duracao_min * 60000; };
 
-  // ---------- toast / modal ----------
   let tt;
-  function toast(t, tipo) { const x = $("#toast"); x.textContent = t; x.className = "toast show " + (tipo || "");
-    clearTimeout(tt); tt = setTimeout(() => x.className = "toast", 3200); }
+  function toast(t, tipo) { const x = $("#toast"); x.textContent = t; x.className = "toast show " + (tipo || ""); clearTimeout(tt); tt = setTimeout(() => x.className = "toast", 3800); }
   function modal(titulo, linhas, botoes, extra) {
     const f = $("#folha"); f.replaceChildren();
     f.appendChild(el("h4", "serif", titulo));
@@ -235,217 +260,199 @@
     if (extra) f.appendChild(extra);
     const b = el("div", "botoes");
     botoes.forEach(([txt, cls, fn]) => { const bt = el("button", "btn " + cls, txt);
-      bt.onclick = async () => { if (fn) { bt.disabled = true; await fn(); } fecharModal(); }; b.appendChild(bt); });
+      bt.onclick = async () => { if (fn) { bt.disabled = true; const r = await fn(); if (r === false) { bt.disabled = false; return; } } fecharModal(); }; b.appendChild(bt); });
     f.appendChild(b); $("#modal").classList.add("show");
   }
   function fecharModal() { $("#modal").classList.remove("show"); }
   $("#modal").addEventListener("click", e => { if (e.target.id === "modal") fecharModal(); });
 
-  // ---------- LOGIN ----------
-  $("#formLogin").addEventListener("submit", async e => {
-    e.preventDefault();
-    const email = $("#email").value.trim().toLowerCase();
-    const err = $("#erroLogin"); err.style.display = "none";
-    if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Digite um e-mail válido."; err.style.display = "block"; return; }
-    const b = $("#btnEntrar"); b.disabled = true; b.textContent = "Entrando…";
-    const { data, error } = await sb.rpc("cliente_login", { p_email: email });
-    b.disabled = false; b.textContent = "Entrar";
-    if (error) { err.textContent = msgErro(error); err.style.display = "block"; return; }
-    token = data.token; try { localStorage.setItem("mard_token", token); } catch (e) {}
+  // ---------- LOGIN / CADASTRO ----------
+  const mascaraTel = e => { let v = e.target.value.replace(/\D/g, ""); if (v.startsWith("55") && v.length > 11) v = v.slice(2); v = v.slice(0, 11);
+    e.target.value = v.length > 6 ? `(${v.slice(0, 2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}` : v.length > 2 ? `(${v.slice(0, 2)}) ${v.slice(2)}` : v; };
+  document.querySelectorAll("input.tel").forEach(i => i.addEventListener("input", mascaraTel));
+  function modo(m) {
+    $("#tabEntrar").classList.toggle("on", m === "entrar"); $("#tabCadastro").classList.toggle("on", m === "cadastro");
+    $("#formEntrar").style.display = m === "entrar" ? "block" : "none"; $("#formCadastro").style.display = m === "cadastro" ? "block" : "none";
+    $("#erroLogin").style.display = "none";
+  }
+  $("#tabEntrar").onclick = () => modo("entrar"); $("#tabCadastro").onclick = () => modo("cadastro");
+  try { if (!localStorage.getItem("mard_ja_cadastrou")) modo("cadastro"); } catch (e) {}
+  function erroLogin(t) { const x = $("#erroLogin"); x.textContent = t; x.style.display = "block"; }
+  async function logar(fn, args, form) {
+    const b = form.querySelector("button[type=submit]"), txt = b.textContent; b.disabled = true; b.textContent = "Aguarde…";
+    const { data, error } = await sb.rpc(fn, args);
+    b.disabled = false; b.textContent = txt;
+    if (error) { erroLogin(msgErro(error)); return; }
+    token = data.token; try { localStorage.setItem("mard_token2", token); localStorage.setItem("mard_ja_cadastrou", "1"); } catch (e) {}
     iniciarApp();
-  });
+  }
+  $("#formEntrar").addEventListener("submit", e => { e.preventDefault();
+    logar("cliente_entrar", { p_email: $("#eEmail").value.trim().toLowerCase(), p_telefone: $("#eTel").value }, e.target); });
+  $("#formCadastro").addEventListener("submit", e => { e.preventDefault();
+    if (!/\S+\s+\S+/.test($("#cNome").value.trim())) return erroLogin(ERROS.NOME_INVALIDO);
+    if ($("#cTel").value.replace(/\D/g, "").length < 10) return erroLogin(ERROS.TELEFONE_INVALIDO);
+    logar("cliente_cadastrar", { p_nome: $("#cNome").value, p_telefone: $("#cTel").value, p_email: $("#cEmail").value.trim().toLowerCase() }, e.target); });
   $("#btnSair").onclick = async () => {
     if (token) await sb.rpc("cliente_sair", { p_token: token });
-    token = null; try { localStorage.removeItem("mard_token"); } catch (e) {}
-    $("#app").style.display = "none"; $("#login").style.display = "flex";
+    token = null; dados = null; try { localStorage.removeItem("mard_token2"); } catch (e) {}
+    $("#app").style.display = "none"; $("#login").style.display = "flex"; modo("entrar");
   };
 
   // ---------- DADOS ----------
   async function carregar(silencioso) {
     const { data, error } = await sb.rpc("cliente_dados", { p_token: token });
     if (error) {
-      if ((error.message || "").includes("SESSAO_EXPIRADA")) { $("#btnSair").onclick(); toast(ERROS.SESSAO_EXPIRADA, "erro"); return false; }
-      if (!silencioso) $("#lista").replaceChildren(el("div", "vazio", "Não foi possível carregar a agenda. Puxe para atualizar ou tente de novo em instantes."));
+      if ((error.message || "").includes("SESSAO_EXPIRADA")) { await $("#btnSair").onclick(); toast(ERROS.SESSAO_EXPIRADA, "erro"); return false; }
+      if (!silencioso) $("#lista").replaceChildren(el("div", "vazio", "Não foi possível carregar a agenda. Tente de novo em instantes."));
       return false;
     }
-    dados = data; render(); return true;
+    data.aulas.forEach(a => { a.inscritos = a.inscritos || []; });
+    dados = data; carregadoEm = Date.now(); render(); return true;
   }
-  async function iniciarApp() {
-    $("#login").style.display = "none"; $("#app").style.display = "block";
-    await carregar();
-  }
+  async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block"; await carregar(); }
+  const nomeDe = id => { const p = dados.pessoas.find(x => x.id === id); return p ? primeiro(p.nome) : "?"; };
 
   // ---------- RENDER ----------
   function render() {
     if (!dados) return;
-    const nome = (dados.nome || "").split(" ")[0];
-    $("#ola").textContent = nome ? `Olá, ${nome}! Escolha suas aulas.` : "Escolha suas aulas.";
+    $("#ola").textContent = `Olá, ${primeiro(dados.eu.nome)}! Escolha suas aulas.`;
     let ing = $("#ingressosTxt"); if (!ing) { ing = el("div", "ingressos"); ing.id = "ingressosTxt"; $("#ola").after(ing); }
-    ing.textContent = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
-    const av = $("#avisoBox"); av.replaceChildren();
-    if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
+    ing.replaceChildren();
+    const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
+    ing.appendChild(document.createTextNode(txt + ` · Cadastros: ${dados.pessoas.length} de ${dados.limite_cadastros}`));
+    if (dados.pessoas.length < dados.limite_cadastros) {
+      ing.appendChild(document.createTextNode(" · ")); const bl = el("button", "linkbtn", "+ cadastrar pessoa"); bl.onclick = novaPessoa; ing.appendChild(bl);
+    }
+    const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
 
-    const aulas = dados.aulas;
-    const minhas = aulas.filter(a => a.meus_lugares > 0);
+    const aulas = dados.aulas, minhas = aulas.filter(a => a.inscritos.length);
     const q = $("#qtdMinhas"); q.textContent = minhas.length; q.style.display = minhas.length ? "inline" : "none";
-
-    // dias
     const dias = [...new Map(aulas.map(a => [chaveDia(a.inicio), a.inicio])).entries()];
     if (!diaSel || !dias.some(d => d[0] === diaSel)) diaSel = dias.length ? dias[0][0] : null;
-    const dv = $("#dias"); dv.replaceChildren();
-    dv.style.display = aba === "agenda" ? "flex" : "none";
-    dias.forEach(([k, iso]) => {
-      const b = el("button", "dia" + (k === diaSel ? " on" : ""));
-      b.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", "")));
-      b.appendChild(el("b", null, fmt(iso, { day: "2-digit" })));
-      b.appendChild(el("small", null, fmt(iso, { month: "short" }).replace(".", "")));
-      b.onclick = () => { diaSel = k; render(); window.scrollTo({ top: 0 }); };
-      dv.appendChild(b);
-    });
-
-    // filtros por categoria
+    const dv = $("#dias"); dv.replaceChildren(); dv.style.display = aba === "agenda" ? "flex" : "none";
+    dias.forEach(([k, iso]) => { const b = el("button", "dia" + (k === diaSel ? " on" : ""));
+      b.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", ""))); b.appendChild(el("b", null, fmt(iso, { day: "2-digit" }))); b.appendChild(el("small", null, fmt(iso, { month: "short" }).replace(".", "")));
+      b.onclick = () => { diaSel = k; render(); window.scrollTo({ top: 0 }); }; dv.appendChild(b); });
     const fv = $("#filtros"); fv.replaceChildren();
     const doDia = aulas.filter(a => chaveDia(a.inicio) === diaSel);
-    const cats = ["Todas", ...new Set(doDia.map(a => a.categoria))];
-    if (!cats.includes(catSel)) catSel = "Todas";
+    const cats = ["Todas", ...new Set(doDia.map(a => a.categoria))]; if (!cats.includes(catSel)) catSel = "Todas";
     fv.style.display = aba === "agenda" && cats.length > 2 ? "flex" : "none";
     cats.forEach(c => { const b = el("button", "chip" + (c === catSel ? " on" : ""), c); b.onclick = () => { catSel = c; render(); }; fv.appendChild(b); });
 
-    // lista
     const lista = $("#lista"); lista.replaceChildren();
-    let mostrar = aba === "agenda" ? doDia.filter(a => catSel === "Todas" || a.categoria === catSel) : minhas;
-    if (!mostrar.length) {
-      lista.appendChild(el("div", "vazio", aba === "agenda"
-        ? (aulas.length ? "Nenhuma aula nesse filtro." : "A agenda ainda não foi aberta. Volte em breve!")
-        : "Você ainda não reservou nenhuma aula. Veja a Agenda e escolha as suas."));
-    }
+    const mostrar = aba === "agenda" ? doDia.filter(a => catSel === "Todas" || a.categoria === catSel) : minhas;
+    if (!mostrar.length) lista.appendChild(el("div", "vazio", aba === "agenda" ? (aulas.length ? "Nenhuma aula nesse filtro." : "Nenhuma atividade disponível para o seu ingresso.") : "Nenhuma reserva ainda. Veja a Agenda e escolha suas aulas."));
     let grupo = null;
     mostrar.forEach(a => {
       const g = aba === "agenda" ? hora(a.inicio) : fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" });
-      if (g !== grupo) { grupo = g; lista.appendChild(el("div", "hora-grupo", aba === "agenda" ? g : g.charAt(0).toUpperCase() + g.slice(1))); }
+      if (g !== grupo) { grupo = g; lista.appendChild(el("div", "hora-grupo", g.charAt(0).toUpperCase() + g.slice(1))); }
       lista.appendChild(cartao(a));
     });
-
     const c = dados.config, r = [];
-    if (c.cancelar_ate_min) r.push(`Cancelamentos até ${tempo(c.cancelar_ate_min)} antes da aula.`);
-    if (c.max_por_dia) r.push(`Até ${c.max_por_dia} aula(s) por dia.`);
-    if (c.max_total) r.push(`Até ${c.max_total} aula(s) no evento.`);
-    r.push("No mesmo horário, cada ingresso vale para 1 pessoa em 1 aula. Chegue 10 minutos antes.");
+    if (c.cancelar_ate_min) r.push(`Cancelamentos até ${c.cancelar_ate_min % 60 === 0 ? (c.cancelar_ate_min / 60) + " hora(s)" : c.cancelar_ate_min + " min"} antes da aula.`);
+    r.push("Cada pessoa só pode estar em uma aula por horário. Chegue 10 minutos antes.");
     $("#regras").textContent = r.join(" ");
   }
-  const tempo = m => m % 60 === 0 ? (m / 60 === 1 ? "1 hora" : m / 60 + " horas") : m + " min";
+
+  // quem de cada cadastro já tem outra aula sobreposta
+  function ocupadosEm(a) {
+    const m = {};
+    dados.aulas.forEach(o => { if (o.id !== a.id && sobrepoe(a, o)) o.inscritos.forEach(id => { m[id] = o; }); });
+    return m;
+  }
 
   function cartao(a) {
-    const agora = new Date(dados.agora).getTime() + (Date.now() - carregadoEm);
-    const ini = new Date(a.inicio).getTime();
+    const agora = new Date(dados.agora).getTime() + (Date.now() - carregadoEm), ini = new Date(a.inicio).getTime();
     const livres = Math.max(0, a.vagas - a.ocupadas);
     const encerrada = agora > ini - dados.config.reservar_ate_min * 60000;
     const podeCancelar = agora < ini - dados.config.cancelar_ate_min * 60000;
+    const ocup = ocupadosEm(a);
+    const livresPessoas = dados.pessoas.filter(p => !ocup[p.id] && !a.inscritos.includes(p.id));
 
     const c = el("div", "aula"); c.style.setProperty("--cat", CORES[a.categoria] || "#1E8A8C");
-    const l1 = el("div", "linha1"); const esq = el("div");
-    esq.appendChild(el("div", "cat", a.categoria));
-    esq.appendChild(el("h3", null, a.atividade));
-    l1.appendChild(esq); l1.appendChild(el("div", "hora", `${hora(a.inicio)}–${hora(fim(a))}`));
-    c.appendChild(l1);
-    const det = [];
-    if (aba !== "agenda") det.push(fmt(a.inicio, { weekday: "short", day: "2-digit", month: "2-digit" }));
-    if (a.local) det.push("📍 " + a.local);
-    if (a.instrutor) det.push("Com " + a.instrutor);
+    const l1 = el("div", "linha1"), esq = el("div");
+    esq.appendChild(el("div", "cat", a.categoria)); esq.appendChild(el("h3", null, a.atividade));
+    l1.appendChild(esq); l1.appendChild(el("div", "hora", `${hora(a.inicio)}–${hora(fim(a))}`)); c.appendChild(l1);
+    const det = []; if (aba !== "agenda") det.push(fmt(a.inicio, { weekday: "short", day: "2-digit", month: "2-digit" }));
+    if (a.local) det.push("📍 " + a.local); if (a.instrutor) det.push("Com " + a.instrutor);
     if (det.length) c.appendChild(el("div", "det", det.join(" · ")));
     if (a.observacao) c.appendChild(el("div", "det", a.observacao));
-    if (a.meus_lugares > 0) c.appendChild(el("span", "selo", a.meus_lugares > 1 ? `✓ Reservado para ${a.meus_lugares} pessoas` : "✓ Você está inscrito"));
-    const sob = sobreposicao(a);
-    const disponivel = Math.max(0, (a.direito || 0) - sob.usados);
-    const conflito = sob.usados > 0 && disponivel === 0;
-    const descr = sob.lista.map(o => `${o.atividade} às ${hora(o.inicio)}${o.meus_lugares > 1 ? ` (${o.meus_lugares} pessoas)` : ""}`).join(", ");
-    const podeIncluir = a.meus_lugares > 0 && !encerrada && Math.min(disponivel - a.meus_lugares, livres) > 0;
-    if (podeIncluir) c.appendChild(el("div", "nota", `ℹ️ Você pode incluir mais ${Math.min(disponivel - a.meus_lugares, livres)} pessoa(s) nesta aula.`));
-    if (!a.meus_lugares && !encerrada && livres > 0 && sob.usados > 0) c.appendChild(el("div", "nota", conflito
-      ? `⚠️ Horário ocupado: você já tem ${descr}.`
-      : `ℹ️ Nesse horário você já tem ${descr}. Ainda pode incluir ${disponivel} pessoa(s).`));
+    if (a.inscritos.length) c.appendChild(el("span", "selo", "✓ " + (dados.pessoas.length > 1 ? "Inscritos: " + a.inscritos.map(nomeDe).join(", ") : "Você está inscrito")));
+    if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length) {
+      const o = Object.values(ocup)[0]; c.appendChild(el("div", "nota", `⚠️ Horário ocupado: ${dados.pessoas.length > 1 ? "todos os cadastros já têm" : "você já tem"} aula nesse horário (${o.atividade} às ${hora(o.inicio)}).`));
+    }
 
-    const rod = el("div", "rodape"); const vg = el("div", "vagas");
-    const tx = el("div", "txt");
-    if (livres === 0) tx.textContent = "Lotada";
-    else { tx.appendChild(el("b", null, String(livres))); tx.appendChild(document.createTextNode(livres === 1 ? " vaga disponível" : " vagas disponíveis")); }
+    const rod = el("div", "rodape"), vg = el("div", "vagas"), tx = el("div", "txt");
+    if (livres === 0) tx.textContent = "Lotada"; else { tx.appendChild(el("b", null, String(livres))); tx.appendChild(document.createTextNode(livres === 1 ? " vaga disponível" : " vagas disponíveis")); }
     const pct = a.vagas ? Math.min(100, a.ocupadas / a.vagas * 100) : 100;
-    const br = el("div", "barra" + (pct >= 100 ? " cheia" : pct >= 75 ? " quase" : "")); const i = el("i"); i.style.width = pct + "%"; br.appendChild(i);
+    const br = el("div", "barra" + (pct >= 100 ? " cheia" : pct >= 75 ? " quase" : "")), i = el("i"); i.style.width = pct + "%"; br.appendChild(i);
     vg.appendChild(tx); vg.appendChild(br); rod.appendChild(vg);
 
     let bt;
-    if (a.meus_lugares > 0 && (a.direito || 0) > 1 && (podeIncluir || (podeCancelar && a.meus_lugares > 1))) {
-      bt = el("button", "btn acao reservar", "Alterar");
-      bt.onclick = () => {
-        let qtd = a.meus_lugares;
-        const min = podeCancelar ? 1 : a.meus_lugares;
-        const max = podeIncluir ? a.meus_lugares + Math.min(disponivel - a.meus_lugares, livres) : a.meus_lugares;
-        const extra = el("div");
-        extra.appendChild(el("p", null, "Quantas pessoas vão nesta aula?"));
-        const passo = el("div", "passo"); const menos = el("button", null, "−"), mais = el("button", null, "+"), n = el("b");
-        const upd = () => { n.textContent = qtd; menos.disabled = qtd <= min; mais.disabled = qtd >= max; };
-        menos.onclick = () => { if (qtd > min) qtd--; upd(); }; mais.onclick = () => { if (qtd < max) qtd++; upd(); };
-        passo.appendChild(menos); passo.appendChild(n); passo.appendChild(mais); extra.appendChild(passo); upd();
-        const botoes = [["Voltar", "btn-sec"], ["Salvar", "btn-verde", () => qtd !== a.meus_lugares && acao("alterar_lugares", a, qtd)]];
-        if (podeCancelar) botoes.splice(1, 0, ["Cancelar reserva", "btn-verm", () => acao("cancelar", a)]);
-        modal("Alterar reserva", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, `Hoje: ${a.meus_lugares} pessoa(s).`], botoes, extra);
-      };
-    } else if (a.meus_lugares > 0) {
-      bt = el("button", "btn acao " + (podeCancelar ? "cancelar" : "off"), podeCancelar ? "Cancelar" : "Confirmado");
-      if (podeCancelar) bt.onclick = () => modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, a.meus_lugares > 1 ? `As ${a.meus_lugares} vagas da sua reserva vão ser liberadas.` : "Sua vaga vai ser liberada para outra pessoa."],
-        [["Voltar", "btn-sec"], ["Cancelar aula", "btn-verm", () => acao("cancelar", a)]]);
-      else bt.disabled = true;
+    const podeIncluir = !encerrada && livres > 0 && livresPessoas.length > 0;
+    if (a.inscritos.length) {
+      if (dados.pessoas.length > 1 && (podeIncluir || podeCancelar)) { bt = el("button", "btn acao reservar", "Alterar"); bt.onclick = () => escolher(a, { encerrada, podeCancelar, livres, ocup }); }
+      else if (podeCancelar) { bt = el("button", "btn acao cancelar", "Cancelar");
+        bt.onclick = () => modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, "A vaga vai ser liberada para outra pessoa."],
+          [["Voltar", "btn-sec"], ["Cancelar aula", "btn-verm", () => salvar(a, [])]]); }
+      else { bt = el("button", "btn acao off", "Confirmado"); bt.disabled = true; }
     } else if (encerrada) { bt = el("button", "btn acao off", "Encerrada"); bt.disabled = true; }
     else if (livres === 0) { bt = el("button", "btn acao off", "Lotada"); bt.disabled = true; }
-    else if (conflito) {
-      bt = el("button", "btn acao off", "Reservar");
-      bt.onclick = () => modal("Horário ocupado", [`Você já tem ${descr} nesse horário.`, a.direito > 1 ? `Seus ${a.direito} ingressos já estão em uso nesse horário. Se quiser trocar, cancele uma das reservas primeiro.` : "Não é possível agendar duas aulas no mesmo horário. Se quiser trocar, cancele a outra reserva primeiro."],
-        [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]);
-    }
-    else {
-      bt = el("button", "btn acao reservar", "Reservar");
-      const max = Math.max(1, Math.min(disponivel || 1, livres));
-      bt.onclick = () => {
-        let qtd = 1, extra = null;
-        if (max > 1) {
-          extra = el("div");
-          extra.appendChild(el("p", null, `Para quantas pessoas? Você pode incluir até ${max} nesta aula.`));
-          const passo = el("div", "passo"); const menos = el("button", null, "−"), mais = el("button", null, "+"), n = el("b", null, "1");
-          const upd = () => { n.textContent = qtd; menos.disabled = qtd <= 1; mais.disabled = qtd >= max; };
-          menos.onclick = () => { if (qtd > 1) qtd--; upd(); }; mais.onclick = () => { if (qtd < max) qtd++; upd(); };
-          passo.appendChild(menos); passo.appendChild(n); passo.appendChild(mais); extra.appendChild(passo); upd();
-        }
-        modal("Confirmar reserva", [`${a.atividade}`, `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" })}, das ${hora(a.inicio)} às ${hora(fim(a))}`, a.local ? "📍 " + a.local : ""].filter(Boolean),
-          [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => acao("reservar", a, qtd)]], extra);
-      };
-    }
+    else if (!livresPessoas.length) { bt = el("button", "btn acao off", "Reservar");
+      bt.onclick = () => modal("Horário ocupado", ["Cada pessoa só pode estar em uma aula por horário. Para trocar, cancele a outra reserva primeiro."], [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]); }
+    else { bt = el("button", "btn acao reservar", "Reservar");
+      bt.onclick = () => dados.pessoas.length > 1 ? escolher(a, { encerrada, podeCancelar, livres, ocup })
+        : modal("Confirmar reserva", [a.atividade, `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" })}, das ${hora(a.inicio)} às ${hora(fim(a))}`, a.local ? "📍 " + a.local : ""].filter(Boolean),
+                [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => salvar(a, [dados.eu.id])]]); }
     rod.appendChild(bt); c.appendChild(rod);
     return c;
   }
 
-  function sobreposicao(a) {
-    const i1 = new Date(a.inicio).getTime(), f1 = i1 + a.duracao_min * 60000;
-    const lista = dados.aulas.filter(o => o.meus_lugares > 0 && o.id !== a.id && new Date(o.inicio).getTime() < f1 && i1 < new Date(o.inicio).getTime() + o.duracao_min * 60000);
-    return { usados: lista.reduce((s, o) => s + o.meus_lugares, 0), lista };
+  // escolher quem vai (cadastros do mesmo e-mail)
+  function escolher(a, st) {
+    const box = el("div", "pessoas"), marcados = new Set(a.inscritos.length ? a.inscritos : (!st.ocup[dados.eu.id] ? [dados.eu.id] : []));
+    dados.pessoas.forEach(p => {
+      const ja = a.inscritos.includes(p.id), conflito = st.ocup[p.id];
+      const travado = conflito || (ja && !st.podeCancelar) || (!ja && (st.encerrada || st.livres === 0));
+      const lb = el("label", "pessoa" + (travado ? " off" : "")); const cb = el("input"); cb.type = "checkbox"; cb.checked = marcados.has(p.id); cb.disabled = !!travado;
+      cb.onchange = () => cb.checked ? marcados.add(p.id) : marcados.delete(p.id);
+      const t = el("div"); t.appendChild(el("b", null, p.nome + (p.id === dados.eu.id ? " (você)" : "")));
+      if (conflito) t.appendChild(el("small", null, `Já tem ${conflito.atividade} às ${hora(conflito.inicio)}`));
+      else if (ja && !st.podeCancelar) t.appendChild(el("small", null, "Prazo de cancelamento encerrado"));
+      lb.appendChild(cb); lb.appendChild(t); box.appendChild(lb);
+    });
+    const linhas = [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`, "Quem vai nesta aula?"];
+    if (dados.pessoas.length < dados.limite_cadastros) linhas.push(`Faltam ${dados.limite_cadastros - dados.pessoas.length} cadastro(s): só aparece aqui quem já fez o cadastro com este e-mail.`);
+    modal(a.inscritos.length ? "Alterar reserva" : "Reservar", linhas, [["Voltar", "btn-sec"], ["Salvar", "btn-verde", () => salvar(a, [...marcados])]], box);
   }
-  async function acao(tipo, a, qtd) {
-    if (ocupado) return; ocupado = true;
-    const args = { p_token: token, p_aula: a.id }; if (tipo === "reservar" || tipo === "alterar_lugares") args.p_lugares = qtd || 1;
-    const { error } = await sb.rpc(tipo, args);
+
+  async function salvar(a, ids) {
+    if (ocupado) return false; ocupado = true;
+    const antes = a.inscritos.length;
+    const { error } = await sb.rpc("definir_inscritos", { p_token: token, p_aula: a.id, p_cadastros: ids });
     ocupado = false;
     if (error) toast(msgErro(error), "erro");
-    else toast(tipo === "reservar" ? (qtd > 1 ? `Reserva confirmada para ${qtd} pessoas! 🎉` : "Reserva confirmada! 🎉") : tipo === "alterar_lugares" ? `Reserva atualizada: ${qtd} pessoa(s).` : "Reserva cancelada.", "ok");
+    else toast(!ids.length ? "Reserva cancelada." : antes ? "Reserva atualizada." : (ids.length > 1 ? `Reserva confirmada para ${ids.length} pessoas! 🎉` : "Reserva confirmada! 🎉"), "ok");
     await carregar(true);
   }
 
-  // ---------- abas / atualização ----------
+  // cadastrar outra pessoa com o mesmo e-mail, sem sair
+  function novaPessoa() {
+    const box = el("div");
+    const campo = (lab, id, ph, tipo) => { const d = el("div", "campo"); const l = el("label", null, lab); l.style.color = "var(--cinza)"; const i = el("input"); i.id = id; i.placeholder = ph; if (tipo) { i.type = "tel"; i.inputMode = "tel"; i.addEventListener("input", mascaraTel); } d.appendChild(l); d.appendChild(i); box.appendChild(d); return i; };
+    const n = campo("Nome completo", "nNome", "Nome e sobrenome"), t = campo("Telefone / WhatsApp", "nTel", "(11) 99999-9999", true);
+    modal("Cadastrar pessoa", [`Com o e-mail ${dados.eu.email}. A pessoa poderá entrar no app com esse e-mail e o WhatsApp dela.`], [["Voltar", "btn-sec"], ["Cadastrar", "btn-verde", async () => {
+      const { data, error } = await sb.rpc("cliente_cadastrar", { p_nome: n.value, p_telefone: t.value, p_email: dados.eu.email });
+      if (error) { toast(msgErro(error), "erro"); return false; }
+      if (data && data.token) await sb.rpc("cliente_sair", { p_token: data.token });
+      toast(`${primeiro(n.value)} cadastrado(a)!`, "ok"); await carregar(true);
+    }]], box);
+  }
+
   $("#abaAgenda").onclick = () => { aba = "agenda"; $("#abaAgenda").classList.add("on"); $("#abaMinhas").classList.remove("on"); render(); window.scrollTo({ top: 0 }); };
   $("#abaMinhas").onclick = () => { aba = "minhas"; $("#abaMinhas").classList.add("on"); $("#abaAgenda").classList.remove("on"); render(); window.scrollTo({ top: 0 }); };
-  let carregadoEm = Date.now();
-  const _carregar = carregar;
-  carregar = async (s) => { const ok = await _carregar(s); if (ok) carregadoEm = Date.now(); return ok; };
-  setInterval(() => { if (token && document.visibilityState === "visible" && !ocupado) carregar(true); }, 30000);
-  document.addEventListener("visibilitychange", () => { if (token && document.visibilityState === "visible") carregar(true); });
+  setInterval(() => { if (token && dados && document.visibilityState === "visible" && !ocupado && !$("#modal").classList.contains("show")) carregar(true); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (token && dados && document.visibilityState === "visible" && !$("#modal").classList.contains("show")) carregar(true); });
 
   if (token) iniciarApp();
 })();

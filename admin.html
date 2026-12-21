@@ -156,7 +156,7 @@
           <input id="hNovoQtd" type="number" min="1" value="1" style="width:64px" title="quantidade">
           <button class="s mini" id="btAddHab">Adicionar</button></div>
       </div>
-      <table style="margin-top:10px"><thead><tr><th>Nome</th><th>E-mail</th><th>Passaportes</th><th>Mini pacotes</th><th>Outros</th><th>Reservas</th><th>Acesso</th><th></th></tr></thead><tbody id="hLista"></tbody></table>
+      <table style="margin-top:10px"><thead><tr><th>Nome</th><th>E-mail</th><th>Passaportes</th><th>Mini pacotes</th><th>Outros</th><th>Cadastros</th><th>Reservas</th><th>Acesso</th><th></th></tr></thead><tbody id="hLista"></tbody></table>
       <div class="muted" id="hMais" style="margin-top:8px"></div>
     </div>
   </div>
@@ -192,6 +192,7 @@
   const hm = iso => fmt(iso, { hour: "2-digit", minute: "2-digit" });
   function msg(id, t, tipo) { const m = $(id); m.textContent = t; m.className = "msg " + (tipo || ""); if (tipo === "ok") setTimeout(() => m.className = "msg", 4000); }
   const erroTxt = e => (e && e.message) || String(e);
+  const fone = t => !t ? "" : t.length === 11 ? `(${t.slice(0, 2)}) ${t.slice(2, 7)}-${t.slice(7)}` : t.length === 10 ? `(${t.slice(0, 2)}) ${t.slice(2, 6)}-${t.slice(6)}` : t;
   // O Supabase devolve no máximo 1000 linhas por vez: busca em páginas
   async function buscarTudo(fazer) {
     let all = [], de = 0;
@@ -282,7 +283,7 @@
   }
   async function inscritos(a, td) {
     const box = el("div", "insc", "Carregando…"); td.appendChild(box);
-    const { data, error } = await sb.from("reservas").select("id,presente,criada_em,email,lugares,habilitados(nome)").eq("aula_id", a.id).order("criada_em");
+    const { data, error } = await sb.from("reservas").select("id,presente,criada_em,email,cadastros(nome,telefone)").eq("aula_id", a.id).order("criada_em");
     box.replaceChildren();
     if (error) { box.textContent = erroTxt(error); return; }
     if (!data.length) { box.appendChild(el("span", "muted", "Ninguém inscrito ainda.")); return; }
@@ -290,9 +291,9 @@
     data.forEach((r, i) => {
       const tr = el("tr");
       tr.appendChild(el("td", "muted", String(i + 1)));
-      tr.appendChild(el("td", null, (r.habilitados && r.habilitados.nome) || "—"));
+      tr.appendChild(el("td", null, (r.cadastros && r.cadastros.nome) || "—"));
+      tr.appendChild(el("td", "muted", fone(r.cadastros && r.cadastros.telefone)));
       tr.appendChild(el("td", "muted", r.email));
-      tr.appendChild(el("td", null, r.lugares > 1 ? `${r.lugares} pessoas` : "1 pessoa"));
       const tdp = el("td"); const lb = el("label"); lb.style.cssText = "display:flex;gap:6px;align-items:center;margin:0;color:var(--tinta)";
       const cb = el("input"); cb.type = "checkbox"; cb.style.width = "auto"; cb.checked = r.presente;
       cb.onchange = async () => { const { error } = await sb.from("reservas").update({ presente: cb.checked }).eq("id", r.id); if (error) { alert(erroTxt(error)); cb.checked = !cb.checked; } };
@@ -302,14 +303,18 @@
       tdr.appendChild(br); tr.appendChild(tdr); t.appendChild(tr);
     });
     const bAdd = el("div", "row"); bAdd.style.marginTop = "8px";
-    const inp = el("input"); inp.placeholder = "e-mail do participante"; inp.style.width = "240px";
-    const nq = el("input"); nq.type = "number"; nq.min = "1"; nq.value = "1"; nq.style.width = "70px"; nq.title = "pessoas";
+    const inp = el("input"); inp.placeholder = "e-mail do participante"; inp.style.width = "220px";
+    const nm = el("input"); nm.placeholder = "nome completo da pessoa"; nm.style.width = "220px";
     const ba = el("button", "s mini", "Incluir na aula");
-    ba.onclick = async () => { const em = inp.value.trim().toLowerCase(); if (!em) return;
-      const { error } = await sb.from("reservas").insert({ aula_id: a.id, email: em, lugares: Math.max(1, +nq.value || 1) });
-      if (error) alert(error.code === "23503" ? "Esse e-mail não está na lista de participantes." : error.code === "23505" ? "Já está inscrito." : erroTxt(error));
+    ba.onclick = async () => { const em = inp.value.trim().toLowerCase(), nome = nm.value.trim(); if (!em || !nome) return alert("Preencha e-mail e nome.");
+      let { data: ks } = await sb.from("cadastros").select("id,nome").eq("email", em);
+      let k = (ks || []).find(x => x.nome.toLowerCase() === nome.toLowerCase());
+      if (!k) { const r = await sb.from("cadastros").insert({ email: em, nome }).select("id").single();
+        if (r.error) return alert(r.error.code === "23503" ? "Esse e-mail não está na lista de participantes." : erroTxt(r.error)); k = r.data; }
+      const { error } = await sb.from("reservas").insert({ aula_id: a.id, email: em, cadastro_id: k.id, lugares: 1 });
+      if (error) alert(error.code === "23505" ? "Essa pessoa já está inscrita." : erroTxt(error));
       carregarAulas(); };
-    bAdd.appendChild(inp); bAdd.appendChild(nq); bAdd.appendChild(document.createTextNode("pessoa(s)")); bAdd.appendChild(ba);
+    bAdd.appendChild(inp); bAdd.appendChild(nm); bAdd.appendChild(ba);
     box.appendChild(t); box.appendChild(bAdd);
   }
 
@@ -352,25 +357,28 @@
 
   // ---------- EXPORTAR ----------
   $("#btExport").onclick = async () => {
-    const { data, error } = await buscarTudo(() => sb.from("reservas").select("id,presente,criada_em,email,lugares,habilitados(nome),aulas(atividade,categoria,inicio,local)").order("id"));
+    const { data, error } = await buscarTudo(() => sb.from("reservas").select("id,presente,criada_em,email,cadastros(nome,telefone),aulas(atividade,categoria,inicio,local)").order("id"));
     if (error) return alert(erroTxt(error));
     data.sort((a, b) => (a.aulas.inicio + a.aulas.atividade).localeCompare(b.aulas.inicio + b.aulas.atividade));
     const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const linhas = [["Data", "Hora", "Atividade", "Categoria", "Local", "Nome", "E-mail", "Pessoas", "Presente", "Reservado em"].map(q).join(";")];
+    const linhas = [["Data", "Hora", "Atividade", "Categoria", "Local", "Nome", "WhatsApp", "E-mail", "Presente", "Reservado em"].map(q).join(";")];
     data.forEach(r => linhas.push([fmt(r.aulas.inicio, { day: "2-digit", month: "2-digit", year: "numeric" }), hm(r.aulas.inicio), r.aulas.atividade, r.aulas.categoria, r.aulas.local,
-      r.habilitados && r.habilitados.nome, r.email, r.lugares, r.presente ? "Sim" : "Não", fmt(r.criada_em, { dateStyle: "short", timeStyle: "short" })].map(q).join(";")));
+      r.cadastros && r.cadastros.nome, fone(r.cadastros && r.cadastros.telefone), r.email, r.presente ? "Sim" : "Não", fmt(r.criada_em, { dateStyle: "short", timeStyle: "short" })].map(q).join(";")));
     const blob = new Blob(["\ufeff" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = el("a"); a.href = URL.createObjectURL(blob); a.download = "reservas-mard-paraty.csv"; a.click();
   };
 
   // ---------- PARTICIPANTES ----------
-  let habs = [], contagem = {}, ingr = {};
+  let habs = [], contagem = {}, ingr = {}, cads = {}, abertosHab = new Set();
   async function carregarHab() {
     const { data: all, error } = await buscarTudo(() => sb.from("habilitados").select("*").order("nome", { nullsFirst: false }).order("email"));
     if (error) { $("#hLista").replaceChildren(); $("#hMais").textContent = erroTxt(error); return; }
     habs = all; contagem = {}; ingr = {};
     const { data: ig } = await buscarTudo(() => sb.from("ingressos").select("email,tipo,qtd").order("email").order("tipo"));
     (ig || []).forEach(i => { (ingr[i.email] = ingr[i.email] || {})[i.tipo] = i.qtd; });
+    cads = {};
+    const { data: ks } = await buscarTudo(() => sb.from("cadastros").select("id,email,nome,telefone,criado_em").order("criado_em").order("id"));
+    (ks || []).forEach(k => (cads[k.email] = cads[k.email] || []).push(k));
     const { data: rs } = await buscarTudo(() => sb.from("reservas").select("id,email").order("id"));
     (rs || []).forEach(r => contagem[r.email] = (contagem[r.email] || 0) + 1);
     renderHab();
@@ -386,11 +394,24 @@
       const ii = ingr[h.email] || {};
       tr.appendChild(el("td", null, String(ii["Passaporte"] || 0))); tr.appendChild(el("td", null, String(ii["Mini pacote"] || 0)));
       tr.appendChild(el("td", "muted", Object.entries(ii).filter(([t]) => t !== "Passaporte" && t !== "Mini pacote").map(([t, q]) => `${q}× ${t.replace("Avulso ", "Festa ")}`).join(", ") || "—"));
+      const lk = cads[h.email] || []; const tdc = el("td");
+      if (lk.length) { const bc = el("button", "s mini", `${lk.length} ver`); bc.onclick = () => { abertosHab.has(h.email) ? abertosHab.delete(h.email) : abertosHab.add(h.email); renderHab(); }; tdc.appendChild(bc); } else tdc.textContent = "0";
+      tr.appendChild(tdc);
       tr.appendChild(el("td", null, String(contagem[h.email] || 0)));
       tr.appendChild(el("td", null, h.ativo ? "Liberado" : "Bloqueado"));
       const td = el("td"); const bt = el("button", h.ativo ? "d mini" : "s mini", h.ativo ? "Bloquear" : "Liberar");
       bt.onclick = async () => { await sb.from("habilitados").update({ ativo: !h.ativo }).eq("email", h.email); carregarHab(); };
       td.appendChild(bt); tr.appendChild(td); tb.appendChild(tr);
+      if (abertosHab.has(h.email)) {
+        const tr2 = el("tr"), td2 = el("td"); td2.colSpan = 9; const box = el("div", "insc"); const t = el("table");
+        lk.forEach(k => { const r = el("tr"); r.appendChild(el("td", null, k.nome)); r.appendChild(el("td", "muted", fone(k.telefone) || "(incluído pela equipe)"));
+          r.appendChild(el("td", "muted", fmt(k.criado_em, { dateStyle: "short", timeStyle: "short" })));
+          const tdx = el("td"), bx = el("button", "d mini", "Excluir cadastro");
+          bx.onclick = async () => { if (!confirm(`Excluir o cadastro de ${k.nome}? As reservas dessa pessoa também serão apagadas.`)) return;
+            const { error } = await sb.from("cadastros").delete().eq("id", k.id); if (error) alert(erroTxt(error)); carregarHab(); };
+          tdx.appendChild(bx); r.appendChild(tdx); t.appendChild(r); });
+        box.appendChild(t); td2.appendChild(box); tr2.appendChild(td2); tb.appendChild(tr2);
+      }
     });
     $("#hMais").textContent = f.length > 300 ? `Mostrando 300 de ${f.length}. Use a busca para encontrar alguém.` : "";
   }
