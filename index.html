@@ -134,6 +134,11 @@
   .profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin-top:6px}
   .prof{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
   .prof b{font-size:14px;margin-top:4px}.prof small{font-size:12px;color:var(--cinza)}
+  .opc-info{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px}
+  .opc-info b{color:#0F4A40}.opc-info .zero{color:#B3412F}.opc-info .zero b{color:#B3412F}
+  .opc-row{flex-direction:column;align-items:stretch !important;gap:8px}
+  .opc-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip.opc{font-size:13px;padding:7px 11px}.chip.opc:disabled{opacity:.45}
   .carteira{margin:12px 16px 0;background:#fff;border:1px solid #e6dcc6;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   .cart-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#0F4A40}
   .cart-top span{font-size:12px;color:var(--cinza);text-transform:capitalize}
@@ -236,6 +241,8 @@
     if (m.startsWith("CONFLITO_HORARIO")) return `${p[1]} já tem ${p[2]} nesse horário. Cada pessoa só pode estar em uma aula por horário.`;
     if (m.startsWith("ACIMA_DO_DIREITO")) return `Seus ingressos permitem ${p[1]} pessoa(s) nas atividades desse dia.`;
     if (m.startsWith("VAGAS_INSUFICIENTES")) return p[1] === "1" ? "Só resta 1 vaga nessa aula." : `Só restam ${p[1]} vagas nessa aula.`;
+    if (m.startsWith("OPCAO_LOTADA")) return p[2] === "0" ? `${p[1]} lotado nesse horário. Escolha outra opção ou outro horário.` : `${p[1]}: só ${p[2] === "1" ? "resta 1 vaga" : `restam ${p[2]} vagas`} nesse horário.`;
+    if (m.includes("ESCOLHA_OPCAO")) return "Escolha a opção de cada pessoa (por exemplo, Stand Up ou Caiaque).";
     if (m.startsWith("LIMITE_DIA")) return `${p[1]} já usou as ${p[2] || 4} aulas desse dia. Cancele uma reserva do dia para liberar saldo.`;
     if (m.startsWith("LIMITE_TOTAL")) return `${p[1]} já atingiu o limite de aulas do evento.`;
     for (const k in ERROS) if (m.includes(k)) return ERROS[k];
@@ -405,7 +412,9 @@
     if (det.length) c.appendChild(el("div", "det", det.join(" · ")));
     if (pf) { const pr = el("button", "prof-linha"); pr.type = "button"; pr.appendChild(avatar(pf, 30)); const t = el("span"); t.appendChild(document.createTextNode("Com ")); t.appendChild(el("b", null, pf.nome)); pr.appendChild(t); pr.onclick = verProfessores; c.appendChild(pr); }
     if (a.observacao) c.appendChild(el("div", "det", a.observacao));
-    if (a.inscritos.length) c.appendChild(el("span", "selo", "✓ " + (dados.pessoas.length > 1 ? "Inscritos: " + a.inscritos.map(nomeDe).join(", ") : "Você está inscrito")));
+    if (a.opcoes && a.opcoes.length) { const od = el("div", "opc-info"); a.opcoes.forEach(o => { const lv = Math.max(0, o.vagas - o.ocupadas); const sp = el("span", lv ? "" : "zero"); sp.appendChild(el("b", null, o.nome)); sp.appendChild(document.createTextNode(` ${lv} de ${o.vagas} vagas`)); od.appendChild(sp); }); c.appendChild(od); }
+    const comOpc = id => nomeDe(id) + (a.minhas_opcoes && a.minhas_opcoes[id] ? ` (${a.minhas_opcoes[id]})` : "");
+    if (a.inscritos.length) c.appendChild(el("span", "selo", "✓ " + (dados.pessoas.length > 1 ? "Inscritos: " + a.inscritos.map(comOpc).join(", ") : "Você está inscrito" + (a.minhas_opcoes && a.minhas_opcoes[a.inscritos[0]] ? ` · ${a.minhas_opcoes[a.inscritos[0]]}` : ""))));
     if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length && semSaldoTodos) {
       c.appendChild(el("div", "nota", `⚠️ Saldo do dia esgotado: ${dados.pessoas.length > 1 ? "todos já usaram" : "você já usou"} as ${MAXDIA()} aulas deste dia. Cancele uma reserva para liberar.`));
     } else if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length) {
@@ -421,7 +430,7 @@
     let bt;
     const podeIncluir = !encerrada && livres > 0 && livresPessoas.length > 0;
     if (a.inscritos.length) {
-      if (dados.pessoas.length > 1 && (podeIncluir || podeCancelar)) { bt = el("button", "btn acao reservar", "Alterar"); bt.onclick = () => escolher(a, { encerrada, podeCancelar, livres, ocup }); }
+      if ((dados.pessoas.length > 1 || a.opcoes) && (podeIncluir || podeCancelar)) { bt = el("button", "btn acao reservar", "Alterar"); bt.onclick = () => escolher(a, { encerrada, podeCancelar, livres, ocup }); }
       else if (podeCancelar) { bt = el("button", "btn acao cancelar", "Cancelar");
         bt.onclick = () => modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, "A vaga vai ser liberada para outra pessoa."],
           [["Voltar", "btn-sec"], ["Cancelar aula", "btn-verm", () => salvar(a, [])]]); }
@@ -433,7 +442,7 @@
     else if (!livresPessoas.length) { bt = el("button", "btn acao off", "Reservar");
       bt.onclick = () => modal("Horário ocupado", ["Cada pessoa só pode estar em uma aula por horário. Para trocar, cancele a outra reserva primeiro."], [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]); }
     else { bt = el("button", "btn acao reservar", "Reservar");
-      bt.onclick = () => dados.pessoas.length > 1 ? escolher(a, { encerrada, podeCancelar, livres, ocup })
+      bt.onclick = () => dados.pessoas.length > 1 || a.opcoes ? escolher(a, { encerrada, podeCancelar, livres, ocup })
         : modal("Confirmar reserva", [a.atividade, `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" })}, das ${hora(a.inicio)} às ${hora(fim(a))}`, a.local ? "📍 " + a.local : "", !a.tipo_exigido && MAXDIA() ? `Usa 1 aula da sua carteira: ficam ${saldo(dados.eu.id, chaveDia(a.inicio)) - 1} de ${MAXDIA()} neste dia.` : ""].filter(Boolean),
                 [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => salvar(a, [dados.eu.id])]]); }
     rod.appendChild(bt); c.appendChild(rod);
@@ -442,6 +451,7 @@
 
   // escolher quem vai (cadastros do mesmo e-mail)
   function escolher(a, st) {
+    if (a.opcoes && a.opcoes.length) return escolherOpcoes(a, st);
     const box = el("div", "pessoas"), marcados = new Set(a.inscritos.length ? a.inscritos : (!st.ocup[dados.eu.id] && !semSaldo(a, dados.eu.id) ? [dados.eu.id] : []));
     dados.pessoas.forEach(p => {
       const ja = a.inscritos.includes(p.id), conflito = st.ocup[p.id], vazio = semSaldo(a, p.id);
@@ -459,10 +469,54 @@
     modal(a.inscritos.length ? "Alterar reserva" : "Reservar", linhas, [["Voltar", "btn-sec"], ["Salvar", "btn-verde", () => salvar(a, [...marcados])]], box);
   }
 
-  async function salvar(a, ids) {
+  // aula com opções (ex.: Stand Up ou Caiaque): cada pessoa escolhe a sua
+  function livresOpcao(a, nome) {
+    const o = a.opcoes.find(x => x.nome === nome); if (!o) return 0;
+    const minhas = Object.values(a.minhas_opcoes || {}).filter(v => v === nome).length;
+    return Math.max(0, o.vagas - o.ocupadas + minhas);
+  }
+  function escolherOpcoes(a, st) {
+    const box = el("div", "pessoas"), esc = new Map(Object.entries(a.minhas_opcoes || {}));
+    const unico = dados.pessoas.length === 1, todos = [];
+    const minhasDe = nome => Object.values(a.minhas_opcoes || {}).filter(v => v === nome).length;
+    const livreP = (nome, pid) => { const o = a.opcoes.find(x => x.nome === nome);
+      const outros = [...esc.entries()].filter(([k, v]) => k !== pid && v === nome).length;
+      return Math.max(0, o.vagas - (o.ocupadas - minhasDe(nome)) - outros); };
+    const desenhar = () => todos.forEach(({ b, nome, pid, travado }) => {
+      b.classList.toggle("on", (esc.get(pid) || "") === nome);
+      if (nome) { const lv = livreP(nome, pid); b.textContent = `${nome} · ${lv} ${lv === 1 ? "vaga" : "vagas"}`; b.disabled = travado || (lv === 0 && esc.get(pid) !== nome); }
+    });
+    dados.pessoas.forEach(p => {
+      const ja = a.inscritos.includes(p.id), conflito = st.ocup[p.id];
+      const travado = !!(conflito || (ja && !st.podeCancelar) || (!ja && st.encerrada));
+      const row = el("div", "pessoa opc-row" + (travado ? " off" : ""));
+      const t = el("div"); t.appendChild(el("b", null, unico ? "Escolha a sua opção" : p.nome));
+      if (conflito) t.appendChild(el("small", null, `Já tem ${conflito.atividade} às ${hora(conflito.inicio)}`));
+      else if (ja && !st.podeCancelar) t.appendChild(el("small", null, "Prazo de cancelamento encerrado"));
+      row.appendChild(t);
+      const chips = el("div", "opc-chips");
+      [...a.opcoes.map(o => o.nome), ""].forEach(nome => {
+        if (nome === "" && unico && !ja) return;
+        const b = el("button", "chip opc", nome || (unico ? "Cancelar" : "Não vai")); b.type = "button"; b.disabled = travado;
+        b.onclick = () => { if (nome) esc.set(p.id, nome); else esc.delete(p.id); desenhar(); };
+        todos.push({ b, nome, pid: p.id, travado }); chips.appendChild(b);
+      });
+      row.appendChild(chips); box.appendChild(row);
+    });
+    desenhar();
+    const linhas = [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`,
+      unico ? `Escolha a sua opção (${a.opcoes.map(o => o.nome).join(" ou ")}):` : "Escolha a opção de cada pessoa que vai (1 ingresso por pessoa):"];
+    modal(a.inscritos.length ? "Alterar reserva" : "Reservar", linhas, [["Voltar", "btn-sec"], ["Salvar", "btn-verde", () => {
+      if (!esc.size && !a.inscritos.length) { toast("Escolha uma opção para reservar.", "erro"); return false; }
+      return salvar(a, [...esc.keys()], [...esc.entries()].map(([cadastro, opcao]) => ({ cadastro, opcao })));
+    }]], box);
+  }
+
+  async function salvar(a, ids, itens) {
     if (ocupado) return false; ocupado = true;
     const antes = a.inscritos.length;
-    const { error } = await sb.rpc("definir_inscritos", { p_token: token, p_aula: a.id, p_cadastros: ids });
+    const { error } = itens ? await sb.rpc("definir_inscritos_opcoes", { p_token: token, p_aula: a.id, p_itens: itens })
+                            : await sb.rpc("definir_inscritos", { p_token: token, p_aula: a.id, p_cadastros: ids });
     ocupado = false;
     if (error) { toast(msgErro(error), "erro"); await carregar(true); return; }
     let msg = !ids.length ? "Reserva cancelada." : antes ? "Reserva atualizada." : (ids.length > 1 ? `Reserva confirmada para ${ids.length} pessoas! 🎉` : "Reserva confirmada! 🎉");

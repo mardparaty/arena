@@ -283,7 +283,7 @@
   }
   async function inscritos(a, td) {
     const box = el("div", "insc", "Carregando…"); td.appendChild(box);
-    const { data, error } = await sb.from("reservas").select("id,presente,criada_em,email,cadastros(nome,telefone)").eq("aula_id", a.id).order("criada_em");
+    const { data, error } = await sb.from("reservas").select("id,presente,criada_em,email,opcao,cadastros(nome,telefone)").eq("aula_id", a.id).order("criada_em");
     box.replaceChildren();
     if (error) { box.textContent = erroTxt(error); return; }
     if (!data.length) { box.appendChild(el("span", "muted", "Ninguém inscrito ainda.")); return; }
@@ -291,7 +291,7 @@
     data.forEach((r, i) => {
       const tr = el("tr");
       tr.appendChild(el("td", "muted", String(i + 1)));
-      tr.appendChild(el("td", null, (r.cadastros && r.cadastros.nome) || "—"));
+      tr.appendChild(el("td", null, ((r.cadastros && r.cadastros.nome) || "—") + (r.opcao ? ` · ${r.opcao}` : "")));
       tr.appendChild(el("td", "muted", fone(r.cadastros && r.cadastros.telefone)));
       tr.appendChild(el("td", "muted", r.email));
       const tdp = el("td"); const lb = el("label"); lb.style.cssText = "display:flex;gap:6px;align-items:center;margin:0;color:var(--tinta)";
@@ -311,10 +311,12 @@
       let k = (ks || []).find(x => x.nome.toLowerCase() === nome.toLowerCase());
       if (!k) { const r = await sb.from("cadastros").insert({ email: em, nome }).select("id").single();
         if (r.error) return alert(r.error.code === "23503" ? "Esse e-mail não está na lista de participantes." : erroTxt(r.error)); k = r.data; }
-      const { error } = await sb.from("reservas").insert({ aula_id: a.id, email: em, cadastro_id: k.id, lugares: 1 });
+      const { error } = await sb.from("reservas").insert({ aula_id: a.id, email: em, cadastro_id: k.id, lugares: 1, opcao: selOp ? selOp.value : null });
       if (error) alert(error.code === "23505" ? "Essa pessoa já está inscrita." : erroTxt(error));
       carregarAulas(); };
-    bAdd.appendChild(inp); bAdd.appendChild(nm); bAdd.appendChild(ba);
+    let selOp = null;
+    if (a.opcoes && a.opcoes.length) { selOp = el("select"); selOp.style.width = "150px"; a.opcoes.forEach(o => { const op = el("option", null, o.nome); op.value = o.nome; selOp.appendChild(op); }); }
+    bAdd.appendChild(inp); bAdd.appendChild(nm); if (selOp) bAdd.appendChild(selOp); bAdd.appendChild(ba);
     box.appendChild(t); box.appendChild(bAdd);
   }
 
@@ -357,12 +359,12 @@
 
   // ---------- EXPORTAR ----------
   $("#btExport").onclick = async () => {
-    const { data, error } = await buscarTudo(() => sb.from("reservas").select("id,presente,criada_em,email,cadastros(nome,telefone),aulas(atividade,categoria,inicio,local)").order("id"));
+    const { data, error } = await buscarTudo(() => sb.from("reservas").select("id,presente,criada_em,email,opcao,cadastros(nome,telefone),aulas(atividade,categoria,inicio,local)").order("id"));
     if (error) return alert(erroTxt(error));
     data.sort((a, b) => (a.aulas.inicio + a.aulas.atividade).localeCompare(b.aulas.inicio + b.aulas.atividade));
     const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const linhas = [["Data", "Hora", "Atividade", "Categoria", "Local", "Nome", "WhatsApp", "E-mail", "Presente", "Reservado em"].map(q).join(";")];
-    data.forEach(r => linhas.push([fmt(r.aulas.inicio, { day: "2-digit", month: "2-digit", year: "numeric" }), hm(r.aulas.inicio), r.aulas.atividade, r.aulas.categoria, r.aulas.local,
+    const linhas = [["Data", "Hora", "Atividade", "Opção", "Categoria", "Local", "Nome", "WhatsApp", "E-mail", "Presente", "Reservado em"].map(q).join(";")];
+    data.forEach(r => linhas.push([fmt(r.aulas.inicio, { day: "2-digit", month: "2-digit", year: "numeric" }), hm(r.aulas.inicio), r.aulas.atividade, r.opcao || "", r.aulas.categoria, r.aulas.local,
       r.cadastros && r.cadastros.nome, fone(r.cadastros && r.cadastros.telefone), r.email, r.presente ? "Sim" : "Não", fmt(r.criada_em, { dateStyle: "short", timeStyle: "short" })].map(q).join(";")));
     const blob = new Blob(["\ufeff" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = el("a"); a.href = URL.createObjectURL(blob); a.download = "reservas-mard-paraty.csv"; a.click();
