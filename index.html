@@ -139,6 +139,8 @@
   .opc-row{flex-direction:column;align-items:stretch !important;gap:8px}
   .opc-chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip.opc{font-size:13px;padding:7px 11px}.chip.opc:disabled{opacity:.45}
+  .acoes2{display:flex;gap:8px;flex:0 0 auto}.acoes2 .acao{min-width:0}
+  .link-cancelar{display:block;margin:12px auto 0;background:none;border:0;color:var(--verm);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
   .carteira{margin:12px 16px 0;background:#fff;border:1px solid #e6dcc6;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   .cart-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#0F4A40}
   .cart-top span{font-size:12px;color:var(--cinza);text-transform:capitalize}
@@ -430,7 +432,10 @@
     let bt;
     const podeIncluir = !encerrada && livres > 0 && livresPessoas.length > 0;
     if (a.inscritos.length) {
-      if ((dados.pessoas.length > 1 || a.opcoes) && (podeIncluir || podeCancelar)) { bt = el("button", "btn acao reservar", "Alterar"); bt.onclick = () => escolher(a, { encerrada, podeCancelar, livres, ocup }); }
+      if ((dados.pessoas.length > 1 || a.opcoes) && (podeIncluir || podeCancelar)) {
+        const alt = el("button", "btn acao reservar", "Alterar"); alt.onclick = () => escolher(a, { encerrada, podeCancelar, livres, ocup });
+        if (podeCancelar) { bt = el("div", "acoes2"); const cn = el("button", "btn acao cancelar", "Cancelar"); cn.onclick = () => cancelarTudo(a); bt.appendChild(cn); bt.appendChild(alt); }
+        else bt = alt; }
       else if (podeCancelar) { bt = el("button", "btn acao cancelar", "Cancelar");
         bt.onclick = () => modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, "A vaga vai ser liberada para outra pessoa."],
           [["Voltar", "btn-sec"], ["Cancelar aula", "btn-verm", () => salvar(a, [])]]); }
@@ -466,6 +471,7 @@
       lb.appendChild(cb); lb.appendChild(t); box.appendChild(lb);
     });
     const linhas = [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`, "Marque um ingresso para cada pessoa que vai nesta aula:"];
+    if (a.inscritos.length && st.podeCancelar) box.appendChild(linkCancelar(a));
     modal(a.inscritos.length ? "Alterar reserva" : "Reservar", linhas, [["Voltar", "btn-sec"], ["Salvar", "btn-verde", () => salvar(a, [...marcados])]], box);
   }
 
@@ -506,10 +512,21 @@
     desenhar();
     const linhas = [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`,
       unico ? `Escolha a sua opção (${a.opcoes.map(o => o.nome).join(" ou ")}):` : "Escolha a opção de cada pessoa que vai (1 ingresso por pessoa):"];
+    if (a.inscritos.length && st.podeCancelar) box.appendChild(linkCancelar(a));
     modal(a.inscritos.length ? "Alterar reserva" : "Reservar", linhas, [["Voltar", "btn-sec"], ["Salvar", "btn-verde", () => {
       if (!esc.size && !a.inscritos.length) { toast("Escolha uma opção para reservar.", "erro"); return false; }
       return salvar(a, [...esc.keys()], [...esc.entries()].map(([cadastro, opcao]) => ({ cadastro, opcao })));
     }]], box);
+  }
+
+  function linkCancelar(a) {
+    const b = el("button", "link-cancelar", a.inscritos.length > 1 ? "Cancelar a reserva de todos" : "Cancelar reserva"); b.type = "button";
+    b.onclick = () => { fecharModal(); setTimeout(() => cancelarTudo(a), 250); }; return b;
+  }
+  function cancelarTudo(a) {
+    const quem = a.inscritos.length > 1 ? `As ${a.inscritos.length} reservas desta aula (${a.inscritos.map(nomeDe).join(", ")}) serão canceladas.` : "A vaga vai ser liberada para outra pessoa.";
+    modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, quem],
+      [["Voltar", "btn-sec"], ["Cancelar reserva", "btn-verm", () => salvar(a, [], a.opcoes ? [] : undefined)]]);
   }
 
   async function salvar(a, ids, itens) {
