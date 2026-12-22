@@ -134,6 +134,15 @@
   .profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin-top:6px}
   .prof{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
   .prof b{font-size:14px;margin-top:4px}.prof small{font-size:12px;color:var(--cinza)}
+  .carteira{margin:12px 16px 0;background:#fff;border:1px solid #e6dcc6;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .cart-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#0F4A40}
+  .cart-top span{font-size:12px;color:var(--cinza);text-transform:capitalize}
+  .cart-pessoas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}
+  .cart-p small{display:block;font-size:12px;color:var(--cinza);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cart-v{font-size:13px}.cart-v b{font-size:20px;color:#0F4A40;margin-right:2px}
+  .cart-p.zero .cart-v b{color:#B3412F}
+  .cart-pts{display:flex;gap:4px;margin-top:4px}.cart-pts i{flex:1;height:6px;border-radius:3px;background:#C29B57}.cart-pts i.usada{background:#e7e1d4}
+  .cart-nota{display:block;margin-top:8px;font-size:11.5px;color:var(--cinza)}
   .ingressos{font-size:12px;opacity:.8;margin:-8px 0 12px}
   .regras{font-size:12.5px;color:var(--cinza);text-align:center;padding:18px 10px 6px;line-height:1.5}
   .carregando{text-align:center;padding:60px 0;color:var(--cinza)}
@@ -227,7 +236,7 @@
     if (m.startsWith("CONFLITO_HORARIO")) return `${p[1]} já tem ${p[2]} nesse horário. Cada pessoa só pode estar em uma aula por horário.`;
     if (m.startsWith("ACIMA_DO_DIREITO")) return `Seus ingressos permitem ${p[1]} pessoa(s) nas atividades desse dia.`;
     if (m.startsWith("VAGAS_INSUFICIENTES")) return p[1] === "1" ? "Só resta 1 vaga nessa aula." : `Só restam ${p[1]} vagas nessa aula.`;
-    if (m.startsWith("LIMITE_DIA")) return `${p[1]} já atingiu o limite de aulas desse dia.`;
+    if (m.startsWith("LIMITE_DIA")) return `${p[1]} já usou as ${p[2] || 4} aulas desse dia. Cancele uma reserva do dia para liberar saldo.`;
     if (m.startsWith("LIMITE_TOTAL")) return `${p[1]} já atingiu o limite de aulas do evento.`;
     for (const k in ERROS) if (m.includes(k)) return ERROS[k];
     return "Não foi possível concluir agora. Verifique sua internet e tente de novo.";
@@ -319,6 +328,7 @@
     dias.forEach(([k, iso]) => { const b = el("button", "dia" + (k === diaSel ? " on" : ""));
       b.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", ""))); b.appendChild(el("b", null, fmt(iso, { day: "2-digit" }))); b.appendChild(el("small", null, fmt(iso, { month: "short" }).replace(".", "")));
       b.onclick = () => { diaSel = k; render(); window.scrollTo({ top: 0 }); }; dv.appendChild(b); });
+    if (aba === "agenda") { const cw = carteira(); if (cw) av.appendChild(cw); }
     const fv = $("#filtros"); fv.replaceChildren();
     const doDia = aulas.filter(a => chaveDia(a.inicio) === diaSel);
     const cats = ["Todas", ...new Set(doDia.map(a => a.categoria))]; if (!cats.includes(catSel)) catSel = "Todas";
@@ -336,8 +346,37 @@
     });
     const c = dados.config, r = [];
     if (c.cancelar_ate_min) r.push(`Cancelamentos até ${c.cancelar_ate_min % 60 === 0 ? (c.cancelar_ate_min / 60) + " hora(s)" : c.cancelar_ate_min + " min"} antes da aula.`);
+    if (c.max_por_dia) r.push(`Cada pessoa pode fazer até ${c.max_por_dia} aulas por dia (Escuna, Caiaque e Wakeboard não contam).`);
     r.push("Cada pessoa só pode estar em uma aula por horário. Chegue 10 minutos antes.");
     $("#regras").textContent = r.join(" ");
+  }
+
+  // ---------- CARTEIRA (aulas por pessoa por dia) ----------
+  const MAXDIA = () => (dados && dados.config && dados.config.max_por_dia) || 0;
+  function saldo(pid, dia) {
+    const max = MAXDIA(); if (!max) return Infinity;
+    const usadas = dados.aulas.filter(o => !o.tipo_exigido && chaveDia(o.inicio) === dia && o.inscritos.includes(pid)).length;
+    return Math.max(0, max - usadas);
+  }
+  const semSaldo = (a, pid) => !a.tipo_exigido && !a.inscritos.includes(pid) && saldo(pid, chaveDia(a.inicio)) === 0;
+  function carteira() {
+    const max = MAXDIA(); if (!max || !diaSel) return null;
+    const exemplo = dados.aulas.find(o => chaveDia(o.inicio) === diaSel); if (!exemplo) return null;
+    const w = el("div", "carteira"), top = el("div", "cart-top");
+    top.appendChild(el("b", null, "🎟️ Carteira de aulas"));
+    top.appendChild(el("span", null, fmt(exemplo.inicio, { weekday: "short", day: "2-digit", month: "2-digit" }).replace(".", "")));
+    w.appendChild(top);
+    const lin = el("div", "cart-pessoas");
+    dados.pessoas.forEach(p => {
+      const sd = saldo(p.id, diaSel), it = el("div", "cart-p" + (sd === 0 ? " zero" : ""));
+      if (dados.pessoas.length > 1) it.appendChild(el("small", null, p.nome));
+      const v = el("div", "cart-v"); v.appendChild(el("b", null, String(sd))); v.appendChild(document.createTextNode(` de ${max} ${dados.pessoas.length > 1 ? "" : "aulas disponíveis neste dia"}`)); it.appendChild(v);
+      const pts = el("div", "cart-pts"); for (let k = 0; k < max; k++) pts.appendChild(el("i", k < max - sd ? "usada" : "")); it.appendChild(pts);
+      lin.appendChild(it);
+    });
+    w.appendChild(lin);
+    w.appendChild(el("small", "cart-nota", "Cada reserva usa 1 aula do saldo do dia; ao cancelar, ela volta. Escuna, Caiaque e Wakeboard não contam."));
+    return w;
   }
 
   // quem de cada cadastro já tem outra aula sobreposta
@@ -353,7 +392,8 @@
     const encerrada = agora > ini - dados.config.reservar_ate_min * 60000;
     const podeCancelar = agora < ini - dados.config.cancelar_ate_min * 60000;
     const ocup = ocupadosEm(a);
-    const livresPessoas = dados.pessoas.filter(p => !ocup[p.id] && !a.inscritos.includes(p.id));
+    const livresPessoas = dados.pessoas.filter(p => !ocup[p.id] && !a.inscritos.includes(p.id) && !semSaldo(a, p.id));
+    const semSaldoTodos = !a.tipo_exigido && dados.pessoas.every(p => a.inscritos.includes(p.id) || ocup[p.id] || semSaldo(a, p.id)) && dados.pessoas.some(p => semSaldo(a, p.id));
 
     const c = el("div", "aula"); c.style.setProperty("--cat", CORES[a.categoria] || "#1E8A8C");
     const l1 = el("div", "linha1"), esq = el("div");
@@ -366,7 +406,9 @@
     if (pf) { const pr = el("button", "prof-linha"); pr.type = "button"; pr.appendChild(avatar(pf, 30)); const t = el("span"); t.appendChild(document.createTextNode("Com ")); t.appendChild(el("b", null, pf.nome)); pr.appendChild(t); pr.onclick = verProfessores; c.appendChild(pr); }
     if (a.observacao) c.appendChild(el("div", "det", a.observacao));
     if (a.inscritos.length) c.appendChild(el("span", "selo", "✓ " + (dados.pessoas.length > 1 ? "Inscritos: " + a.inscritos.map(nomeDe).join(", ") : "Você está inscrito")));
-    if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length) {
+    if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length && semSaldoTodos) {
+      c.appendChild(el("div", "nota", `⚠️ Saldo do dia esgotado: ${dados.pessoas.length > 1 ? "todos já usaram" : "você já usou"} as ${MAXDIA()} aulas deste dia. Cancele uma reserva para liberar.`));
+    } else if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length) {
       const o = Object.values(ocup)[0]; c.appendChild(el("div", "nota", `⚠️ Horário ocupado: ${dados.pessoas.length > 1 ? "todos os cadastros já têm" : "você já tem"} aula nesse horário (${o.atividade} às ${hora(o.inicio)}).`));
     }
 
@@ -386,11 +428,13 @@
       else { bt = el("button", "btn acao off", "Confirmado"); bt.disabled = true; }
     } else if (encerrada) { bt = el("button", "btn acao off", "Encerrada"); bt.disabled = true; }
     else if (livres === 0) { bt = el("button", "btn acao off", "Lotada"); bt.disabled = true; }
+    else if (!livresPessoas.length && semSaldoTodos) { bt = el("button", "btn acao off", "Reservar");
+      bt.onclick = () => modal("Saldo do dia esgotado", [`Cada pessoa pode fazer até ${MAXDIA()} aulas por dia. Cancele uma reserva deste dia para liberar saldo.`], [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]); }
     else if (!livresPessoas.length) { bt = el("button", "btn acao off", "Reservar");
       bt.onclick = () => modal("Horário ocupado", ["Cada pessoa só pode estar em uma aula por horário. Para trocar, cancele a outra reserva primeiro."], [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]); }
     else { bt = el("button", "btn acao reservar", "Reservar");
       bt.onclick = () => dados.pessoas.length > 1 ? escolher(a, { encerrada, podeCancelar, livres, ocup })
-        : modal("Confirmar reserva", [a.atividade, `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" })}, das ${hora(a.inicio)} às ${hora(fim(a))}`, a.local ? "📍 " + a.local : ""].filter(Boolean),
+        : modal("Confirmar reserva", [a.atividade, `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" })}, das ${hora(a.inicio)} às ${hora(fim(a))}`, a.local ? "📍 " + a.local : "", !a.tipo_exigido && MAXDIA() ? `Usa 1 aula da sua carteira: ficam ${saldo(dados.eu.id, chaveDia(a.inicio)) - 1} de ${MAXDIA()} neste dia.` : ""].filter(Boolean),
                 [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => salvar(a, [dados.eu.id])]]); }
     rod.appendChild(bt); c.appendChild(rod);
     return c;
@@ -398,14 +442,16 @@
 
   // escolher quem vai (cadastros do mesmo e-mail)
   function escolher(a, st) {
-    const box = el("div", "pessoas"), marcados = new Set(a.inscritos.length ? a.inscritos : (!st.ocup[dados.eu.id] ? [dados.eu.id] : []));
+    const box = el("div", "pessoas"), marcados = new Set(a.inscritos.length ? a.inscritos : (!st.ocup[dados.eu.id] && !semSaldo(a, dados.eu.id) ? [dados.eu.id] : []));
     dados.pessoas.forEach(p => {
-      const ja = a.inscritos.includes(p.id), conflito = st.ocup[p.id];
-      const travado = conflito || (ja && !st.podeCancelar) || (!ja && (st.encerrada || st.livres === 0));
+      const ja = a.inscritos.includes(p.id), conflito = st.ocup[p.id], vazio = semSaldo(a, p.id);
+      const travado = conflito || vazio || (ja && !st.podeCancelar) || (!ja && (st.encerrada || st.livres === 0));
       const lb = el("label", "pessoa" + (travado ? " off" : "")); const cb = el("input"); cb.type = "checkbox"; cb.checked = marcados.has(p.id); cb.disabled = !!travado;
       cb.onchange = () => cb.checked ? marcados.add(p.id) : marcados.delete(p.id);
       const t = el("div"); t.appendChild(el("b", null, p.nome));
       if (conflito) t.appendChild(el("small", null, `Já tem ${conflito.atividade} às ${hora(conflito.inicio)}`));
+      else if (vazio) t.appendChild(el("small", null, `Saldo do dia esgotado (0 de ${MAXDIA()})`));
+      else if (!a.tipo_exigido && MAXDIA() && !ja) t.appendChild(el("small", null, `Saldo do dia: ${saldo(p.id, chaveDia(a.inicio))} de ${MAXDIA()}`));
       else if (ja && !st.podeCancelar) t.appendChild(el("small", null, "Prazo de cancelamento encerrado"));
       lb.appendChild(cb); lb.appendChild(t); box.appendChild(lb);
     });
@@ -418,9 +464,15 @@
     const antes = a.inscritos.length;
     const { error } = await sb.rpc("definir_inscritos", { p_token: token, p_aula: a.id, p_cadastros: ids });
     ocupado = false;
-    if (error) toast(msgErro(error), "erro");
-    else toast(!ids.length ? "Reserva cancelada." : antes ? "Reserva atualizada." : (ids.length > 1 ? `Reserva confirmada para ${ids.length} pessoas! 🎉` : "Reserva confirmada! 🎉"), "ok");
+    if (error) { toast(msgErro(error), "erro"); await carregar(true); return; }
+    let msg = !ids.length ? "Reserva cancelada." : antes ? "Reserva atualizada." : (ids.length > 1 ? `Reserva confirmada para ${ids.length} pessoas! 🎉` : "Reserva confirmada! 🎉");
     await carregar(true);
+    if (!a.tipo_exigido && MAXDIA()) {
+      const dia = chaveDia(a.inicio);
+      msg += dados.pessoas.length > 1 ? (ids.length < antes ? " O saldo voltou para a carteira." : " Saldo atualizado na carteira.")
+        : ` Saldo do dia: ${saldo(dados.eu.id, dia)} de ${MAXDIA()}.`;
+    }
+    toast(msg, "ok");
   }
 
   // ---------- PROFESSORES ----------
