@@ -597,7 +597,7 @@
 
   $("#abaAgenda").onclick = () => { aba = "agenda"; $("#abaAgenda").classList.add("on"); $("#abaMinhas").classList.remove("on"); render(); window.scrollTo({ top: 0 }); };
   $("#abaMinhas").onclick = () => { aba = "minhas"; $("#abaMinhas").classList.add("on"); $("#abaAgenda").classList.remove("on"); render(); window.scrollTo({ top: 0 }); };
-  setInterval(() => { if (token && dados && document.visibilityState === "visible" && !ocupado && !$("#modal").classList.contains("show")) carregar(true); }, 30000);
+  setInterval(() => { if (token && dados && document.visibilityState === "visible" && !ocupado && !$("#modal").classList.contains("show")) carregar(true); }, 120000);
   document.addEventListener("visibilitychange", () => { if (token && dados && document.visibilityState === "visible" && !$("#modal").classList.contains("show")) carregar(true); });
 
   if (token) iniciarApp();
