@@ -306,7 +306,7 @@
     $("#ola").textContent = "Olá! Escolha suas aulas.";
     let ing = $("#ingressosTxt"); if (!ing) { ing = el("div", "ingressos"); ing.id = "ingressosTxt"; $("#ola").after(ing); }
     ing.replaceChildren();
-    const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
+    const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : ["Caiaque", "Wakeboard"].includes(i.tipo) ? `${i.qtd}× ${i.tipo}` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
     ing.appendChild(document.createTextNode(txt + " · "));
     if (PROFS.length) { const bpr = el("button", "linkbtn", "Professores Bodytech"); bpr.onclick = verProfessores; ing.appendChild(bpr); }
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
