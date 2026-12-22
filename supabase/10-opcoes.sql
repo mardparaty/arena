@@ -149,5 +149,5 @@ revoke all on public.aulas_resumo from anon;
 grant select on public.aulas_resumo to authenticated;
 
 -- Passeio de Caiaque e Stand Up: 5 pranchas + 13 lugares de caiaque
-update public.aulas set opcoes = '[{"nome":"Stand Up","vagas":5},{"nome":"Caiaque","vagas":13}]'::jsonb, vagas = 18
+update public.aulas set opcoes = '[{"nome":"Stand Up","vagas":5},{"nome":"Caiaque duplo","vagas":10},{"nome":"Caiaque individual","vagas":3}]'::jsonb, vagas = 18
  where atividade = 'Passeio de Caiaque e Stand Up';
