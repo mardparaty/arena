@@ -153,6 +153,7 @@
   .ingressos{font-size:12px;opacity:.8;margin:-8px 0 12px}
   .regras{font-size:12.5px;color:var(--cinza);text-align:center;padding:18px 10px 6px;line-height:1.5}
   .carregando{text-align:center;padding:60px 0;color:var(--cinza)}
+  .filtros.sub{padding-top:2px}.chip.mini{font-size:13px;padding:5px 12px}.chip.mini:not(.on){background:transparent}
   @media(min-width:700px){main,.filtros{max-width:720px;margin:0 auto}header .wrap{max-width:720px;margin:0 auto}}
 </style>
 </head>
@@ -189,6 +190,7 @@
   </header>
   <div id="avisoBox"></div>
   <div class="filtros" id="filtros"></div>
+  <div class="filtros sub" id="subfiltros"></div>
   <main id="lista"><div class="carregando">Carregando agenda…</div></main>
   <div class="regras" id="regras"></div>
 
@@ -251,7 +253,7 @@
     return "Não foi possível concluir agora. Verifique sua internet e tente de novo.";
   }
 
-  let token = null, dados = null, diaSel = null, catSel = "Todas", aba = "agenda", ocupado = false, carregadoEm = Date.now();
+  let token = null, dados = null, diaSel = null, catSel = "Todas", atvSel = "Todas", aba = "agenda", ocupado = false, carregadoEm = Date.now();
   try { token = localStorage.getItem("mard_token3"); localStorage.removeItem("mard_token"); localStorage.removeItem("mard_token2"); } catch (e) {}
 
   $("#subtitulo").textContent = CFG.SUBTITULO;
@@ -342,10 +344,16 @@
     const doDia = aulas.filter(a => chaveDia(a.inicio) === diaSel);
     const cats = ["Todas", ...new Set(doDia.map(a => a.categoria))]; if (!cats.includes(catSel)) catSel = "Todas";
     fv.style.display = aba === "agenda" && cats.length > 2 ? "flex" : "none";
-    cats.forEach(c => { const b = el("button", "chip" + (c === catSel ? " on" : ""), c); b.onclick = () => { catSel = c; render(); }; fv.appendChild(b); });
+    cats.forEach(c => { const b = el("button", "chip" + (c === catSel ? " on" : ""), c); b.onclick = () => { catSel = c; atvSel = "Todas"; render(); }; fv.appendChild(b); });
+    // subcategoria: as atividades da categoria escolhida nesse dia
+    const sv = $("#subfiltros"); sv.replaceChildren();
+    const atvs = catSel === "Todas" ? [] : ["Todas", ...new Set(doDia.filter(a => a.categoria === catSel).map(a => a.atividade))];
+    if (!atvs.includes(atvSel)) atvSel = "Todas";
+    sv.style.display = aba === "agenda" && atvs.length > 2 ? "flex" : "none";
+    atvs.forEach(t => { const b = el("button", "chip mini" + (t === atvSel ? " on" : ""), t === "Todas" ? `Todas de ${catSel}` : t); b.onclick = () => { atvSel = t; render(); }; sv.appendChild(b); });
 
     const lista = $("#lista"); lista.replaceChildren();
-    const mostrar = aba === "agenda" ? doDia.filter(a => catSel === "Todas" || a.categoria === catSel) : minhas;
+    const mostrar = aba === "agenda" ? doDia.filter(a => (catSel === "Todas" || a.categoria === catSel) && (atvSel === "Todas" || a.atividade === atvSel)) : minhas;
     if (!mostrar.length) lista.appendChild(el("div", "vazio", aba === "agenda" ? (aulas.length ? "Nenhuma aula nesse filtro." : "Nenhuma atividade disponível para o seu ingresso.") : "Nenhuma reserva ainda. Veja a Agenda e escolha suas aulas."));
     let grupo = null;
     mostrar.forEach(a => {
