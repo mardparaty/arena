@@ -315,7 +315,7 @@
     $("#ola").textContent = "Olá! Escolha suas aulas.";
     let ing = $("#ingressosTxt"); if (!ing) { ing = el("div", "ingressos"); ing.id = "ingressosTxt"; $("#ola").after(ing); }
     ing.replaceChildren();
-    const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : i.tipo === "Stand Up" ? `${i.qtd}× Stand Up Paddle` : ["Caiaque", "Wakeboard"].includes(i.tipo) ? `${i.qtd}× ${i.tipo}` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
+    const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : i.tipo === "Caiaque e Stand Up" ? `${i.qtd}× Passeio de Caiaque e Stand Up` : i.tipo === "Wakeboard" ? `${i.qtd}× Wakeboard` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
     ing.appendChild(document.createTextNode(txt + " · "));
     if (PROFS.length) { const bpr = el("button", "linkbtn", "Professores Bodytech"); bpr.onclick = verProfessores; ing.appendChild(bpr); }
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
@@ -346,7 +346,7 @@
     });
     const c = dados.config, r = [];
     if (c.cancelar_ate_min) r.push(`Cancelamentos até ${c.cancelar_ate_min % 60 === 0 ? (c.cancelar_ate_min / 60) + " hora(s)" : c.cancelar_ate_min + " min"} antes da aula.`);
-    if (c.max_por_dia) r.push(`Cada pessoa pode fazer até ${c.max_por_dia} aulas por dia (Stand Up, Escuna, Caiaque e Wakeboard não contam).`);
+    if (c.max_por_dia) r.push(`Cada pessoa pode fazer até ${c.max_por_dia} aulas por dia (Caiaque e Stand Up, Wakeboard e Escuna não contam).`);
     r.push("Cada pessoa só pode estar em uma aula por horário. Chegue 10 minutos antes.");
     $("#regras").textContent = r.join(" ");
   }
@@ -375,7 +375,7 @@
       lin.appendChild(it);
     });
     w.appendChild(lin);
-    w.appendChild(el("small", "cart-nota", "Cada reserva usa 1 aula do saldo do dia; ao cancelar, ela volta. Stand Up, Escuna, Caiaque e Wakeboard não contam."));
+    w.appendChild(el("small", "cart-nota", "Cada reserva usa 1 aula do saldo do dia; ao cancelar, ela volta. Caiaque e Stand Up, Wakeboard e Escuna não contam."));
     return w;
   }
 
