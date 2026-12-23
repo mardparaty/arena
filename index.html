@@ -481,7 +481,7 @@
         row.appendChild(voucher("ativ" + (livre === 0 ? " zero" : ""), livre, ap.nome || x.tipo, livre === 0 ? "todos usados" : (livre === 1 ? "voucher para usar" : "vouchers para usar") + (ap.duracao ? ` · ${ap.duracao}` : ""), x.qtd, x.usados)); });
       w.appendChild(row);
     }
-    w.appendChild(el("p", "cart-nota", `Cada reserva usa 1 aula livre do dia${max ? ` (até ${max} por pessoa)` : ""} e volta se você cancelar. Vouchers de atividades valem 1 reserva cada e não usam as aulas do dia. O de Wakeboard vale somente no dia comprado.`));
+    w.appendChild(el("p", "cart-nota", `Cada reserva usa 1 aula livre do dia${max ? ` (até ${max} por pessoa)` : ""} e volta se você cancelar. Vouchers de atividades valem 1 reserva cada e não usam as aulas do dia. Os de Wakeboard e de Caiaque e Stand Up valem somente no dia comprado.`));
     return w;
   }
 
@@ -639,7 +639,7 @@
     const ap = infoPaga(a.tipo_exigido);
     const linhas = [`Para reservar ${ap.nome} é preciso ter o ingresso dessa atividade${ap.preco ? `: ${ap.preco} por pessoa, ${ap.duracao}` : ""}.`,
       "Compre com o mesmo e-mail que você usa aqui. Assim que a compra entrar no sistema, o ingresso aparece na sua carteira e você já consegue reservar o horário.",
-      a.tipo_exigido === "Wakeboard" ? `Cada ingresso vale 1 saída, somente no dia comprado. Para este horário, compre o de ${diaMes(a.inicio)}.` : "Cada ingresso vale 1 reserva da atividade."];
+      a.tipo_exigido !== "Escuna" ? `Cada ingresso vale 1 reserva, somente no dia comprado. Para este horário, compre o de ${diaMes(a.inicio)}.` : "Cada ingresso vale 1 reserva da atividade."];
     const link = CFG.LINK_COMPRA || (CFG.WHATSAPP ? `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(`Olá! Quero comprar o ingresso de ${ap.nome} (e-mail ${dados.eu.email}).`)}` : "");
     modal("Ingresso da atividade", linhas, [["Já comprei", "btn-sec", async () => { await carregar(true);
         const ok = (dados.exclusivos || []).some(x => valeNa(x.tipo, a) && x.qtd > x.usados);

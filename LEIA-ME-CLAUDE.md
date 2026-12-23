@@ -22,9 +22,9 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - **Atividades exclusivas** (`aulas.tipo_exigido`):
   - Quais são: Wakeboard, Caiaque e Stand Up (a pessoa escolhe a opção) e Escuna.
   - Todos veem essas aulas, mas só reserva quem tem o ingresso: 1 ingresso dá 1 reserva.
-  - Wakeboard vale somente no dia comprado: os tipos são `Wakeboard 27/12` a `Wakeboard 30/12` (`supabase/16-wakeboard-por-dia.sql`).
+  - Wakeboard e Caiaque e Stand Up valem somente no dia comprado: os tipos levam o dia, de `Wakeboard 27/12` a `Caiaque e Stand Up 30/12` (`supabase/16` e `17`).
   - Quem não tem o ingresso vê o botão "Comprar ingresso", que usa `LINK_COMPRA` do `config.js`.
-- **Carteira:** até 4 aulas normais por pessoa por dia (`config.max_por_dia`). As exclusivas não contam.
+- **Carteira:** até 3 aulas normais por pessoa por dia (`config.max_por_dia`). As exclusivas não contam.
 - **Atualização automática:** um Apps Script na conta Google do Leonardo lê a aba **Mailing** da planilha da Ingresse a cada 30 min e chama `importar_mailing(token, linhas)`.
   - Linhas com `origem = 'manual'` não são mexidas: contas de teste e liberações feitas à mão.
   - O histórico fica em `sync_log`.
