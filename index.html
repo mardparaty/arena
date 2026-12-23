@@ -285,6 +285,7 @@
     if (m.startsWith("TELEFONE_REPETIDO")) return p[1] ? `O WhatsApp do participante ${p[1]} já está em uso neste e-mail. Cada pessoa precisa de um número diferente (ou deixe em branco).` : "Esse WhatsApp já está em uso neste e-mail.";
     if (m.startsWith("CONFLITO_HORARIO")) return `${p[1]} já tem ${p[2]} nesse horário. Cada pessoa só pode estar em uma aula por horário.`;
     if (m.startsWith("ACIMA_DO_DIREITO")) return `Seus ingressos permitem ${p[1]} pessoa(s) nas atividades desse dia.`;
+    if (m.startsWith("INGRESSO_USADO")) return `Seu ingresso de ${infoPaga(p[1]).nome} já está em uso em outra reserva. Para trocar de horário, cancele a outra primeiro.`;
     if (m.startsWith("VAGAS_INSUFICIENTES")) return p[1] === "1" ? "Só resta 1 vaga nessa aula." : `Só restam ${p[1]} vagas nessa aula.`;
     if (m.startsWith("OPCAO_LOTADA")) return p[2] === "0" ? `${p[1]} lotado nesse horário. Escolha outra opção ou outro horário.` : `${p[1]}: só ${p[2] === "1" ? "resta 1 vaga" : `restam ${p[2]} vagas`} nesse horário.`;
     if (m.includes("ESCOLHA_OPCAO")) return "Escolha a opção de cada pessoa (por exemplo, Stand Up ou Caiaque).";
@@ -480,7 +481,7 @@
         row.appendChild(voucher("ativ" + (livre === 0 ? " zero" : ""), livre, ap.nome || x.tipo, livre === 0 ? "todos usados" : (livre === 1 ? "voucher para usar" : "vouchers para usar") + (ap.duracao ? ` · ${ap.duracao}` : ""), x.qtd, x.usados)); });
       w.appendChild(row);
     }
-    w.appendChild(el("p", "cart-nota", `Cada reserva usa 1 aula livre do dia${max ? ` (até ${max} por pessoa)` : ""} e volta se você cancelar. Vouchers de atividades valem 1 reserva cada, em qualquer dia, e não usam as aulas do dia.`));
+    w.appendChild(el("p", "cart-nota", `Cada reserva usa 1 aula livre do dia${max ? ` (até ${max} por pessoa)` : ""} e volta se você cancelar. Vouchers de atividades valem 1 reserva cada e não usam as aulas do dia. O de Wakeboard vale somente no dia comprado.`));
     return w;
   }
 
@@ -501,6 +502,8 @@
     const ocup = ocupadosEm(a);
     const livresPessoas = dados.pessoas.filter(p => !ocup[p.id] && !a.inscritos.includes(p.id) && !semSaldo(a, p.id));
     const semIngresso = !!a.tipo_exigido && !a.direito && !a.inscritos.length;
+    const vales = (dados.exclusivos || []).filter(x => a.tipo_exigido && valeNa(x.tipo, a));
+    const ingressoUsado = !semIngresso && !a.inscritos.length && vales.length > 0 && vales.every(x => x.usados >= x.qtd);
     const semSaldoTodos = !a.tipo_exigido && dados.pessoas.every(p => a.inscritos.includes(p.id) || ocup[p.id] || semSaldo(a, p.id)) && dados.pessoas.some(p => semSaldo(a, p.id));
 
     const c = el("div", "aula"); c.style.setProperty("--cat", CORES[a.categoria] || "#1E8A8C");
@@ -517,6 +520,7 @@
     const comOpc = id => nomeDe(id) + (a.minhas_opcoes && a.minhas_opcoes[id] ? ` (${a.minhas_opcoes[id]})` : "");
     if (a.inscritos.length) c.appendChild(el("span", "selo", "✓ " + (dados.pessoas.length > 1 ? "Inscritos: " + a.inscritos.map(comOpc).join(", ") : "Você está inscrito" + (a.minhas_opcoes && a.minhas_opcoes[a.inscritos[0]] ? ` · ${a.minhas_opcoes[a.inscritos[0]]}` : ""))));
     if (semIngresso) { const ap = infoPaga(a.tipo_exigido); c.appendChild(el("div", "nota compra", `🎫 Atividade com ingresso próprio${ap.preco ? ` (${ap.preco}, ${ap.duracao})` : ""}. Compre para reservar.`)); }
+    else if (ingressoUsado && !encerrada) c.appendChild(el("div", "nota", "Seu ingresso desta atividade já está em uso em outra reserva."));
     else if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length && semSaldoTodos) {
       c.appendChild(el("div", "nota", `⚠️ Saldo do dia esgotado: ${dados.pessoas.length > 1 ? "todos já usaram" : "você já usou"} as ${MAXDIA()} aulas deste dia. Cancele uma reserva para liberar.`));
     } else if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length) {
@@ -543,6 +547,7 @@
     } else if (encerrada) { bt = el("button", "btn acao off", "Encerrada"); bt.disabled = true; }
     else if (livres === 0) { bt = el("button", "btn acao off", "Lotada"); bt.disabled = true; }
     else if (semIngresso) { bt = el("button", "btn acao comprar", "Comprar ingresso"); bt.onclick = () => comprarIngresso(a); }
+    else if (ingressoUsado) { bt = el("button", "btn acao off", "Ingresso usado"); bt.disabled = true; }
     else if (!livresPessoas.length && semSaldoTodos) { bt = el("button", "btn acao off", "Reservar");
       bt.onclick = () => modal("Saldo do dia esgotado", [`Cada pessoa pode fazer até ${MAXDIA()} aulas por dia. Cancele uma reserva deste dia para liberar saldo.`], [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]); }
     else if (!livresPessoas.length) { bt = el("button", "btn acao off", "Reservar");
@@ -624,15 +629,20 @@
     const b = el("button", "link-cancelar", a.inscritos.length > 1 ? "Cancelar a reserva de todos" : "Cancelar reserva"); b.type = "button";
     b.onclick = () => { fecharModal(); setTimeout(() => cancelarTudo(a), 250); }; return b;
   }
-  function infoPaga(tipo) { return ((CFG.ATIVIDADES_PAGAS || {})[tipo]) || { nome: tipo, preco: "", duracao: "" }; }
+  function infoPaga(tipo) {
+    const P = CFG.ATIVIDADES_PAGAS || {}, m = /^(.*) (\d\d\/\d\d)$/.exec(tipo); // "Wakeboard 28/12" = ingresso que vale só nesse dia
+    return P[tipo] || (m && P[m[1]] ? Object.assign({}, P[m[1]], { nome: `${P[m[1]].nome} ${m[2]}` }) : { nome: tipo, preco: "", duracao: "" });
+  }
+  const diaMes = iso => fmt(iso, { day: "2-digit", month: "2-digit" });
+  const valeNa = (tipo, a) => tipo === a.tipo_exigido || tipo === `${a.tipo_exigido} ${diaMes(a.inicio)}`;
   function comprarIngresso(a) {
     const ap = infoPaga(a.tipo_exigido);
     const linhas = [`Para reservar ${ap.nome} é preciso ter o ingresso dessa atividade${ap.preco ? `: ${ap.preco} por pessoa, ${ap.duracao}` : ""}.`,
       "Compre com o mesmo e-mail que você usa aqui. Assim que a compra entrar no sistema, o ingresso aparece na sua carteira e você já consegue reservar o horário.",
-      "Cada ingresso vale 1 reserva da atividade, em qualquer dia."];
+      a.tipo_exigido === "Wakeboard" ? `Cada ingresso vale 1 saída, somente no dia comprado. Para este horário, compre o de ${diaMes(a.inicio)}.` : "Cada ingresso vale 1 reserva da atividade."];
     const link = CFG.LINK_COMPRA || (CFG.WHATSAPP ? `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(`Olá! Quero comprar o ingresso de ${ap.nome} (e-mail ${dados.eu.email}).`)}` : "");
     modal("Ingresso da atividade", linhas, [["Já comprei", "btn-sec", async () => { await carregar(true);
-        const ok = (dados.exclusivos || []).some(x => x.tipo === a.tipo_exigido && x.qtd > x.usados);
+        const ok = (dados.exclusivos || []).some(x => valeNa(x.tipo, a) && x.qtd > x.usados);
         toast(ok ? "Ingresso encontrado! Já pode reservar." : "Ainda não recebemos sua compra. A atualização leva alguns minutos; tente de novo daqui a pouco.", ok ? "ok" : "erro"); }],
       ["Comprar ingresso", "btn-verde", () => { if (link) window.open(link, "_blank", "noopener"); return false; }]]);
   }
