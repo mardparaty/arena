@@ -149,6 +149,9 @@
   .cart-v{font-size:13px}.cart-v b{font-size:20px;color:#0F4A40;margin-right:2px}
   .cart-p.zero .cart-v b{color:#B3412F}
   .cart-pts{display:flex;gap:4px;margin-top:4px}.cart-pts i{flex:1;height:6px;border-radius:3px;background:#C29B57}.cart-pts i.usada{background:#e7e1d4}
+  .cart-sep{margin-top:12px;padding-top:10px;border-top:1px solid #eee5d3}
+  .cart-excl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .cart-x{display:flex;justify-content:space-between;gap:10px;font-size:14px}.cart-x b{color:#0F4A40;white-space:nowrap}.cart-x.zero b{color:#B3412F}
   .cart-nota{display:block;margin-top:8px;font-size:11.5px;color:var(--cinza)}
   .ingressos{font-size:12px;opacity:.8;margin:-8px 0 12px}
   .regras{font-size:12.5px;color:var(--cinza);text-align:center;padding:18px 10px 6px;line-height:1.5}
@@ -376,25 +379,43 @@
     return Math.max(0, max - usadas);
   }
   const semSaldo = (a, pid) => !a.tipo_exigido && !a.inscritos.includes(pid) && saldo(pid, chaveDia(a.inicio)) === 0;
+  const NOME_EXCL = { "Escuna": "Passeio + Sunset na Escuna", "Caiaque e Stand Up": "Passeio de Caiaque e Stand Up", "Wakeboard": "Wakeboard" };
   function carteira() {
-    const max = MAXDIA(); if (!max || !diaSel) return null;
-    const exemplo = dados.aulas.find(o => chaveDia(o.inicio) === diaSel); if (!exemplo) return null;
-    const w = el("div", "carteira"), top = el("div", "cart-top");
-    top.appendChild(el("b", null, "🎟️ Carteira de aulas"));
-    top.appendChild(el("span", null, fmt(exemplo.inicio, { weekday: "short", day: "2-digit", month: "2-digit" }).replace(".", "")));
-    w.appendChild(top);
-    const lin = el("div", "cart-pessoas");
-    dados.pessoas.forEach(p => {
-      const sd = saldo(p.id, diaSel), it = el("div", "cart-p" + (sd === 0 ? " zero" : ""));
-      if (dados.pessoas.length > 1) it.appendChild(el("small", null, p.nome));
-      const v = el("div", "cart-v"); v.appendChild(el("b", null, String(sd))); v.appendChild(document.createTextNode(` de ${max} ${dados.pessoas.length > 1 ? "" : "aulas disponíveis neste dia"}`)); it.appendChild(v);
-      const pts = el("div", "cart-pts"); for (let k = 0; k < max; k++) pts.appendChild(el("i", k < max - sd ? "usada" : "")); it.appendChild(pts);
-      lin.appendChild(it);
-    });
-    w.appendChild(lin);
-    w.appendChild(el("small", "cart-nota", "Cada reserva usa 1 aula do saldo do dia; ao cancelar, ela volta. Caiaque e Stand Up, Wakeboard e Escuna não contam."));
+    const max = MAXDIA(), excl = (dados.exclusivos || []);
+    const exemplo = diaSel && dados.aulas.find(o => chaveDia(o.inicio) === diaSel);
+    if (!(max && exemplo) && !excl.length) return null;
+    const w = el("div", "carteira");
+    if (max && exemplo) {
+      const top = el("div", "cart-top");
+      top.appendChild(el("b", null, "🎟️ Carteira de aulas"));
+      top.appendChild(el("span", null, fmt(exemplo.inicio, { weekday: "short", day: "2-digit", month: "2-digit" }).replace(".", "")));
+      w.appendChild(top);
+      const lin = el("div", "cart-pessoas");
+      dados.pessoas.forEach(p => {
+        const sd = saldo(p.id, diaSel), it = el("div", "cart-p" + (sd === 0 ? " zero" : ""));
+        if (dados.pessoas.length > 1) it.appendChild(el("small", null, p.nome));
+        const v = el("div", "cart-v"); v.appendChild(el("b", null, String(sd))); v.appendChild(document.createTextNode(` de ${max} ${dados.pessoas.length > 1 ? "" : "aulas disponíveis neste dia"}`)); it.appendChild(v);
+        const pts = el("div", "cart-pts"); for (let k = 0; k < max; k++) pts.appendChild(el("i", k < max - sd ? "usada" : "")); it.appendChild(pts);
+        lin.appendChild(it);
+      });
+      w.appendChild(lin);
+      w.appendChild(el("small", "cart-nota", "Cada reserva usa 1 aula do saldo do dia; ao cancelar, ela volta."));
+    }
+    if (excl.length) {
+      const t2 = el("div", "cart-top" + (max && exemplo ? " cart-sep" : "")); t2.appendChild(el("b", null, "🎫 Ingressos de atividades")); w.appendChild(t2);
+      const lx = el("div", "cart-excl");
+      excl.forEach(x => {
+        const livre = Math.max(0, x.qtd - x.usados), it = el("div", "cart-x" + (livre === 0 ? " zero" : ""));
+        it.appendChild(el("span", null, NOME_EXCL[x.tipo] || x.tipo));
+        const v = el("b"); v.textContent = `${livre} de ${x.qtd}`; it.appendChild(v);
+        lx.appendChild(it);
+      });
+      w.appendChild(lx);
+      w.appendChild(el("small", "cart-nota", "Cada ingresso vale 1 reserva da atividade, em qualquer dia; ao cancelar, ele volta. Não usa o saldo de aulas do dia."));
+    }
     return w;
   }
+
 
   // quem de cada cadastro já tem outra aula sobreposta
   function ocupadosEm(a) {
