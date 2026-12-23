@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Mar'D Paraty · Painel dos professores</title>
+<meta name="theme-color" content="#0B3A33">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{--mata:#0B3A33;--mare:#2C6E63;--cal:#FAF8F3;--linho:#EFE9DC;--fio:#E4DCCB;--ouro:#B98A3C;--tinta:#16201E;--cinza:#5C6763;--verm:#B0412C;
+    --aula:#1B8047; /* verde usado só nos quadradinhos das aulas */
+    --serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cal);color:var(--tinta);font:16px/1.45 var(--sans)}
+  button,input{font:inherit}button{cursor:pointer;border:0}
+  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+  [hidden]{display:none!important}
+  header{background:var(--mata);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 20px;border-bottom:3px solid var(--ouro)}
+  .w{max-width:680px;margin:0 auto}
+  .topo{display:flex;justify-content:space-between;align-items:center}
+  .topo img{height:34px}.topo button{background:none;color:#fff;padding:10px 0 10px 12px}
+  .id{display:flex;align-items:center;gap:16px;margin-top:14px}
+  .foto{width:76px;height:76px;flex:none;border-radius:50%;overflow:hidden;background:var(--linho);color:var(--mata);display:grid;place-items:center;font:600 26px var(--serif);box-shadow:0 0 0 2px var(--mata),0 0 0 4px var(--ouro)}
+  .foto img{width:100%;height:100%;object-fit:cover}
+  h1{font:600 25px/1.15 var(--serif);margin:0}
+  header p{margin:3px 0 0;color:#CFE0DA;font-size:14px}
+  main{padding:20px 14px 40px}
+  h2{font:600 20px/1.3 var(--serif);color:var(--mata);margin:26px 0 10px}
+  .brief p{margin:0;font-size:16px}
+  .brief .prox{margin-top:12px;padding-top:12px;border-top:1px solid var(--fio)}
+  .grade{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;background:#fff;border:1px solid var(--fio);border-radius:14px;padding:4px}
+  .grade th{color:var(--mata);font-size:12.5px;font-weight:600;padding:6px 0}
+  .grade thead b{display:block;font:600 20px/1.1 var(--serif)}
+  .grade .h{width:42px}
+  .grade td{background:var(--cal);border-radius:8px;padding:0;height:52px;vertical-align:top}
+  .bl{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:52px;background:var(--aula);color:#fff;border-radius:8px;padding:5px 4px;text-align:center;font-size:11.5px;line-height:1.2;font-weight:600}
+  .bl+.bl{margin-top:3px}
+  .dia{background:#fff;border:1px solid var(--fio);border-radius:14px;padding:0 16px}
+  .aula{display:flex;gap:14px;align-items:center;padding:12px 0;scroll-margin:80px;border-radius:6px}
+  .aula+.aula{border-top:1px solid var(--linho)}
+  .aula.foco{box-shadow:0 0 0 3px var(--ouro)}
+  .hora{flex:none;width:52px;font:600 18px/1.1 var(--serif);color:var(--mata)}
+  .hora small{display:block;font:400 12.5px var(--sans);color:var(--cinza);margin-top:3px}
+  .info{flex:1;min-width:0}.info h3{margin:0;font-size:16px}.info p{margin:2px 0 0;color:var(--cinza);font-size:14px}
+  .n{text-align:right;flex:none}.n b{display:block;font:600 22px/1 var(--serif);color:var(--mata)}.n span{font-size:12.5px;color:var(--cinza)}
+  form{background:#fff;border:1px solid var(--fio);border-radius:14px;padding:18px}
+  label{font-weight:600;display:block;margin-bottom:7px}
+  input{width:100%;padding:14px;border:1.5px solid var(--fio);border-radius:12px;font-size:16px}
+  form button,.tentar{width:100%;margin-top:12px;padding:14px;border-radius:12px;background:var(--mata);color:#fff;font-weight:700}
+  .erro{color:var(--verm);margin:12px 0 0}.vazio{text-align:center;color:var(--cinza);padding:40px 10px}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="topo"><img src="logo-header.png" alt="Mar'D Paraty"><button id="sair" hidden>Sair</button></div>
+  <div class="id"><div class="foto" id="foto" hidden></div><div><h1 id="nome">Painel dos professores</h1><p id="sub">Suas aulas na Arena</p></div></div>
+</div></header>
+<main class="w">
+  <form id="f" hidden><label for="c">Código de acesso</label>
+    <input id="c" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    <button>Ver minhas aulas</button><p class="erro" id="erro" role="alert"></p></form>
+  <div id="lista" aria-live="polite"></div>
+</main>
+<script src="config.js"></script>
+<script>
+(() => {
+  const CFG = window.MARD_CONFIG, $ = s => document.querySelector(s), CH = "mard_prof";
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const fmt = (d, o) => new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", ...o }).format(new Date(d));
+  const hora = d => fmt(d, { hour: "2-digit", minute: "2-digit" });
+  const guardar = v => { try { v ? localStorage.setItem(CH, v) : localStorage.removeItem(CH); } catch (e) {} };
+  const lerHash = () => { try { return decodeURIComponent(location.hash.slice(1)).trim(); } catch (e) { return ""; } };
+  let codigo = lerHash(), carregou = false;
+  if (!codigo) try { codigo = localStorage.getItem(CH) || ""; } catch (e) {}
+
+  function pedir(msg) {
+    codigo = ""; carregou = false; guardar(null);
+    history.replaceState(null, "", location.pathname);
+    $("#lista").replaceChildren(); $("#f").hidden = false; $("#sair").hidden = $("#foto").hidden = true;
+    $("#nome").textContent = "Painel dos professores"; $("#sub").textContent = "Suas aulas na Arena"; $("#erro").textContent = msg || "";
+  }
+  async function carregar() {
+    const usado = codigo;
+    if (!carregou) $("#lista").replaceChildren(el("div", "vazio", "Carregando aulas…"));
+    try {
+      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/professor_grade", { method: "POST",
+        headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_codigo: usado }) });
+      const d = await r.json();
+      if (usado !== codigo) return;
+      if (!r.ok) { if ((d.message || "").includes("CODIGO_INVALIDO")) return pedir("Código inválido ou desativado. Confira com a equipe."); throw 0; }
+      guardar(codigo); carregou = true; mostrar(d);
+    } catch (e) {
+      if (usado !== codigo) return;
+      if (carregou) { $("#sub").textContent = "Sem conexão: os números podem estar desatualizados."; return; }
+      const b = el("button", "tentar", "Tentar de novo"); b.onclick = carregar;
+      $("#lista").replaceChildren(el("div", "vazio", "Não foi possível carregar as aulas agora."), b);
+    }
+  }
+  const norm = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  function perfil(nome) {
+    const n = norm(nome), P = CFG.PROFESSORES || [];
+    return P.find(p => norm(p.nome) === n) || P.find(p => n.split(/\s+/).every(w => norm(p.nome).split(/\s+/).includes(w)));
+  }
+  const juntar = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : l[0] || "";
+  const unicos = l => [...new Set(l.filter(Boolean))];
+  const chave = x => fmt(x, { year: "numeric", month: "2-digit", day: "2-digit" });
+  const diaLongo = x => { const k = fmt(x, { weekday: "long", day: "2-digit", month: "long" }); return k[0].toUpperCase() + k.slice(1); };
+  const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+
+  function mostrar(d) {
+    const p = d.ve_tudo ? null : perfil(d.nome), A = d.aulas, L = $("#lista"), F = $("#foto");
+    $("#f").hidden = true; $("#sair").hidden = false; $("#nome").textContent = p ? p.nome : d.nome;
+    $("#sub").textContent = p ? p.funcao : d.ve_tudo ? "Todas as aulas" : "Professor da Arena";
+    F.hidden = d.ve_tudo; F.replaceChildren();
+    if (p && p.foto) { const i = el("img"); i.src = p.foto; i.alt = ""; F.append(i); }
+    else F.textContent = d.nome.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+    L.replaceChildren();
+    if (!A.length) return L.append(el("div", "vazio", "Nenhuma aula programada."));
+    if (!d.ve_tudo) L.append(briefing(d), el("h2", "", "Grade de horários"), grade(A));
+    let dia = "", cx;
+    A.forEach(a => {
+      if (chave(a.inicio) !== dia) { dia = chave(a.inicio); cx = el("div", "dia"); L.append(el("h2", "", diaLongo(a.inicio)), cx); }
+      const c = el("div", "aula"), h = el("div", "hora", hora(a.inicio)), t = el("div", "info"), n = el("div", "n"); c.id = "a-" + a.id; c.tabIndex = -1;
+      h.append(el("small", "", a.duracao_min + " min")); t.append(el("h3", "", a.atividade));
+      [a.local, d.ve_tudo && a.instrutor ? "Com " + a.instrutor : "", a.observacao].filter(Boolean).forEach(x => t.append(el("p", "", x)));
+      (a.opcoes || []).forEach(o => t.append(el("p", "", `${o.nome}: ${o.inscritos} de ${o.vagas}`)));
+      n.append(el("b", "", a.inscritos), el("span", "", `de ${a.vagas} vagas`)); c.append(h, t, n); cx.append(c);
+    });
+    L.append(el("p", "vazio", `Atualizado às ${hora(d.agora)}`));
+  }
+
+  // resumo montado só com os dados das aulas
+  function briefing(d) {
+    const A = d.aulas, agora = new Date(d.agora).getTime(), b = el("section", "brief"), dias = unicos(A.map(a => fmt(a.inicio, { day: "2-digit" })));
+    b.append(el("p", "", `${plural(A.length, "aula", "aulas")} de ${juntar(unicos(A.map(a => a.atividade)))}, ${dias.length > 1 ? "nos dias" : "no dia"} ${juntar(dias)} de dezembro. Local: ${juntar(unicos(A.map(a => a.local))) || "a definir"}.`));
+    const x = A.find(a => new Date(a.inicio).getTime() + a.duracao_min * 6e4 > agora);
+    if (x) { const q = el("p", "prox"); q.append(el("b", "", new Date(x.inicio).getTime() > agora ? "Próxima aula: " : "Agora: "), `${x.atividade}, ${diaLongo(x.inicio).toLowerCase()}, às ${hora(x.inicio)}. ${x.local ? x.local + ". " : ""}${plural(x.inscritos, "inscrito", "inscritos")}.`); b.append(q); }
+    return b;
+  }
+
+  // grade compacta: só os horários em que o professor tem aula
+  function grade(A) {
+    const T = el("table", "grade"), H = T.createTHead().insertRow(), B = T.createTBody();
+    const dias = [...new Map(A.map(a => [chave(a.inicio), a.inicio])).entries()], horas = unicos(A.map(a => hora(a.inicio))).sort();
+    const th = (cls, txt, escopo) => { const x = el("th", cls, txt); x.scope = escopo; return x; };
+    H.append(th("h", "", "col"));
+    dias.forEach(([, i]) => { const c = th("", fmt(i, { weekday: "short" }).replace(".", ""), "col"); c.prepend(el("b", "", fmt(i, { day: "2-digit" }))); H.append(c); });
+    horas.forEach(h => { const R = B.insertRow(); R.append(th("h", h, "row"));
+      dias.forEach(([k]) => { const c = R.insertCell();
+        A.filter(a => chave(a.inicio) === k && hora(a.inicio) === h).forEach(a => {
+          const b = el("button", "bl", a.atividade.replace(/(\S{4})(mento|ence)\b/g, "$1\u00AD$2")); b.setAttribute("aria-label", `${a.atividade}, ${diaLongo(a.inicio)}, ${h}`);
+          b.onclick = () => { const x = document.getElementById("a-" + a.id); document.querySelectorAll(".foco").forEach(e => e.classList.remove("foco")); x.classList.add("foco"); x.scrollIntoView({ block: "center" }); x.focus({ preventScroll: true }); };
+          c.append(b); }); }); });
+    return T;
+  }
+  $("#f").onsubmit = e => { e.preventDefault(); codigo = $("#c").value.trim(); $("#erro").textContent = ""; if (codigo) carregar(); };
+  $("#sair").onclick = () => pedir();
+  addEventListener("hashchange", () => { const h = lerHash(); if (h) { codigo = h; carregou = false; carregar(); } });
+  setInterval(() => { if (carregou && !document.hidden) carregar(); }, 60000);
+  codigo ? carregar() : pedir();
+})();
+</script>
+</body>
+</html>
