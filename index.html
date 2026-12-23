@@ -141,6 +141,8 @@
   .chip.opc{font-size:13px;padding:7px 11px}.chip.opc:disabled{opacity:.45}
   .acoes2{display:flex;gap:8px;flex:0 0 auto}.acoes2 .acao{min-width:0}
   .link-cancelar{display:block;margin:12px auto 0;background:none;border:0;color:var(--verm);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+  .btn.acao.comprar{background:#C29B57;color:#fff}
+  .nota.compra{background:#FBF5E8;padding:8px 10px;border-radius:10px;color:#6B5320;font-weight:500}
   .carteira{margin:12px 16px 0;background:#fff;border:1px solid #e6dcc6;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   .cart-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#0F4A40}
   .cart-top span{font-size:12px;color:var(--cinza);text-transform:capitalize}
@@ -431,6 +433,7 @@
     const podeCancelar = agora < ini - dados.config.cancelar_ate_min * 60000;
     const ocup = ocupadosEm(a);
     const livresPessoas = dados.pessoas.filter(p => !ocup[p.id] && !a.inscritos.includes(p.id) && !semSaldo(a, p.id));
+    const semIngresso = !!a.tipo_exigido && !a.direito && !a.inscritos.length;
     const semSaldoTodos = !a.tipo_exigido && dados.pessoas.every(p => a.inscritos.includes(p.id) || ocup[p.id] || semSaldo(a, p.id)) && dados.pessoas.some(p => semSaldo(a, p.id));
 
     const c = el("div", "aula"); c.style.setProperty("--cat", CORES[a.categoria] || "#1E8A8C");
@@ -446,7 +449,8 @@
     if (a.opcoes && a.opcoes.length) { const od = el("div", "opc-info"); a.opcoes.forEach(o => { const lv = Math.max(0, o.vagas - o.ocupadas); const sp = el("span", lv ? "" : "zero"); sp.appendChild(el("b", null, o.nome)); sp.appendChild(document.createTextNode(` ${lv} de ${o.vagas} vagas`)); od.appendChild(sp); }); c.appendChild(od); }
     const comOpc = id => nomeDe(id) + (a.minhas_opcoes && a.minhas_opcoes[id] ? ` (${a.minhas_opcoes[id]})` : "");
     if (a.inscritos.length) c.appendChild(el("span", "selo", "✓ " + (dados.pessoas.length > 1 ? "Inscritos: " + a.inscritos.map(comOpc).join(", ") : "Você está inscrito" + (a.minhas_opcoes && a.minhas_opcoes[a.inscritos[0]] ? ` · ${a.minhas_opcoes[a.inscritos[0]]}` : ""))));
-    if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length && semSaldoTodos) {
+    if (semIngresso) { const ap = infoPaga(a.tipo_exigido); c.appendChild(el("div", "nota compra", `🎫 Atividade com ingresso próprio${ap.preco ? ` (${ap.preco}, ${ap.duracao})` : ""}. Compre para reservar.`)); }
+    else if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length && semSaldoTodos) {
       c.appendChild(el("div", "nota", `⚠️ Saldo do dia esgotado: ${dados.pessoas.length > 1 ? "todos já usaram" : "você já usou"} as ${MAXDIA()} aulas deste dia. Cancele uma reserva para liberar.`));
     } else if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length) {
       const o = Object.values(ocup)[0]; c.appendChild(el("div", "nota", `⚠️ Horário ocupado: ${dados.pessoas.length > 1 ? "todos os cadastros já têm" : "você já tem"} aula nesse horário (${o.atividade} às ${hora(o.inicio)}).`));
@@ -471,6 +475,7 @@
       else { bt = el("button", "btn acao off", "Confirmado"); bt.disabled = true; }
     } else if (encerrada) { bt = el("button", "btn acao off", "Encerrada"); bt.disabled = true; }
     else if (livres === 0) { bt = el("button", "btn acao off", "Lotada"); bt.disabled = true; }
+    else if (semIngresso) { bt = el("button", "btn acao comprar", "Comprar ingresso"); bt.onclick = () => comprarIngresso(a); }
     else if (!livresPessoas.length && semSaldoTodos) { bt = el("button", "btn acao off", "Reservar");
       bt.onclick = () => modal("Saldo do dia esgotado", [`Cada pessoa pode fazer até ${MAXDIA()} aulas por dia. Cancele uma reserva deste dia para liberar saldo.`], [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]); }
     else if (!livresPessoas.length) { bt = el("button", "btn acao off", "Reservar");
@@ -552,6 +557,19 @@
     const b = el("button", "link-cancelar", a.inscritos.length > 1 ? "Cancelar a reserva de todos" : "Cancelar reserva"); b.type = "button";
     b.onclick = () => { fecharModal(); setTimeout(() => cancelarTudo(a), 250); }; return b;
   }
+  function infoPaga(tipo) { return ((CFG.ATIVIDADES_PAGAS || {})[tipo]) || { nome: tipo, preco: "", duracao: "" }; }
+  function comprarIngresso(a) {
+    const ap = infoPaga(a.tipo_exigido);
+    const linhas = [`Para reservar ${ap.nome} é preciso ter o ingresso dessa atividade${ap.preco ? `: ${ap.preco} por pessoa, ${ap.duracao}` : ""}.`,
+      "Compre com o mesmo e-mail que você usa aqui. Assim que a compra entrar no sistema, o ingresso aparece na sua carteira e você já consegue reservar o horário.",
+      "Cada ingresso vale 1 reserva da atividade, em qualquer dia."];
+    const link = CFG.LINK_COMPRA || (CFG.WHATSAPP ? `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(`Olá! Quero comprar o ingresso de ${ap.nome} (e-mail ${dados.eu.email}).`)}` : "");
+    modal("Ingresso da atividade", linhas, [["Já comprei", "btn-sec", async () => { await carregar(true);
+        const ok = (dados.exclusivos || []).some(x => x.tipo === a.tipo_exigido && x.qtd > x.usados);
+        toast(ok ? "Ingresso encontrado! Já pode reservar." : "Ainda não recebemos sua compra. A atualização leva alguns minutos; tente de novo daqui a pouco.", ok ? "ok" : "erro"); }],
+      ["Comprar ingresso", "btn-verde", () => { if (link) window.open(link, "_blank", "noopener"); return false; }]]);
+  }
+
   function cancelarTudo(a) {
     const quem = a.inscritos.length > 1 ? `As ${a.inscritos.length} reservas desta aula (${a.inscritos.map(nomeDe).join(", ")}) serão canceladas.` : "A vaga vai ser liberada para outra pessoa.";
     modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, quem],

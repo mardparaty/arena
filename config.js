@@ -13,6 +13,14 @@ window.MARD_CONFIG = {
   LOCAL_PADRAO: "Beach Club",
   WHATSAPP: "5511999292108", // contato de ajuda que aparece no app
 
+  // Atividades vendidas à parte: quem não tem o ingresso vê a grade e recebe o convite para comprar
+  LINK_COMPRA: "", // link da página de venda na Ingresse (se vazio, o botão abre o WhatsApp)
+  ATIVIDADES_PAGAS: {
+    "Wakeboard": { nome: "Wakeboard", preco: "R$ 300,00", duracao: "saída de 40 min" },
+    "Caiaque e Stand Up": { nome: "Passeio de Caiaque e Stand Up", preco: "R$ 60,00", duracao: "passeio de 30 min" },
+    "Escuna": { nome: "Passeio + Sunset na Escuna", preco: "", duracao: "das 14h às 18h" }
+  },
+
   // Professores Bodytech: "nome" precisa ser igual ao campo Professor da aula no painel
   PROFESSORES: [
     { nome: "Carol Neves", funcao: "Atleta", foto: "prof/carol.jpg" },
