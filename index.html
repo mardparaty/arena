@@ -59,7 +59,7 @@
   .topo{display:flex;align-items:center;justify-content:space-between}
   .sair{background:transparent;color:#fff;opacity:.75;font-size:14px;padding:8px 0 8px 12px}
   .ola{font-family:var(--serif);font-size:22px;font-weight:500;margin:10px 0 2px;letter-spacing:-.01em}
-  .ingressos{font-size:13px;color:#CFE0DA;margin:0 0 12px;line-height:1.6}
+  .ingressos{font-size:13px;color:#CFE0DA;margin:0 0 12px;line-height:1.6;white-space:pre-wrap}
   .linkbtn{background:none;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:0}
   .dias{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
   .dias::-webkit-scrollbar{display:none}
@@ -80,20 +80,31 @@
   .chip.mini.on{background:var(--mare);border-color:var(--mare)}
   .aviso{margin:14px 16px 0;background:#FFF6E3;border-left:3px solid var(--ouro);border-radius:4px 12px 12px 4px;padding:11px 13px;font-size:14px;line-height:1.45}
 
-  /* ---------- CARTEIRA ---------- */
-  .carteira{margin:16px 16px 0;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--fio)}
-  .cart-top{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
-  .cart-top b{font-family:var(--serif);font-weight:600;font-size:18px}
-  .cart-top span{font-size:13px;color:var(--cinza);text-transform:capitalize}
-  .cart-pessoas{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px 16px;margin-top:10px}
-  .cart-p small{display:block;font-size:12.5px;color:var(--cinza);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cart-v{font-size:13px;color:var(--cinza)}.cart-v b{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--mata);margin-right:3px}
-  .cart-p.zero .cart-v b{color:var(--verm)}
-  .cart-pts{display:flex;gap:4px;margin-top:6px}.cart-pts i{flex:1;height:5px;border-radius:3px;background:var(--ouro)}.cart-pts i.usada{background:var(--linho)}
-  .cart-sep{margin-top:14px;padding-top:12px;border-top:1px dashed var(--fio)}
-  .cart-excl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  .cart-x{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}.cart-x b{color:var(--mata);white-space:nowrap}.cart-x.zero b{color:var(--verm)}
-  .cart-nota{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--cinza)}
+  /* ---------- CARTEIRA (vouchers) ---------- */
+  .carteira{margin:16px 16px 0;padding:16px 0 14px;border-bottom:1px solid var(--fio)}
+  .cart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .cart-head h3{margin:0;font-family:var(--serif);font-weight:600;font-size:21px;color:var(--mata);letter-spacing:-.01em}
+  .cart-head span{font-size:13px;color:var(--cinza)}
+  .passes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .passe{font-size:13px;color:var(--cinza);background:#fff;border:1px solid var(--fio);border-radius:8px;padding:5px 9px}
+  .passe b{color:var(--tinta);font-weight:700}
+  .cart-sub{font-size:13.5px;font-weight:700;color:var(--tinta);margin:16px 0 8px}
+  .vouchers{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px}
+  .vouchers::-webkit-scrollbar{display:none}
+  .voucher{flex:0 0 auto;min-width:205px;display:flex;background:#fff;border-radius:14px;border:1px solid var(--fio);position:relative;overflow:hidden}
+  .v-stub{width:66px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--mata);color:#fff;padding:12px 4px;position:relative}
+  .v-stub b{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1}
+  .v-stub small{font-size:11.5px;opacity:.8;margin-top:3px}
+  .v-stub::after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;border-right:2px dotted var(--cal)}
+  .voucher::before,.voucher::after{content:"";position:absolute;left:59px;width:14px;height:14px;border-radius:50%;background:var(--cal);border:1px solid var(--fio);z-index:1}
+  .voucher::before{top:-8px}.voucher::after{bottom:-8px}
+  .v-corpo{padding:11px 14px 11px 16px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .v-corpo strong{font-size:14.5px;line-height:1.25;max-width:200px}
+  .v-corpo span{font-size:12.5px;color:var(--cinza);margin-top:1px}
+  .v-pts{display:flex;gap:4px;margin-top:8px}.v-pts i{width:18px;height:5px;border-radius:3px;background:var(--ouro)}.v-pts i.usada{background:var(--linho)}
+  .voucher.ativ .v-stub{background:var(--ouro)}
+  .voucher.zero .v-stub{background:#C9C2B3}
+  .cart-nota{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--cinza)}
 
   /* ---------- GRADE (linha do tempo) ---------- */
   main{padding:6px 16px 0}
@@ -378,10 +389,8 @@
     $("#ola").textContent = aba === "agenda" ? "Escolha suas atividades" : "Suas reservas";
     let ing = $("#ingressosTxt"); if (!ing) { ing = el("div", "ingressos"); ing.id = "ingressosTxt"; $("#ola").after(ing); }
     ing.replaceChildren();
-    const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : i.tipo === "Caiaque e Stand Up" ? `${i.qtd}× Passeio de Caiaque e Stand Up` : i.tipo === "Wakeboard" ? `${i.qtd}× Wakeboard` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
-    ing.appendChild(document.createTextNode(txt + " · "));
-    if (PROFS.length) { const bpr = el("button", "linkbtn", "Professores Bodytech"); bpr.onclick = verProfessores; ing.appendChild(bpr); }
-    ing.appendChild(document.createTextNode(" · ")); const btm = el("button", "linkbtn", dados.termos_ok ? "Termo ✓" : "Aceitar termo"); btm.onclick = () => termos(); ing.appendChild(btm);
+    if (PROFS.length) { const bpr = el("button", "linkbtn", "Professores Bodytech"); bpr.onclick = verProfessores; ing.appendChild(bpr); ing.appendChild(document.createTextNode("   ")); }
+    const btm = el("button", "linkbtn", dados.termos_ok ? "Termo de participação aceito" : "Aceitar o termo de participação"); btm.onclick = () => termos(); ing.appendChild(btm);
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
 
     const aulas = dados.aulas, minhas = aulas.filter(a => a.inscritos.length);
@@ -434,41 +443,47 @@
   }
   const semSaldo = (a, pid) => !a.tipo_exigido && !a.inscritos.includes(pid) && saldo(pid, chaveDia(a.inicio)) === 0;
   const NOME_EXCL = { "Escuna": "Passeio + Sunset na Escuna", "Caiaque e Stand Up": "Passeio de Caiaque e Stand Up", "Wakeboard": "Wakeboard" };
+  const PASSES = { "Passaporte": ["Passaporte", "27 a 31/12"], "Mini pacote": ["Mini pacote", "29 a 31/12"] };
+  function nomePasse(i) {
+    if (PASSES[i.tipo]) return [`${i.qtd} ${PASSES[i.tipo][0]}${i.qtd > 1 ? (i.tipo === "Passaporte" ? "s" : "s") : ""}`, PASSES[i.tipo][1]];
+    if (i.tipo.startsWith("Avulso")) return [`${i.qtd} ${i.qtd > 1 ? "Festas" : "Festa"} ${i.tipo.slice(7)}`, "aulas nesse dia"];
+    return null;
+  }
+  function voucher(cls, num, titulo, linha, max, usados) {
+    const v = el("div", "voucher " + cls), st = el("div", "v-stub"), bd = el("div", "v-corpo");
+    st.appendChild(el("b", null, String(num))); st.appendChild(el("small", null, max ? `de ${max}` : ""));
+    bd.appendChild(el("strong", null, titulo)); bd.appendChild(el("span", null, linha));
+    if (max) { const pts = el("div", "v-pts"); for (let k = 0; k < max; k++) pts.appendChild(el("i", k < usados ? "usada" : "")); bd.appendChild(pts); }
+    v.appendChild(st); v.appendChild(bd); return v;
+  }
   function carteira() {
     const max = MAXDIA(), excl = (dados.exclusivos || []);
     const exemplo = diaSel && dados.aulas.find(o => chaveDia(o.inicio) === diaSel);
-    if (!(max && exemplo) && !excl.length) return null;
-    const w = el("div", "carteira");
+    const passes = (dados.ingressos || []).map(nomePasse).filter(Boolean);
+    if (!(max && exemplo) && !excl.length && !passes.length) return null;
+    const w = el("section", "carteira");
+    const hd = el("div", "cart-head"); hd.appendChild(el("h3", null, "Sua carteira"));
+    if (exemplo) { const dt = fmt(exemplo.inicio, { weekday: "long", day: "2-digit", month: "2-digit" }); hd.appendChild(el("span", null, dt.charAt(0).toUpperCase() + dt.slice(1))); }
+    w.appendChild(hd);
+    if (passes.length) { const pr = el("div", "passes"); passes.forEach(([t, d]) => { const pp = el("span", "passe"); pp.appendChild(el("b", null, t)); pp.appendChild(document.createTextNode(" · " + d)); pr.appendChild(pp); }); w.appendChild(pr); }
     if (max && exemplo) {
-      const top = el("div", "cart-top");
-      top.appendChild(el("b", null, "Carteira de aulas"));
-      top.appendChild(el("span", null, fmt(exemplo.inicio, { weekday: "short", day: "2-digit", month: "2-digit" }).replace(".", "")));
-      w.appendChild(top);
-      const lin = el("div", "cart-pessoas");
-      dados.pessoas.forEach(p => {
-        const sd = saldo(p.id, diaSel), it = el("div", "cart-p" + (sd === 0 ? " zero" : ""));
-        if (dados.pessoas.length > 1) it.appendChild(el("small", null, p.nome));
-        const v = el("div", "cart-v"); v.appendChild(el("b", null, String(sd))); v.appendChild(document.createTextNode(` de ${max} ${dados.pessoas.length > 1 ? "" : "aulas disponíveis neste dia"}`)); it.appendChild(v);
-        const pts = el("div", "cart-pts"); for (let k = 0; k < max; k++) pts.appendChild(el("i", k < max - sd ? "usada" : "")); it.appendChild(pts);
-        lin.appendChild(it);
-      });
-      w.appendChild(lin);
-      w.appendChild(el("small", "cart-nota", "Cada reserva usa 1 aula do saldo do dia; ao cancelar, ela volta."));
+      w.appendChild(el("div", "cart-sub", "Aulas livres neste dia"));
+      const row = el("div", "vouchers");
+      dados.pessoas.forEach(p => { const sd = saldo(p.id, diaSel);
+        row.appendChild(voucher("vdia" + (sd === 0 ? " zero" : ""), sd, dados.pessoas.length > 1 ? p.nome : "Você", sd === 0 ? "Saldo do dia usado" : sd === 1 ? "aula livre hoje" : "aulas livres hoje", max, max - sd)); });
+      w.appendChild(row);
     }
     if (excl.length) {
-      const t2 = el("div", "cart-top" + (max && exemplo ? " cart-sep" : "")); t2.appendChild(el("b", null, "Ingressos de atividades")); w.appendChild(t2);
-      const lx = el("div", "cart-excl");
-      excl.forEach(x => {
-        const livre = Math.max(0, x.qtd - x.usados), it = el("div", "cart-x" + (livre === 0 ? " zero" : ""));
-        it.appendChild(el("span", null, NOME_EXCL[x.tipo] || x.tipo));
-        const v = el("b"); v.textContent = `${livre} de ${x.qtd}`; it.appendChild(v);
-        lx.appendChild(it);
-      });
-      w.appendChild(lx);
-      w.appendChild(el("small", "cart-nota", "Cada ingresso vale 1 reserva da atividade, em qualquer dia; ao cancelar, ele volta. Não usa o saldo de aulas do dia."));
+      w.appendChild(el("div", "cart-sub", "Vouchers de atividades"));
+      const row = el("div", "vouchers");
+      excl.forEach(x => { const livre = Math.max(0, x.qtd - x.usados), ap = infoPaga(x.tipo);
+        row.appendChild(voucher("ativ" + (livre === 0 ? " zero" : ""), livre, ap.nome || x.tipo, livre === 0 ? "todos usados" : (livre === 1 ? "voucher para usar" : "vouchers para usar") + (ap.duracao ? ` · ${ap.duracao}` : ""), x.qtd, x.usados)); });
+      w.appendChild(row);
     }
+    w.appendChild(el("p", "cart-nota", `Cada reserva usa 1 aula livre do dia${max ? ` (até ${max} por pessoa)` : ""} e volta se você cancelar. Vouchers de atividades valem 1 reserva cada, em qualquer dia, e não usam as aulas do dia.`));
     return w;
   }
+
 
 
   // quem de cada cadastro já tem outra aula sobreposta
