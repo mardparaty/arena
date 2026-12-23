@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Mar'D Paraty · Painel dos professores</title>
+<title>Mar'D Paraty · Professores da Arena</title>
 <meta name="theme-color" content="#0B3A33">
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
@@ -46,91 +46,135 @@
   .hora small{display:block;font:400 12.5px var(--sans);color:var(--cinza);margin-top:3px}
   .info{flex:1;min-width:0}.info h3{margin:0;font-size:16px}.info p{margin:2px 0 0;color:var(--cinza);font-size:14px}
   .n{text-align:right;flex:none}.n b{display:block;font:600 22px/1 var(--serif);color:var(--mata)}.n span{font-size:12.5px;color:var(--cinza)}
-  form{background:#fff;border:1px solid var(--fio);border-radius:14px;padding:18px}
-  label{font-weight:600;display:block;margin-bottom:7px}
-  input{width:100%;padding:14px;border:1.5px solid var(--fio);border-radius:12px;font-size:16px}
-  form button,.tentar{width:100%;margin-top:12px;padding:14px;border-radius:12px;background:var(--mata);color:#fff;font-weight:700}
-  .erro{color:var(--verm);margin:12px 0 0}.vazio{text-align:center;color:var(--cinza);padding:40px 10px}
+  .tentar{width:100%;padding:14px;border-radius:12px;background:var(--mata);color:#fff;font-weight:700}
+  .vazio{text-align:center;color:var(--cinza);padding:40px 10px}
+  .rod{text-align:center;color:var(--cinza);font-size:14px;margin:24px 0 0}
+  #lista>h2:first-child{margin-top:0}
+  .profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+  .prof{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid var(--fio);border-radius:14px;padding:18px 10px 14px;color:var(--tinta);text-decoration:none}
+  .prof:hover{border-color:var(--ouro)}
+  .prof .foto{width:72px;height:72px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ouro);margin-bottom:12px}
+  .prof b{line-height:1.25}.prof span{font-size:13.5px;line-height:1.35;color:var(--cinza);margin-top:3px}
+  .prof .qt{margin-top:auto;padding-top:8px;color:var(--mare);font-weight:700}
+  .dias{display:flex;gap:6px;position:sticky;top:0;background:var(--cal);padding:8px 0;z-index:3}
+  .dias button{flex:1;background:#fff;border:1px solid var(--fio);border-radius:12px;padding:7px 2px;font-size:13px;color:var(--cinza)}
+  .dias b{display:block;font:600 20px/1.1 var(--serif);color:var(--mata)}
+  .dias button[aria-pressed=true]{background:var(--mata);border-color:var(--mata);color:#CFE0DA}.dias button[aria-pressed=true] b{color:#F3D9A4}
+  .faixa{display:flex;gap:12px;background:#fff;border:1px solid var(--fio);border-radius:14px;padding:4px 14px;margin-top:8px}
+  .faixa>.hora{padding-top:13px}
+  .faixa>div:last-child{flex:1;min-width:0}
+  .item{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0}.item+.item{border-top:1px solid var(--linho)}
+  .item b{display:block;line-height:1.3}.item a{display:inline-block;color:var(--mare);font-size:14px;padding:3px 0}
+  .item .qt{flex:none;font-size:14px;color:var(--cinza);font-variant-numeric:tabular-nums}.item .qt b{display:inline;color:var(--mata)}
 </style>
 </head>
 <body>
 <header><div class="w">
-  <div class="topo"><img src="logo-header.png" alt="Mar'D Paraty"><button id="sair" hidden>Sair</button></div>
-  <div class="id"><div class="foto" id="foto" hidden></div><div><h1 id="nome">Painel dos professores</h1><p id="sub">Suas aulas na Arena</p></div></div>
+  <div class="topo"><img src="logo-header.png" alt="Mar'D Paraty"><button id="voltar" hidden>Todos os professores</button></div>
+  <div class="id"><div class="foto" id="foto" hidden></div><div><h1 id="nome">Professores da Arena</h1><p id="sub">Toque no seu nome para ver as suas aulas</p></div></div>
 </div></header>
 <main class="w">
-  <form id="f" hidden><label for="c">Código de acesso</label>
-    <input id="c" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-    <button>Ver minhas aulas</button><p class="erro" id="erro" role="alert"></p></form>
-  <div id="lista" aria-live="polite"></div>
+  <div id="lista"></div>
 </main>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
 (() => {
-  const CFG = window.MARD_CONFIG, $ = s => document.querySelector(s), CH = "mard_prof";
+  const CFG = window.MARD_CONFIG, $ = s => document.querySelector(s);
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const fmt = (d, o) => new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", ...o }).format(new Date(d));
   const hora = d => fmt(d, { hour: "2-digit", minute: "2-digit" });
-  const guardar = v => { try { v ? localStorage.setItem(CH, v) : localStorage.removeItem(CH); } catch (e) {} };
-  const lerHash = () => { try { return decodeURIComponent(location.hash.slice(1)).trim(); } catch (e) { return ""; } };
-  let codigo = lerHash(), carregou = false;
-  if (!codigo) try { codigo = localStorage.getItem(CH) || ""; } catch (e) {}
-
-  function pedir(msg) {
-    codigo = ""; carregou = false; guardar(null);
-    history.replaceState(null, "", location.pathname);
-    $("#lista").replaceChildren(); $("#f").hidden = false; $("#sair").hidden = $("#foto").hidden = true;
-    $("#nome").textContent = "Painel dos professores"; $("#sub").textContent = "Suas aulas na Arena"; $("#erro").textContent = msg || "";
-  }
-  async function carregar() {
-    const usado = codigo;
-    if (!carregou) $("#lista").replaceChildren(el("div", "vazio", "Carregando aulas…"));
-    try {
-      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/professor_grade", { method: "POST",
-        headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({ p_codigo: usado }) });
-      const d = await r.json();
-      if (usado !== codigo) return;
-      if (!r.ok) { if ((d.message || "").includes("CODIGO_INVALIDO")) return pedir("Código inválido ou desativado. Confira com a equipe."); throw 0; }
-      guardar(codigo); carregou = true; mostrar(d);
-    } catch (e) {
-      if (usado !== codigo) return;
-      if (carregou) { $("#sub").textContent = "Sem conexão: os números podem estar desatualizados."; return; }
-      const b = el("button", "tentar", "Tentar de novo"); b.onclick = carregar;
-      $("#lista").replaceChildren(el("div", "vazio", "Não foi possível carregar as aulas agora."), b);
-    }
-  }
   const norm = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  function perfil(nome) {
-    const n = norm(nome), P = CFG.PROFESSORES || [];
-    return P.find(p => norm(p.nome) === n) || P.find(p => n.split(/\s+/).every(w => norm(p.nome).split(/\s+/).includes(w)));
-  }
+  const slug = t => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const juntar = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : l[0] || "";
   const unicos = l => [...new Set(l.filter(Boolean))];
   const chave = x => fmt(x, { year: "numeric", month: "2-digit", day: "2-digit" });
   const diaLongo = x => { const k = fmt(x, { weekday: "long", day: "2-digit", month: "long" }); return k[0].toUpperCase() + k.slice(1); };
   const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+  let dados = null, versao = "", diaSel = "";
 
-  function mostrar(d) {
-    const p = d.ve_tudo ? null : perfil(d.nome), A = d.aulas, L = $("#lista"), F = $("#foto");
-    $("#f").hidden = true; $("#sair").hidden = false; $("#nome").textContent = p ? p.nome : d.nome;
-    $("#sub").textContent = p ? p.funcao : d.ve_tudo ? "Todas as aulas" : "Professor da Arena";
-    F.hidden = d.ve_tudo; F.replaceChildren();
+  function perfil(nome) {
+    const n = norm(nome), P = CFG.PROFESSORES || [];
+    return P.find(p => norm(p.nome) === n) || P.find(p => n.split(/\s+/).every(w => norm(p.nome).split(/\s+/).includes(w)));
+  }
+  function porFoto(F, nome) {
+    const p = perfil(nome); F.replaceChildren();
     if (p && p.foto) { const i = el("img"); i.src = p.foto; i.alt = ""; F.append(i); }
-    else F.textContent = d.nome.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
-    L.replaceChildren();
+    else F.textContent = nome.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+    return F;
+  }
+
+  async function carregar() {
+    try {
+      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/professor_grade", { method: "POST",
+        headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_codigo: CFG.CODIGO_PROFESSORES }) });
+      if (!r.ok) throw 0;
+      dados = await r.json(); const v = JSON.stringify(dados.aulas);
+      if (v !== versao) { versao = v; const y = scrollY; mostrar(); scrollTo(0, y); }
+      else rodape(`Atualizado às ${hora(dados.agora)}`);
+    } catch (e) {
+      if (dados) return rodape("Sem conexão: os números podem estar desatualizados.");
+      const b = el("button", "tentar", "Tentar de novo"); b.onclick = () => { $("#lista").replaceChildren(el("div", "vazio", "Carregando aulas…")); carregar(); };
+      $("#lista").replaceChildren(el("div", "vazio", "Não foi possível carregar as aulas agora."), b);
+    }
+  }
+  const rodape = t => { const x = $("#rod"); if (x) x.textContent = t; };
+
+  function mostrar() {
+    if (!dados) return;
+    const L = $("#lista"), nome = unicos(dados.aulas.map(a => a.instrutor)).find(n => slug(n) === location.hash.slice(1));
+    L.replaceChildren(); $("#voltar").hidden = $("#foto").hidden = !nome;
+    if (nome) pagina(L, nome); else inicio(L);
+    const f = el("p", "rod", `Atualizado às ${hora(dados.agora)}`); f.id = "rod"; L.append(f);
+  }
+
+  // início: escolher o nome e ver a programação geral
+  function inicio(L) {
+    const A = dados.aulas;
+    document.title = "Mar'D Paraty · Professores da Arena";
+    $("#nome").textContent = "Professores da Arena"; $("#sub").textContent = "Toque no seu nome para ver as suas aulas";
     if (!A.length) return L.append(el("div", "vazio", "Nenhuma aula programada."));
-    if (!d.ve_tudo) L.append(briefing(d), el("h2", "", "Grade de horários"), grade(A));
+    const g = el("div", "profs");
+    unicos(A.map(a => a.instrutor)).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(n => {
+      const m = A.filter(a => a.instrutor === n), c = el("a", "prof"), p = perfil(n); c.href = "#" + slug(n);
+      c.append(porFoto(el("div", "foto"), n), el("b", "", p ? p.nome : n), el("span", "", juntar(unicos(m.map(a => a.atividade.replace(/^(Clínica|Passeio) de /, ""))))), el("span", "qt", plural(m.length, "aula", "aulas")));
+      g.append(c);
+    });
+    const box = el("div"); L.append(el("h2", "", "Escolha o seu nome"), g, el("h2", "", "Programação de todos"), box); geral(box);
+  }
+  function geral(box) {
+    const A = dados.aulas, dias = [...new Map(A.map(a => [chave(a.inicio), a.inicio])).entries()], nav = el("div", "dias");
+    if (!dias.some(d => d[0] === diaSel)) diaSel = dias[0][0];
+    dias.forEach(([k, i]) => { const b = el("button", "", fmt(i, { weekday: "short" }).replace(".", "")); b.prepend(el("b", "", fmt(i, { day: "2-digit" })));
+      b.setAttribute("aria-pressed", k === diaSel); b.setAttribute("aria-label", diaLongo(i)); b.onclick = () => { diaSel = k; geral(box); box.querySelector("[aria-pressed=true]").focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); }; nav.append(b); });
+    box.replaceChildren(nav);
+    const D = A.filter(a => chave(a.inicio) === diaSel);
+    unicos(D.map(a => hora(a.inicio))).forEach(h => {
+      const f = el("div", "faixa"), c = el("div"); f.append(el("div", "hora", h), c);
+      D.filter(a => hora(a.inicio) === h).forEach(a => {
+        const i = el("div", "item"), t = el("div"), q = el("div", "qt"); t.append(el("b", "", a.atividade));
+        if (a.instrutor) { const p = perfil(a.instrutor), k = el("a", "", p ? p.nome : a.instrutor); k.href = "#" + slug(a.instrutor); t.append(k); }
+        q.append(el("b", "", a.inscritos), ` de ${a.vagas}`); q.title = "Inscritos e vagas"; i.append(t, q); c.append(i);
+      });
+      box.append(f);
+    });
+  }
+
+  // página de um professor
+  function pagina(L, nome) {
+    const d = { ...dados, aulas: dados.aulas.filter(a => a.instrutor === nome) }, p = perfil(nome);
+    $("#nome").textContent = p ? p.nome : nome; $("#sub").textContent = p ? p.funcao : "Professor da Arena"; porFoto($("#foto"), nome);
+    document.title = `${p ? p.nome : nome} · Mar'D Paraty`;
+    L.append(briefing(d), el("h2", "", "Grade de horários"), grade(d.aulas));
     let dia = "", cx;
-    A.forEach(a => {
+    d.aulas.forEach(a => {
       if (chave(a.inicio) !== dia) { dia = chave(a.inicio); cx = el("div", "dia"); L.append(el("h2", "", diaLongo(a.inicio)), cx); }
       const c = el("div", "aula"), h = el("div", "hora", hora(a.inicio)), t = el("div", "info"), n = el("div", "n"); c.id = "a-" + a.id; c.tabIndex = -1;
       h.append(el("small", "", a.duracao_min + " min")); t.append(el("h3", "", a.atividade));
-      [a.local, d.ve_tudo && a.instrutor ? "Com " + a.instrutor : "", a.observacao].filter(Boolean).forEach(x => t.append(el("p", "", x)));
+      [a.local, a.observacao].filter(Boolean).forEach(x => t.append(el("p", "", x)));
       (a.opcoes || []).forEach(o => t.append(el("p", "", `${o.nome}: ${o.inscritos} de ${o.vagas}`)));
       n.append(el("b", "", a.inscritos), el("span", "", `de ${a.vagas} vagas`)); c.append(h, t, n); cx.append(c);
     });
-    L.append(el("p", "vazio", `Atualizado às ${hora(d.agora)}`));
   }
 
   // resumo montado só com os dados das aulas
@@ -157,11 +201,11 @@
           c.append(b); }); }); });
     return T;
   }
-  $("#f").onsubmit = e => { e.preventDefault(); codigo = $("#c").value.trim(); $("#erro").textContent = ""; if (codigo) carregar(); };
-  $("#sair").onclick = () => pedir();
-  addEventListener("hashchange", () => { const h = lerHash(); if (h) { codigo = h; carregou = false; carregar(); } });
-  setInterval(() => { if (carregou && !document.hidden) carregar(); }, 60000);
-  codigo ? carregar() : pedir();
+  $("#voltar").onclick = () => { location.hash = ""; };
+  addEventListener("hashchange", () => { mostrar(); scrollTo(0, 0); });
+  setInterval(() => { if (dados && !document.hidden) carregar(); }, 60000);
+  $("#lista").append(el("div", "vazio", "Carregando aulas…"));
+  carregar();
 })();
 </script>
 </body>

@@ -21,6 +21,9 @@ window.MARD_CONFIG = {
     "Escuna": { nome: "Passeio + Sunset na Escuna", preco: "", duracao: "das 14h às 18h" }
   },
 
+  // Painel dos professores (professor.html): código público que mostra a grade de todos, sem dados de clientes
+  CODIGO_PROFESSORES: "0270b21080",
+
   // Professores Bodytech: "nome" precisa ser igual ao campo Professor da aula no painel
   PROFESSORES: [
     { nome: "Carol Neves", funcao: "Atleta", foto: "prof/carol.jpg" },
