@@ -14,7 +14,7 @@ window.MARD_CONFIG = {
   WHATSAPP: "5511999292108", // contato de ajuda que aparece no app
 
   // Atividades vendidas à parte: quem não tem o ingresso vê a grade e recebe o convite para comprar
-  LINK_COMPRA: "", // link da página de venda na Ingresse (se vazio, o botão abre o WhatsApp)
+  LINK_COMPRA: "https://cart.ingresse.com/4f8607b2-b67a-468d-8b24-f8cabc582676/tickets", // link da página de venda na Ingresse (se vazio, o botão abre o WhatsApp)
   ATIVIDADES_PAGAS: {
     "Wakeboard": { nome: "Wakeboard", preco: "R$ 300,00", duracao: "saída de 40 min" },
     "Caiaque e Stand Up": { nome: "Passeio de Caiaque e Stand Up", preco: "R$ 60,00", duracao: "passeio de 30 min" },

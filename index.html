@@ -143,6 +143,10 @@
   .link-cancelar{display:block;margin:12px auto 0;background:none;border:0;color:var(--verm);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
   .btn.acao.comprar{background:#C29B57;color:#fff}
   .nota.compra{background:#FBF5E8;padding:8px 10px;border-radius:10px;color:#6B5320;font-weight:500}
+  .termos{max-height:38vh;overflow:auto;border:1px solid #eee5d3;border-radius:12px;padding:12px 14px;background:#FCFAF5}
+  .termo{margin-bottom:10px}.termo b{display:block;font-size:14px;color:#0F4A40}.termo p{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:#3d3d3d}
+  .termo-ok{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;font-weight:600;cursor:pointer}
+  .termo-ok input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#0F4A40}
   .carteira{margin:12px 16px 0;background:#fff;border:1px solid #e6dcc6;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   .cart-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#0F4A40}
   .cart-top span{font-size:12px;color:var(--cinza);text-transform:capitalize}
@@ -236,6 +240,7 @@
     SESSAO_EXPIRADA: "Sua sessão expirou. Entre de novo.",
     LOTADA: "Essa aula acabou de lotar.",
     SEM_DIREITO_DIA: "Seu ingresso não dá acesso a essa atividade.",
+    TERMOS_PENDENTES: "Para reservar, aceite antes o termo de participação.",
     PESSOA_INVALIDA: "Pessoa inválida. Atualize a página.",
     RESERVAS_ENCERRADAS: "As reservas para essa aula já foram encerradas.",
     CANCELAMENTO_ENCERRADO: "O prazo para cancelar ou tirar pessoas dessa aula já passou.",
@@ -322,7 +327,29 @@
     data.aulas.forEach(a => { a.inscritos = a.inscritos || []; });
     dados = data; carregadoEm = Date.now(); render(); return true;
   }
-  async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block"; await carregar(); }
+  async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block"; if (await carregar() && !dados.termos_ok) termos(); }
+
+  // ---------- TERMO DE PARTICIPAÇÃO ----------
+  const TERMOS = [
+    ["Uso de imagem e voz", "Autorizo, de forma gratuita, a captação e o uso da minha imagem e voz em fotos e vídeos feitos nas festas e nas atividades de esportes e wellness do Réveillon Mar'D Paraty, para divulgação do evento em redes sociais, site e materiais de comunicação, sem limite de tempo ou território."],
+    ["Aptidão física", "Declaro que estou apto(a) a praticar atividades físicas, que não tenho restrição médica para as atividades que vou reservar e que, em caso de dúvida, procurei orientação médica antes de participar. Informarei a equipe sobre qualquer condição de saúde relevante."],
+    ["Responsabilidade", "Participo das atividades por livre e espontânea vontade e sigo as orientações dos professores e da equipe. A organização não se responsabiliza por mal súbito, lesões ou problemas de saúde decorrentes da prática das atividades, ressalvado o que a lei determina."],
+    ["Atividades ao ar livre", "Atividades ao ar livre, como o Yoga na cachoeira e os passeios, dependem das condições do tempo e podem ser canceladas ou remarcadas pela organização."],
+    ["Participantes", "Ao reservar para outras pessoas do meu e-mail, declaro que elas conhecem e concordam com este termo."]
+  ];
+  function termos(depois) {
+    const box = el("div"), sc = el("div", "termos"); box.appendChild(sc);
+    TERMOS.forEach(([t, x]) => { const d = el("div", "termo"); d.appendChild(el("b", null, t)); d.appendChild(el("p", null, x)); sc.appendChild(d); });
+    const lb = el("label", "termo-ok"), ck = el("input"); ck.type = "checkbox"; lb.appendChild(ck);
+    lb.appendChild(el("span", null, "Li e aceito o termo de participação, incluindo o uso de imagem e a declaração de aptidão física."));
+    box.appendChild(lb);
+    modal("Termo de participação", ["Antes de reservar as atividades, leia e aceite:"], [["Agora não", "btn-sec"], ["Aceitar", "btn-verde", async () => {
+      if (!ck.checked) { toast("Marque a caixa \"Li e aceito\" para continuar.", "erro"); return false; }
+      const { error } = await sb.rpc("cliente_aceitar_termos", { p_token: token, p_versao: dados.termos_versao });
+      if (error) { toast(msgErro(error), "erro"); return false; }
+      await carregar(true); toast("Termo aceito. Boas atividades!", "ok"); if (depois) depois();
+    }]], box);
+  }
   const nomeDe = id => { const p = dados.pessoas.find(x => x.id === id); return p ? p.nome : "?"; };
 
   // ---------- RENDER ----------
@@ -334,6 +361,7 @@
     const txt = (dados.ingressos || []).map(i => i.tipo.startsWith("Avulso") ? `${i.qtd}× Festa ${i.tipo.slice(7)} (aulas só nesse dia)` : i.tipo === "Escuna" ? `${i.qtd}× Passeio de Escuna` : i.tipo === "Caiaque e Stand Up" ? `${i.qtd}× Passeio de Caiaque e Stand Up` : i.tipo === "Wakeboard" ? `${i.qtd}× Wakeboard` : `${i.qtd} ${i.tipo}${i.qtd > 1 ? "s" : ""}`).join(" · ");
     ing.appendChild(document.createTextNode(txt + " · "));
     if (PROFS.length) { const bpr = el("button", "linkbtn", "Professores Bodytech"); bpr.onclick = verProfessores; ing.appendChild(bpr); }
+    ing.appendChild(document.createTextNode(" · ")); const btm = el("button", "linkbtn", dados.termos_ok ? "Termo ✓" : "Aceitar termo"); btm.onclick = () => termos(); ing.appendChild(btm);
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
 
     const aulas = dados.aulas, minhas = aulas.filter(a => a.inscritos.length);
@@ -582,7 +610,7 @@
     const { error } = itens ? await sb.rpc("definir_inscritos_opcoes", { p_token: token, p_aula: a.id, p_itens: itens })
                             : await sb.rpc("definir_inscritos", { p_token: token, p_aula: a.id, p_cadastros: ids });
     ocupado = false;
-    if (error) { toast(msgErro(error), "erro"); await carregar(true); return; }
+    if (error) { if ((error.message || "").includes("TERMOS_PENDENTES")) { await carregar(true); setTimeout(() => termos(), 250); return; } toast(msgErro(error), "erro"); await carregar(true); return; }
     let msg = !ids.length ? "Reserva cancelada." : antes ? "Reserva atualizada." : (ids.length > 1 ? `Reserva confirmada para ${ids.length} pessoas! 🎉` : "Reserva confirmada! 🎉");
     await carregar(true);
     if (!a.tipo_exigido && MAXDIA()) {
