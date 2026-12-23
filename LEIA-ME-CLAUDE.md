@@ -1,0 +1,35 @@
+# App da Arena — Mar'D Paraty (Réveillon 2027)
+
+Guia para quem for continuar o trabalho, pessoa ou Claude.
+
+## Onde está cada coisa
+
+- **App dos clientes:** https://mardparaty.github.io/arena/ (`index.html`, `config.js`)
+- **Painel da equipe:** https://mardparaty.github.io/arena/admin.html. Login: marketing@suttonsp.com.br, com a senha que só o Leonardo tem.
+- **Código:** repositório GitHub `mardparaty/arena`. O GitHub Pages publica a branch `main`, na raiz.
+- **Banco:** Supabase, projeto `mard-arena` (ref `kjhjziinzlzakxyqtjhq`, região sa-east-1). Os scripts SQL estão em `supabase/`, numerados na ordem em que foram aplicados.
+
+## Como funciona
+
+- O cliente entra só com o **e-mail da compra** (fase de testes). Para voltar a exigir cadastro com nome e WhatsApp, use o `index.html` do commit `39a0225` como referência.
+- Os clientes não acessam tabelas diretamente. Tudo passa por funções `SECURITY DEFINER`: `cliente_entrar_email`, `cliente_dados` e `definir_inscritos` / `definir_inscritos_opcoes`.
+- **Ingressos** (tabela `ingressos`):
+  - Passaporte: 27 a 31/12.
+  - Mini pacote: 29 a 31/12.
+  - Avulso DD/12: festa com retirada de pulseira no mesmo pedido.
+  - Pacote diário com festa no mesmo e-mail: vale o dia da festa.
+- **Atividades exclusivas** (`aulas.tipo_exigido`):
+  - Quais são: Wakeboard, Caiaque e Stand Up (a pessoa escolhe a opção) e Escuna.
+  - Todos veem essas aulas, mas só reserva quem tem o ingresso: 1 ingresso dá 1 reserva.
+  - Quem não tem o ingresso vê o botão "Comprar ingresso", que usa `LINK_COMPRA` do `config.js`.
+- **Carteira:** até 4 aulas normais por pessoa por dia (`config.max_por_dia`). As exclusivas não contam.
+- **Atualização automática:** um Apps Script na conta Google do Leonardo lê a aba **Mailing** da planilha da Ingresse a cada 30 min e chama `importar_mailing(token, linhas)`.
+  - Linhas com `origem = 'manual'` não são mexidas: contas de teste e liberações feitas à mão.
+  - O histórico fica em `sync_log`.
+  - O token fica em `sync_config`, e esse arquivo não deve ir para o GitHub.
+
+## Para continuar em outra conversa do Claude
+
+1. Conecte os conectores **Supabase** e **GitHub** com as mesmas contas. Para mexer nas planilhas, conecte também o **Google Sheets**.
+2. Peça ao Claude para ler este arquivo no repositório `mardparaty/arena`.
+3. Para publicar uma mudança no app, faça commit e push na `main`. O site atualiza em 1 a 2 minutos.
