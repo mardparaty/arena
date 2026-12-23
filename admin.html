@@ -66,6 +66,14 @@
     <label>Senha</label><input id="lSenha" type="password" required style="margin-bottom:16px">
     <button class="p" style="width:100%">Entrar</button>
   </form>
+  <button type="button" class="s" id="btLink" style="width:100%;margin-top:10px">Primeiro acesso ou esqueci a senha</button>
+  <form id="fNova" class="hide">
+    <p class="muted" style="margin:0 0 14px">Crie a sua senha para entrar no painel.</p>
+    <input type="email" id="nEmail" autocomplete="username" readonly style="margin-bottom:10px" aria-label="E-mail">
+    <label for="nSenha">Nova senha (mínimo 8 caracteres)</label><input id="nSenha" type="password" autocomplete="new-password" minlength="8" required style="margin-bottom:10px">
+    <label for="nSenha2">Repita a senha</label><input id="nSenha2" type="password" autocomplete="new-password" minlength="8" required style="margin-bottom:16px">
+    <button class="p" style="width:100%">Salvar senha e entrar</button>
+  </form>
 </div>
 
 <div id="painel" class="hide">
@@ -183,6 +191,9 @@
 <script>
 (() => {
   const CFG = window.MARD_CONFIG;
+  const volta = new URLSearchParams(location.hash.slice(1)); // chegou pelo link do e-mail?
+  let criarSenha = volta.has("access_token");
+  const linkInvalido = volta.has("error") || volta.has("error_code");
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
   const TZ = "America/Sao_Paulo", OFF = "-03:00";
   const $ = s => document.querySelector(s);
@@ -214,12 +225,35 @@
     if (error) return msg("#loginMsg", "E-mail ou senha incorretos.", "erro");
     entrar();
   };
+  // primeiro acesso ou senha esquecida: link por e-mail e depois a pessoa cria a senha; só entra quem está na tabela admins
+  $("#btLink").onclick = async e => {
+    const email = $("#lEmail").value.trim().toLowerCase(), b = e.currentTarget;
+    if (!/^\S+@\S+\.\S+$/.test(email)) return msg("#loginMsg", "Digite o seu e-mail acima.", "erro");
+    b.disabled = true;
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (error) { b.disabled = false; return msg("#loginMsg", error.status === 429 ? "Muitos pedidos de link. Espere alguns minutos e tente de novo." : "Não foi possível enviar o link para esse e-mail.", "erro"); }
+    $("#loginMsg").textContent = "Link enviado para " + email + ". Toque no link do e-mail para criar a sua senha."; $("#loginMsg").className = "msg ok";
+    setTimeout(() => b.disabled = false, 60000);
+  };
+  $("#fNova").onsubmit = async e => {
+    e.preventDefault();
+    if ($("#nSenha").value !== $("#nSenha2").value) return msg("#loginMsg", "As duas senhas estão diferentes.", "erro");
+    const b = e.target.querySelector("button"); b.disabled = true;
+    const { error } = await sb.auth.updateUser({ password: $("#nSenha").value }); b.disabled = false;
+    if (error && error.code !== "same_password") return msg("#loginMsg", error.code === "weak_password" ? "Senha fraca. Use pelo menos 8 caracteres, com letras e números." : "Não foi possível salvar a senha. Peça um novo link e tente de novo.", "erro");
+    criarSenha = false; $("#nSenha").value = $("#nSenha2").value = ""; entrar();
+  };
+  if (linkInvalido) { history.replaceState(null, "", location.pathname); msg("#loginMsg", "Esse link venceu ou já foi usado. Digite o e-mail e peça outro em \"Primeiro acesso\".", "erro"); }
   $("#sair").onclick = async () => { await sb.auth.signOut(); location.reload(); };
   async function entrar() {
     const { data: s } = await sb.auth.getSession();
     if (!s.session) return;
     const { data: ok } = await sb.rpc("is_admin");
     if (!ok) { await sb.auth.signOut(); return msg("#loginMsg", "Esse usuário não está na lista da equipe (tabela admins).", "erro"); }
+    if (criarSenha) {
+      $("#fLogin").classList.add("hide"); $("#btLink").classList.add("hide"); $("#fNova").classList.remove("hide");
+      $("#nEmail").value = s.session.user.email; $("#nSenha").focus(); return;
+    }
     $("#quem").textContent = s.session.user.email;
     $("#login").classList.add("hide"); $("#painel").classList.remove("hide");
     carregarAulas(); carregarCfg();

@@ -6,7 +6,7 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 
 - **App dos clientes:** https://mardparaty.github.io/arena/ (`index.html`, `config.js`)
 - **Painel dos professores:** https://mardparaty.github.io/arena/professor.html (`professor.html`). Link único e sem senha: cada um escolhe o nome. Usa a função `professor_grade` com o `CODIGO_PROFESSORES` do `config.js`.
-- **Painel da equipe:** https://mardparaty.github.io/arena/admin.html. Login: marketing@suttonsp.com.br, com a senha que só o Leonardo tem.
+- **Painel da equipe:** https://mardparaty.github.io/arena/admin.html. Login: marketing@suttonsp.com.br, com a senha que só o Leonardo tem. Novos administradores: incluir o e-mail na tabela `admins` e usar "Primeiro acesso" no painel para criar a senha.
 - **Código:** repositório GitHub `mardparaty/arena`. O GitHub Pages publica a branch `main`, na raiz.
 - **Banco:** Supabase, projeto `mard-arena` (ref `kjhjziinzlzakxyqtjhq`, região sa-east-1). Os scripts SQL estão em `supabase/`, numerados na ordem em que foram aplicados.
 
