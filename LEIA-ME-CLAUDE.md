@@ -42,7 +42,7 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - Tema de cada dia (`TEMAS`) e a frase de cada atividade (`EXPLICA`) ficam em `config.js`. Logo da Bodytech: `bodytech.png` (site oficial). Ao mudar `config.js`, suba o número em `config.js?v=` nas duas páginas.
 
 ## Vendas da Ingresse ao vivo (`supabase/19` e `20`)
-- A cada minuto o pg_cron (`ingresse-api`) chama a função `ingresse-sync`, que lê na API Partner Reports os pedidos novos ou alterados e grava em `ingresse_pedidos` (sem documento, telefone ou nascimento).
+- A cada 30 segundos o pg_cron (`ingresse-api`) chama a função `ingresse-sync`, que lê na API Partner Reports os pedidos novos ou alterados e grava em `ingresse_pedidos` (sem documento, telefone ou nascimento).
 - Em seguida `ingresse_sincronizar()` deixa `ingressos` igual ao resultado de `ingresse_alvo()`: compra vale para quem comprou, cortesia vale para quem recebeu, cancelado ou reembolsado sai. Linhas `origem = 'manual'` não são tocadas.
 - Trava: se o total cair mais de 10% ou mais de 25 linhas forem sair, nada é aplicado e o motivo fica em `ingresse_api_estado.ultimo_erro`. Mudanças ficam em `sync_log`.
 - Chaves nos Secrets `INGRESSE_CLIENT_ID` e `INGRESSE_CLIENT_SECRET` (nunca no código).

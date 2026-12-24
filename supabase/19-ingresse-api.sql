@@ -53,4 +53,4 @@ end $$;
 
 revoke all on function public.ingresse_api_receber(jsonb), public.ingresse_api_fim(text, int), public.ingresse_api_chamar(), public.ingresse_hora_local(text) from public, anon, authenticated;
 grant execute on function public.ingresse_api_receber(jsonb), public.ingresse_api_fim(text, int) to service_role;
-select cron.schedule('ingresse-api', '* * * * *', 'select public.ingresse_api_chamar()');
+select cron.schedule('ingresse-api', '30 seconds', 'select public.ingresse_api_chamar()');
