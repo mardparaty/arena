@@ -374,7 +374,9 @@
 
   let tt;
   function toast(t, tipo, ms) { const x = $("#toast"); x.textContent = t; x.className = "toast show " + (tipo || ""); clearTimeout(tt); tt = setTimeout(() => x.className = "toast", ms || 3800); }
+  let aoFecharFora = null;
   function modal(titulo, linhas, botoes, extra) {
+    aoFecharFora = null;
     const f = $("#folha"); f.replaceChildren();
     f.appendChild(el("h4", "serif", titulo));
     linhas.forEach(l => f.appendChild(el("p", null, l)));
@@ -385,7 +387,7 @@
     f.appendChild(b); $("#modal").classList.add("show");
   }
   function fecharModal() { $("#modal").classList.remove("show"); }
-  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") fecharModal(); });
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") { const f = aoFecharFora; aoFecharFora = null; fecharModal(); if (f) f(); } });
 
   // ---------- LOGIN / CADASTRO ----------
   const mascaraTel = e => { let v = e.target.value.replace(/\D/g, ""); if (v.startsWith("55") && v.length > 11) v = v.slice(2); v = v.slice(0, 11);
@@ -717,6 +719,7 @@
       try { localStorage.setItem(chaveGrupo(), "1"); } catch (e) {}
       await continuar();
     }]], box);
+    aoFecharFora = () => toast("Reserva cancelada.", "erro", 3000);
   }
 
   async function salvar(a, ids, itens) {
