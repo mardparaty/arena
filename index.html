@@ -720,7 +720,24 @@
   }
 
   async function salvar(a, ids, itens) {
-    if (precisaGrupo(ids, itens)) { setTimeout(() => popupGrupo(() => salvar(a, ids, itens)), 0); return false; }
+    if (precisaGrupo(ids, itens)) {
+      // antes do pop-up do grupo, confere na hora se ainda há vaga
+      if (ocupado) return false; ocupado = true;
+      const ok = await carregar(true); ocupado = false;
+      if (!ok) { toast("Não foi possível conferir as vagas. Tente de novo.", "erro"); return; }
+      const f = dados.aulas.find(x => x.id === a.id);
+      if (!f) { toast(ERROS.AULA_NAO_ENCONTRADA, "erro"); return; }
+      const qtd = itens ? itens.length : ids.length, livres = Math.max(0, f.vagas - f.ocupadas);
+      if (livres < qtd) { toast(livres === 0 ? ERROS.LOTADA : livres === 1 ? "Só resta 1 vaga nessa aula." : `Só restam ${livres} vagas nessa aula.`, "erro"); return; }
+      if (itens && f.opcoes) {
+        const pedidas = {}; itens.forEach(i => { pedidas[i.opcao] = (pedidas[i.opcao] || 0) + 1; });
+        for (const nome in pedidas) {
+          const l = livresOpcao(f, nome);
+          if (l < pedidas[nome]) { toast(l === 0 ? `${nome} lotado nesse horário. Escolha outra opção ou outro horário.` : `${nome}: só ${l === 1 ? "resta 1 vaga" : `restam ${l} vagas`} nesse horário.`, "erro"); return; }
+        }
+      }
+      setTimeout(() => popupGrupo(() => salvar(f, ids, itens)), 0); return false;
+    }
     if (ocupado) return false; ocupado = true;
     const antes = a.inscritos.length;
     const { error } = itens ? await sb.rpc("definir_inscritos_opcoes", { p_token: token, p_aula: a.id, p_itens: itens })
