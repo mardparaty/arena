@@ -37,7 +37,7 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 3. Para publicar uma mudança no app, faça commit e push na `main`. O site atualiza em 1 a 2 minutos.
 
 ## Visual dos painéis (23/12)
-- App do cliente e painel dos professores usam a mesma linguagem: carvão `#2B2A29`, barro rosado `#EFC0B2`, branco e fonte Outfit; capa com a foto do dia e o tema em letra grande, blocos de categoria com ícone, lista de atividades com foto pequena e linha tracejada. Verde só nas aulas do professor escolhido. Ícones próprios em `icones.js` (não usar imagens ou ícones de terceiros).
+- App do cliente e painel dos professores usam a mesma linguagem: cores de Paraty (mata `#0B3A33`, areia dourada `#F0D6A0`, cal `#FAF8F3`; o cliente pediu para não trocar a paleta) e fonte Outfit; capa com a foto do dia e o tema em letra grande, blocos de categoria com ícone, lista de atividades com foto pequena e linha tracejada. Verde só nas aulas do professor escolhido. Ícones próprios em `icones.js` (não usar imagens ou ícones de terceiros).
 - **Minha carteira:** um ingresso por dia com acesso (`ingressoDoDia`, paisagens em `FOTO_DIA`). O campo do Termo de uso (`campoTermo`) fica no topo da agenda enquanto pendente e mostra "aceito" depois do clique.
 - **Ingressos do dia:** `jogo()` mostra 3, 2, 1; cada aula reservada carimba um como Usado. **Turma:** `turma()` desenha as vagas e lista nome e Instagram só de quem tocou em "Aparecer na turma" (`cliente_turmas` e `cliente_perfil`, em `supabase/22`); sem essas funções no banco o app mostra só as vagas.
 - As fotos ficam em `fotos/` e vieram de mardparaty.com.br. O vínculo atividade → foto é a lista `FOTOS` em `index.html` e em `professor.html` (mude nos dois).
