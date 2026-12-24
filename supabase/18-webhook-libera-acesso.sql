@@ -67,7 +67,9 @@ end $$;
 
 create or replace function public.ingresse_processar(p_id bigint) returns void
 language plpgsql security definer set search_path = public as $$
-declare w record; p jsonb; v_ev text; v_cod text; v_ped text; v_t text; v_g text; q jsonb; v_email text; v_quando timestamptz; v_nota text; v_ativo boolean; c record;
+declare w record; p jsonb; v_ev text; v_cod text; v_ped text; v_t text; v_g text; q jsonb; v_email text; v_quando timestamptz; v_nota text; v_ativo boolean; c record; v_cort boolean; v_k text; v_antigo boolean;
+  -- a planilha importada cobre as compras até aqui; ingresso criado antes disso só entra se a pessoa ainda não estiver na base
+  c_base constant timestamptz := '2026-12-22 18:01-03';
 begin
   select * into w from webhook_ingresse where id = p_id for update;
   if not found or w.processado then return; end if;
@@ -83,21 +85,29 @@ begin
       perform pg_advisory_xact_lock(hashtext(v_ped));
       select * into c from ingresse_codigos where codigo = v_cod;
       v_t := upper(coalesce(p->'ticket'->>'name', '')); v_g := upper(coalesce(p->'ticket'->'group'->>'name', ''));
+      v_cort := coalesce((p->'attributes'->>'freepass')::boolean, false);
       v_ativo := coalesce(p->>'status', 'active') = 'active' and v_ev not in ('code_cancelled', 'code_refunded');
       if c.codigo is not null and c.atualizado > v_quando then null; -- aviso antigo que chegou depois
+      elsif c.codigo is not null and v_ev = 'code_transferred' and v_cort and coalesce(p->'owner'->>'email', '') <> '' then
+        update ingresse_codigos set email = lower(trim(p->'owner'->>'email')), nome = trim(coalesce(p->'owner'->>'name', '')), atualizado = v_quando where codigo = v_cod;
+        perform ingresse_aplicar_pedido(c.pedido);
       elsif c.codigo is not null and v_ev = 'code_transferred' then
         update ingresse_codigos set atualizado = v_quando where codigo = v_cod; v_nota := 'REVISAR: ingresso transferido; o acesso continua com quem comprou';
       elsif c.codigo is not null then
         update ingresse_codigos set ativo = v_ativo, atualizado = v_quando, tipo = coalesce(nullif(v_t, ''), tipo), grupo = coalesce(nullif(v_g, ''), grupo) where codigo = v_cod;
         perform ingresse_aplicar_pedido(c.pedido);
-      elsif v_ev = 'code_created' and v_ativo then
-        q := case when p->'owner'->>'id' = p->>'buyer_id' then p->'owner' when p->'user'->>'id' = p->>'buyer_id' then p->'user' else coalesce(p->'owner', p->'user') end;
+      elsif v_ativo and (v_ev = 'code_created' or v_cort) then
+        -- cortesia: vale para quem recebeu, não para quem enviou
+        q := case when v_cort then coalesce(p->'owner', p->'user') when p->'owner'->>'id' = p->>'buyer_id' then p->'owner' when p->'user'->>'id' = p->>'buyer_id' then p->'user' else coalesce(p->'owner', p->'user') end;
         v_email := lower(trim(coalesce(q->>'email', '')));
-        if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then v_nota := 'REVISAR: venda sem e-mail';
+        v_k := ingresse_tipo(v_t, v_g); v_antigo := coalesce(nullif(p->>'created_at', '')::timestamptz, v_quando) <= c_base;
+        if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then v_nota := case when v_cort then 'AGUARDANDO: cortesia ainda sem e-mail de quem recebe' else 'REVISAR: venda sem e-mail' end;
+        elsif v_antigo and exists (select 1 from habilitados h where h.email = v_email and h.criado_em <= c_base + interval '1 minute') then
+          if v_cort and not exists (select 1 from ingressos i where i.email = v_email and i.tipo = v_k) and v_k not in ('_festa', '_outro') then v_nota := 'REVISAR: cortesia antiga de quem já tem acesso: ' || v_g || ' / ' || v_t; end if;
         else
           insert into ingresse_codigos values (v_cod, v_ped, v_g, v_t, v_email, trim(coalesce(q->>'name', '')), true, v_quando);
           perform ingresse_aplicar_pedido(v_ped);
-          if ingresse_tipo(v_t, v_g) = '_outro' then v_nota := 'REVISAR: tipo não reconhecido: ' || v_g || ' / ' || v_t; end if;
+          if v_k = '_outro' then v_nota := 'REVISAR: tipo não reconhecido: ' || v_g || ' / ' || v_t; end if;
         end if;
       elsif v_ev in ('code_cancelled', 'code_refunded') then v_nota := 'REVISAR: cancelamento de compra anterior ao webhook: ' || v_g || ' / ' || v_t;
       elsif v_ev = 'code_transferred' then v_nota := 'REVISAR: transferência de compra anterior ao webhook';
