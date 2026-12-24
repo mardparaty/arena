@@ -39,6 +39,7 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 ## Visual dos painéis (23/12)
 - App do cliente e painel dos professores usam o mesmo padrão: dias no topo e um cartão por atividade, com foto e horários.
 - **Minha carteira:** um ingresso por dia com acesso (`ingressoDoDia`, paisagens em `FOTO_DIA`). O campo do Termo de uso (`campoTermo`) fica no topo da agenda enquanto pendente e mostra "aceito" depois do clique.
+- **Ingressos do dia:** `jogo()` mostra 3, 2, 1; cada aula reservada carimba um como Usado. **Turma:** `turma()` desenha as vagas e lista nome e Instagram só de quem tocou em "Aparecer na turma" (`cliente_turmas` e `cliente_perfil`, em `supabase/22`); sem essas funções no banco o app mostra só as vagas.
 - As fotos ficam em `fotos/` e vieram de mardparaty.com.br. O vínculo atividade → foto é a lista `FOTOS` em `index.html` e em `professor.html` (mude nos dois).
 - Tema de cada dia (`TEMAS`) e a frase de cada atividade (`EXPLICA`) ficam em `config.js`. Logo da Bodytech: `bodytech.png` (site oficial). Ao mudar `config.js`, suba o número em `config.js?v=` nas duas páginas.
 

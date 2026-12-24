@@ -246,6 +246,48 @@
   .lin h3{margin:0;font-size:17px;line-height:1.25}
   .lin p{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--cinza)}
   .lin .meu{color:var(--ok);font-weight:700}
+  /* ingressos do dia: cada aula reservada carimba um */
+  .jogo{display:flex;align-items:stretch;gap:12px;margin:14px 16px 0}
+  .jogo .n{flex:none;width:58px;text-align:center;align-self:center}
+  .jogo .n b{display:block;font-family:var(--serif);font-size:44px;font-weight:600;line-height:.95;color:var(--mata);font-variant-numeric:lining-nums}
+  .jogo .n small{display:block;font-size:12.5px;line-height:1.2;color:var(--cinza);margin-top:3px}
+  .jogo.zero .n b{color:#A8A395}
+  .cups{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px;min-width:0}
+  .cup{position:relative;height:74px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 9px;background:linear-gradient(160deg,#12524A,#0B3A33);color:#fff;border-radius:10px;overflow:hidden;
+    -webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 50%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 96%,#000) 100% 0/51% 100% no-repeat}
+  .cup b{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1;color:#F3D9A4;font-variant-numeric:lining-nums}
+  .cup small{font-size:12px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cup.usado{background:#E9E3D4;color:#6E695C;justify-content:flex-end;padding-bottom:8px}
+  .cup.usado i{position:absolute;top:11px;font-style:normal;font-size:13.5px;font-weight:800;color:#A8482F;border:2px solid #A8482F;border-radius:5px;padding:2px 7px;transform:rotate(-7deg)}
+  .cup.pago{background:linear-gradient(160deg,#B98A35,#95691B)}.cup.pago b{color:#fff}
+  .cup.pago.usado{background:#E9E3D4}
+  .cup.novo i{animation:carimbo .55s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes carimbo{from{transform:rotate(-24deg) scale(2.6);opacity:0}60%{opacity:1}to{transform:rotate(-7deg) scale(1);opacity:1}}
+  .jogo.peq{gap:10px;margin-top:8px;align-items:center}
+  .jogo.peq .quem{flex:none;width:92px;font-size:14px;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+  .jogo.peq .quem small{display:block;font-size:12.5px;font-weight:400;color:var(--cinza)}
+  .jogo.peq .cup{height:46px}.jogo.peq .cup b{font-size:19px}.jogo.peq .cup small{display:none}.jogo.peq .cup.usado{justify-content:center;padding:0}.jogo.peq .cup.usado i{position:static;font-size:12px;padding:1px 5px}
+  .jogo-mais{margin:8px 16px 0;background:none;color:var(--mare);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+  .tk .jogo{margin:14px 0 4px}.tk .jogo.peq{margin:8px 0 0}.tk .jogo.peq:first-child{margin-top:14px}
+  .extras{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}
+  /* vagas em desenho */
+  .medidor{display:block;height:4px;margin:4px 9px 1px;border-radius:9px;background:#DCEAE2;overflow:hidden}
+  .medidor i{display:block;height:100%;border-radius:9px;background:var(--mare)}
+  .medidor.quase i{background:var(--ouro)}.medidor.cheia i{background:var(--verm)}
+  .horas .meu .medidor{background:rgba(255,255,255,.25)}.horas .meu .medidor i{background:#F3D9A4}
+  .turma{margin-top:16px;padding-top:14px;border-top:1px solid var(--fio)}
+  .turma-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}.turma-top span{font-size:14px;color:var(--cinza)}
+  .lug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .lug i{width:26px;height:26px;border-radius:50%;border:1.5px dashed #BFC9C3;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .lug i.oc{border:0;background:var(--mare);color:#fff}.lug i.eu{background:var(--ouro);color:#fff;border:0}
+  .turma>.medidor{height:8px;margin:12px 0 0}
+  .gente{list-style:none;margin:12px 0 0;padding:0;max-height:26vh;overflow:auto}
+  .gente li{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px;font-weight:600}
+  .gente li+li{border-top:1px solid var(--fio)}
+  .gente .av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--linho);color:var(--mata);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+  .gente a{margin-left:auto;font-size:14px;font-weight:600;color:var(--mare);padding:6px 0;overflow-wrap:anywhere}
+  .turma p{font-size:14px;margin:10px 0 0}
+  .turma .bt{width:100%;margin-top:12px}
   .tk{position:relative;margin-top:16px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(11,58,51,.06),0 10px 26px rgba(11,58,51,.10);overflow:hidden}
   .tk-topo{position:relative;display:flex;align-items:center;gap:14px;min-height:96px;padding:14px 18px;color:#fff;background:var(--mata);overflow:hidden}
   .tk-topo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -281,7 +323,7 @@
 
   @media(min-width:700px){.saldo{width:100%;max-width:720px;margin-left:auto;margin-right:auto;padding:0 20px}}
   @media(min-width:700px){main,.abas-atv,#avisoBox{max-width:720px;margin-left:auto;margin-right:auto}header .wrap{max-width:720px;margin:0 auto}.carteira,.aviso{margin-left:16px;margin-right:16px}}
-  @media(min-width:900px){main{max-width:1000px!important;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:start}main>:not(.atv):not(.tk){grid-column:1/-1}main>.atv{margin:0!important;align-self:stretch}main>.tk{margin:0}main>.passes,main>.termo-uso{margin:0}main{margin-top:14px}.abas-atv,#avisoBox,.saldo,header .wrap{max-width:1000px!important}.foto{flex-basis:150px}}
+  @media(min-width:900px){main{max-width:1000px!important;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:start}main>:not(.atv):not(.tk){grid-column:1/-1}main>.atv{margin:0!important;align-self:stretch}main>.tk{margin:0}main>.passes,main>.termo-uso,main>.extras{margin:0}main{margin-top:14px}.abas-atv,#avisoBox,.saldo,header .wrap{max-width:1000px!important}#avisoBox .jogo{max-width:470px}.foto{flex-basis:150px}}
 </style>
 </head>
 <body>
@@ -364,7 +406,9 @@
     PESSOA_INVALIDA: "Pessoa inválida. Atualize a página.",
     RESERVAS_ENCERRADAS: "As reservas para essa aula já foram encerradas.",
     CANCELAMENTO_ENCERRADO: "O prazo para cancelar ou tirar pessoas dessa aula já passou.",
-    AULA_NAO_ENCONTRADA: "Essa aula não está mais disponível."
+    AULA_NAO_ENCONTRADA: "Essa aula não está mais disponível.",
+    NOME_PERFIL: "Digite o seu nome, com pelo menos 2 letras.",
+    INSTAGRAM_INVALIDO: "Confira o Instagram: use só o seu @, por exemplo @seunome."
   };
   function msgErro(e) {
     const m = (e && e.message) || ""; const p = m.split("|");
@@ -456,13 +500,14 @@
 
   // ---------- DADOS ----------
   async function carregar(silencioso) {
-    const { data, error } = await sb.rpc("cliente_dados", { p_token: token });
+    const [{ data, error }, tu] = await Promise.all([sb.rpc("cliente_dados", { p_token: token }), sb.rpc("cliente_turmas", { p_token: token }).then(x => x, () => ({}))]);
     if (error) {
       if ((error.message || "").includes("SESSAO_EXPIRADA")) { await $("#btnSair").onclick(); toast(ERROS.SESSAO_EXPIRADA, "erro"); return false; }
       if (!silencioso) $("#lista").replaceChildren(el("div", "vazio", "Não foi possível carregar a agenda. Tente de novo em instantes."));
       return false;
     }
     data.aulas.forEach(a => { a.inscritos = a.inscritos || []; });
+    data.social = tu && !tu.error && tu.data && tu.data.turmas ? tu.data : null;
     dados = data; carregadoEm = Date.now(); render(); return true;
   }
   async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block"; if (await carregar() && !dados.termos_ok) termos(); }
@@ -524,7 +569,7 @@
     const paga = pagas.some(([t]) => t === catSel), tm = agenda && diaSel && (CFG.TEMAS || {})[diaMes(aulas.find(a => chaveDia(a.inicio) === diaSel).inicio)];
     if (agenda && !dados.termos_ok) av.appendChild(campoTermo());
     if (tm) { const d = el("div", "tema"); d.appendChild(el("h2", null, tm[0])); d.appendChild(el("p", null, tm[1])); av.appendChild(d); }
-    if (agenda && diaSel && !paga) { const w = saldoDoDia(); if (w) av.appendChild(w); }
+    if (agenda && diaSel && !paga) av.append(...jogos(diaSel));
 
     const lista = $("#lista"); lista.replaceChildren();
     if (agenda) {
@@ -534,9 +579,10 @@
       const pos = as => { const i = PAGAS.findIndex(p => p[0] === as[0].tipo_exigido); return i < 0 ? ORDEM.indexOf(as[0].categoria) : 50 + i; };
       [...grupos.values()].sort((x, y) => pos(x) - pos(y)).forEach(as => lista.appendChild(cartaoAtv(as)));
     } else {
-      const ing = (dados.ingressos || []).filter(x => x.qtd > 0);
+      const exc = (dados.exclusivos || []).filter(x => x.qtd > 0), ing = (dados.ingressos || []).filter(x => x.qtd > 0 && !exc.some(e => e.tipo === x.tipo));
       if (ing.length) { const w = el("div", "passes"); ing.forEach(x => { const d = el("div", "passe"); d.appendChild(el("b", null, x.qtd + "×")); d.appendChild(document.createTextNode(" " + x.tipo)); w.appendChild(d); }); lista.appendChild(w); }
-      lista.appendChild(campoTermo());
+      if (exc.length) { const g = el("div", "extras"); exc.forEach(x => { for (let i = 0; i < Math.min(x.qtd, 12); i++) g.appendChild(cupom(" pago", "1", x.tipo, i < x.usados)); }); lista.appendChild(g); }
+      lista.appendChild(campoTermo()); if (dados.social) lista.appendChild(campoPerfil());
       dias.forEach(([k, iso]) => { const doDia = aulas.filter(a => chaveDia(a.inicio) === k); if (doDia.some(a => a.direito > 0 || a.inscritos.length)) lista.appendChild(ingressoDoDia(k, iso, doDia)); });
     }
 
@@ -561,7 +607,7 @@
     dia.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", ""))); dia.appendChild(el("b", null, fmt(iso, { day: "2-digit" })));
     nome.appendChild(el("h3", null, tm ? tm[0] : fmt(iso, { weekday: "long" }))); nome.appendChild(el("p", null, meus.length ? plural(meus.length, "atividade reservada", "atividades reservadas") : "Nenhuma reserva ainda"));
     topo.appendChild(dia); topo.appendChild(nome); c.appendChild(topo); c.appendChild(el("div", "tk-corte"));
-    meus.forEach(a => corpo.appendChild(linha(a, hora(a.inicio))));
+    corpo.append(...jogos(k, true)); meus.forEach(a => corpo.appendChild(linha(a, hora(a.inicio))));
     if (!meus.length) { const v = el("div", "tk-vazio"), b = el("button", "bt leve", "Escolher"); v.appendChild(el("span", null, "Escolha suas aulas deste dia"));
       b.setAttribute("aria-label", "Escolher aulas de " + fmt(iso, { weekday: "long", day: "2-digit" })); b.onclick = () => { diaSel = k; catSel = "Tudo"; $("#abaAgenda").onclick(); }; v.appendChild(b); corpo.appendChild(v); }
     c.appendChild(corpo); return c;
@@ -583,13 +629,61 @@
     return Math.max(0, max - usadas);
   }
   const semSaldo = (a, pid) => !a.tipo_exigido && !a.inscritos.includes(pid) && saldo(pid, chaveDia(a.inicio)) === 0;
-  function saldoDoDia() {
-    const max = MAXDIA(); if (!max || !dados.aulas.some(a => !a.tipo_exigido && chaveDia(a.inicio) === diaSel)) return null;
-    const w = el("div", "saldo"), livres = dados.pessoas.map(p => saldo(p.id, diaSel));
-    if (livres.every(n => n === max)) { w.textContent = `Até ${max} aulas por pessoa neste dia`; return w; }
-    dados.pessoas.forEach((p, i) => { const s = el("span");
-      s.appendChild(document.createTextNode(dados.pessoas.length === 1 ? "" : p.nome + ": ")); s.appendChild(el("b", null, `${livres[i]} de ${max}`)); s.appendChild(document.createTextNode(dados.pessoas.length === 1 ? " aulas livres neste dia" : " livres")); w.appendChild(s); });
-    return w;
+  const carimbados = {}; // para animar só o ingresso que acabou de ser usado
+  function cupom(cls, num, txt, usado) { const c = el("div", "cup" + cls + (usado ? " usado" : "")); c.appendChild(usado ? el("i", null, "Usado") : el("b", null, num)); if (txt) c.appendChild(el("small", null, txt)); return c; }
+  // os ingressos de aula de uma pessoa no dia: 3, 2, 1; cada reserva carimba um
+  function jogo(p, dia, peq) {
+    const max = MAXDIA(), usos = dados.aulas.filter(o => !o.tipo_exigido && chaveDia(o.inicio) === dia && o.inscritos.includes(p.id)), livres = Math.max(0, max - usos.length), k = p.id + dia;
+    const w = el("div", "jogo" + (peq ? " peq" : "") + (livres ? "" : " zero")), cs = el("div", "cups"), novo = carimbados[k] != null && usos.length > carimbados[k];
+    if (peq) { const q = el("div", "quem", p.nome); q.appendChild(el("small", null, livres ? plural(livres, "aula livre", "aulas livres") : "Tudo usado")); w.appendChild(q); }
+    else { const n = el("div", "n"); n.appendChild(el("b", null, livres)); n.appendChild(el("small", null, livres === 1 ? "aula livre" : "aulas livres")); w.appendChild(n); }
+    for (let i = 0; i < max; i++) { const a = usos[i], c = cupom("", max - i, a ? hora(a.inicio) : "Livre", !!a); if (novo && i === usos.length - 1) c.classList.add("novo"); cs.appendChild(c); }
+    if (novo) setTimeout(() => { carimbados[k] = usos.length; }, 900); else carimbados[k] = usos.length;
+    w.setAttribute("role", "img"); w.setAttribute("aria-label", `${p.nome}: ${livres} de ${max} aulas livres neste dia`);
+    w.appendChild(cs); return w;
+  }
+  function jogos(dia, todos) {
+    if (!MAXDIA() || !dados.aulas.some(a => !a.tipo_exigido && a.direito > 0 && chaveDia(a.inicio) === dia)) return [];
+    const ps = dados.pessoas, v = (todos ? ps : ps.slice(0, 3)).map(p => jogo(p, dia, ps.length > 1));
+    if (!todos && ps.length > 3) { const b = el("button", "jogo-mais", `Ver as ${ps.length} pessoas na carteira`); b.onclick = () => $("#abaMinhas").onclick(); v.push(b); }
+    return v;
+  }
+
+  // ---------- VAGAS EM DESENHO E TURMA ----------
+  const iniciais = n => n.trim().split(/\s+/).map(w => w[0]).filter((x, i, l) => i === 0 || i === l.length - 1).join("").toUpperCase();
+  function medidor(a) { const oc = Math.min(a.vagas, a.ocupadas), pc = a.vagas ? oc / a.vagas * 100 : 100, m = el("span", "medidor" + (pc >= 100 ? " cheia" : pc >= 75 ? " quase" : "")), i = el("i"); i.style.width = (oc ? Math.max(8, pc) : 0) + "%"; m.appendChild(i); return m; }
+  function turma(a) {
+    const soc = dados.social, quem = soc ? soc.turmas[a.id] || [] : [], livres = Math.max(0, a.vagas - a.ocupadas), d = el("div", "turma"), t = el("div", "turma-top");
+    t.appendChild(el("b", null, a.ocupadas ? "Quem vai" : "Seja o primeiro da turma")); t.appendChild(el("span", null, livres ? `${plural(livres, "vaga livre", "vagas livres")} de ${a.vagas}` : "Turma cheia")); d.appendChild(t);
+    if (a.vagas <= 40) { const l = el("div", "lug"), ocultos = Math.max(0, a.ocupadas - quem.length);
+      for (let i = 0; i < a.vagas; i++) l.appendChild(el("i", i < quem.length ? "oc" : i < quem.length + ocultos ? "oc" : "", i < quem.length ? iniciais(quem[i].nome) : ""));
+      l.setAttribute("role", "img"); l.setAttribute("aria-label", `${a.ocupadas} de ${a.vagas} vagas ocupadas`); d.appendChild(l); }
+    else d.appendChild(medidor(a));
+    if (quem.length) { const u = el("ul", "gente");
+      quem.forEach(q => { const li = el("li"); li.appendChild(el("span", "av", iniciais(q.nome))); li.appendChild(el("span", null, q.nome));
+        if (/^[a-z0-9._]{1,30}$/.test(q.instagram || "")) { const x = el("a", null, "@" + q.instagram); x.href = "https://www.instagram.com/" + q.instagram + "/"; x.target = "_blank"; x.rel = "noopener noreferrer"; li.appendChild(x); }
+        u.appendChild(li); }); d.appendChild(u);
+      const mais = a.ocupadas - quem.length; if (mais > 0) d.appendChild(el("p", null, `E mais ${plural(mais, "pessoa", "pessoas")} na turma.`)); }
+    if (soc) { const eu = [...a.inscritos, dados.eu.id].find(id => soc.meus[id] && !soc.meus[id].publico); if (eu) { const b = el("button", "bt leve", "Aparecer na turma"); b.type = "button"; b.onclick = () => perfil(eu); d.appendChild(b); } }
+    return d;
+  }
+  const comTurma = (a, box) => { const w = el("div"); if (box) w.appendChild(box); w.appendChild(turma(a)); return w; };
+  // nome e Instagram: só aparecem depois que a pessoa toca em "Aparecer na turma"
+  function perfil(id) {
+    const m = dados.social.meus[id], box = el("div"), cp = (lab, val, ph) => { const d = el("div", "campo"), l = el("label", null, lab), i = el("input"); l.style.color = "var(--cinza)"; i.value = val; i.placeholder = ph; i.maxLength = 80; i.autocapitalize = "none"; l.appendChild(i); d.appendChild(l); box.appendChild(d); return i; };
+    const n = cp("Nome", /^ingresso \d+$/i.test(m.nome) ? "" : m.nome, "Como quer aparecer"), g = cp("Instagram (opcional)", m.instagram ? "@" + m.instagram : "", "@seunome"); n.autocapitalize = "words";
+    const salva = pub => async () => { const { error } = await sb.rpc("cliente_perfil", { p_token: token, p_cadastro: id, p_nome: n.value, p_instagram: g.value, p_publico: pub });
+      if (error) { toast(msgErro(error), "erro"); return false; } await carregar(true); toast(pub ? "Pronto! Você aparece nas suas turmas." : "Seu nome não aparece mais nas turmas.", "ok"); };
+    modal("Aparecer na turma", ["Seu nome e Instagram ficam visíveis para todos os participantes nas aulas que você reservar. Você pode sair quando quiser. Só para maiores de 18 anos."], [m.publico ? ["Não aparecer", "btn-sec", salva(false)] : ["Agora não", "btn-sec"], [m.publico ? "Salvar" : "Aparecer na turma", "btn-verde", salva(true)]], box);
+  }
+  function campoPerfil() {
+    const ms = dados.pessoas.map(p => [p, dados.social.meus[p.id]]).filter(x => x[1]), pub = ms.filter(x => x[1].publico), um = ms.length === 1, b = el("button", "termo-uso" + (pub.length ? " ok" : "")), t = el("span"); b.type = "button";
+    b.appendChild(el("span", "cx", pub.length ? "✓" : "")); t.appendChild(el("b", null, pub.length ? "Você aparece nas turmas" : "Apareça nas suas turmas"));
+    t.appendChild(el("small", null, pub.length ? pub.map(x => x[1].nome + (x[1].instagram ? ` · @${x[1].instagram}` : "")).join(", ") : "Mostre seu nome e Instagram para quem vai na mesma aula. Opcional.")); b.appendChild(t); b.appendChild(el("span", "ver", pub.length ? "Editar" : "Preencher"));
+    b.onclick = () => { if (um) return perfil(ms[0][0].id); const box = el("div", "pessoas");
+      ms.forEach(([p, m]) => { const x = el("button", "pessoa"); x.type = "button"; x.style.cssText = "background:#fff;text-align:left"; const d = el("div"); d.appendChild(el("b", null, m.nome)); d.appendChild(el("small", null, m.publico ? "Aparece nas turmas" + (m.instagram ? ` · @${m.instagram}` : "") : "Não aparece")); x.appendChild(d); x.onclick = () => perfil(p.id); box.appendChild(x); });
+      modal("Quem quer aparecer?", ["Preencha os dados de outra pessoa só com a autorização dela."], [["Fechar", "btn-sec"]], box); };
+    return b;
   }
 
   // quem de cada cadastro já tem outra aula sobreposta
@@ -606,11 +700,11 @@
     const encerrada = agora > ini - dados.config.reservar_ate_min * 60000, podeCancelar = agora < ini - dados.config.cancelar_ate_min * 60000;
     const podem = dados.pessoas.filter(p => !ocup[p.id] && !a.inscritos.includes(p.id) && !semSaldo(a, p.id));
     const st = { encerrada, podeCancelar, livres, ocup }, varios = dados.pessoas.length > 1 || a.opcoes, quando = `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`;
-    const nada = (txt, titulo, expl) => ({ livres, txt, cls: "off", fn: () => modal(titulo, [expl], [["Entendi", "btn-sec"], ["Ver carteira", "btn-verde", async () => $("#abaMinhas").onclick()]]) });
+    const nada = (txt, titulo, expl) => ({ livres, txt, cls: "off", fn: () => modal(titulo, [expl], [["Entendi", "btn-sec"], ["Ver carteira", "btn-verde", async () => $("#abaMinhas").onclick()]], comTurma(a)) });
     if (a.inscritos.length) {
       if (varios && (podeCancelar || (!encerrada && livres > 0 && podem.length))) return { livres, minha: true, txt: "Alterar", cls: "leve", fn: () => escolher(a, st) };
-      if (podeCancelar) return { livres, minha: true, txt: "Cancelar", cls: "leve", fn: () => cancelarTudo(a) };
-      return { livres, minha: true, txt: "Confirmada", cls: "off", fn: () => modal("Reserva confirmada", [`${a.atividade} · ${quando}`, "O prazo para cancelar já passou."], [["Fechar", "btn-sec"]]) };
+      if (podeCancelar) return { livres, minha: true, txt: "Cancelar", cls: "leve", fn: () => cancelarTudo(a), ver: () => modal(a.atividade, ["Sua reserva está confirmada.", detalhes(a)[0]], [["Fechar", "btn-sec"], ["Cancelar reserva", "btn-verm", async () => { setTimeout(() => cancelarTudo(a), 50); }]], comTurma(a)) };
+      return { livres, minha: true, txt: "Confirmada", cls: "off", fn: () => modal("Reserva confirmada", [`${a.atividade} · ${quando}`, "O prazo para cancelar já passou."], [["Fechar", "btn-sec"]], comTurma(a)) };
     }
     if (encerrada) return nada("Encerrada", "Reservas encerradas", "O prazo para reservar esse horário já passou.");
     if (livres === 0) return nada("Lotada", "Horário lotado", "Não há mais vagas. Se alguém cancelar, a vaga volta a aparecer.");
@@ -619,7 +713,7 @@
     if (vales.length && vales.every(x => x.usados >= x.qtd)) return nada("Usado", "Ingresso em uso", "Seu ingresso já está em outro horário. Para trocar, cancele a outra reserva primeiro.");
     if (!podem.length && dados.pessoas.some(p => semSaldo(a, p.id))) return nada("Limite", "Limite do dia", `Cada pessoa pode fazer até ${max} aulas por dia. Cancele uma reserva deste dia para liberar.`);
     if (!podem.length) return nada("Conflito", "Você já tem aula nesse horário", "Para trocar, cancele a outra reserva primeiro.");
-    return { livres, txt: "Reservar", cls: "", fn: () => varios ? escolher(a, st) : modal(a.atividade, detalhes(a), [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => salvar(a, [dados.eu.id])]]) };
+    return { livres, txt: "Reservar", cls: "", fn: () => varios ? escolher(a, st) : modal(a.atividade, detalhes(a), [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => salvar(a, [dados.eu.id])]], comTurma(a)) };
   }
   function detalhes(a) {
     const pf = acharProf(a.instrutor), d = fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" });
@@ -667,7 +761,8 @@
     const jaTem = pago && !livre && as.some(a => acao(a).minha);
     as.forEach(a => { const x = acao(a); if (jaTem && !x.minha) return; const off = x.cls === "off" && !x.minha, b = el("button", x.minha ? "meu" : off ? "off" : "", hora(a.inicio));
       if (x.minha) b.appendChild(el("small", null, "Reservado")); else if (off) b.appendChild(el("small", null, x.txt)); else { const v = el("small", x.livres <= 5 ? "" : "folga", plural(x.livres, "vaga", "vagas")); b.appendChild(v); }
-      b.setAttribute("aria-label", `${a.atividade}, ${hora(a.inicio)}, ${x.minha ? "reservado" : x.txt}, ${plural(x.livres, "vaga livre", "vagas livres")}`); b.onclick = x.fn; g.appendChild(b); if (x.comprar && !compra) compra = a; });
+      if (!off) b.appendChild(medidor(a));
+      b.setAttribute("aria-label", `${a.atividade}, ${hora(a.inicio)}, ${x.minha ? "reservado" : x.txt}, ${plural(x.livres, "vaga livre", "vagas livres")}`); b.onclick = x.ver || x.fn; g.appendChild(b); if (x.comprar && !compra) compra = a; });
     tx.appendChild(g);
     if (compra) { const b = el("button", "bt leve", `Comprar ingresso para ${diaMes(a0.inicio)}`); b.onclick = () => comprarIngresso(compra); tx.appendChild(b); }
     return c;
@@ -691,7 +786,7 @@
     });
     const linhas = [...detalhes(a), "Quem vai?"];
     if (a.inscritos.length && st.podeCancelar) box.appendChild(linkCancelar(a));
-    modal(a.atividade, linhas, [["Voltar", "btn-sec"], [a.inscritos.length ? "Salvar" : "Reservar", "btn-verde", () => { if (!marcados.size && !a.inscritos.length) { toast("Marque quem vai.", "erro"); return false; } return salvar(a, [...marcados]); }]], box);
+    modal(a.atividade, linhas, [["Voltar", "btn-sec"], [a.inscritos.length ? "Salvar" : "Reservar", "btn-verde", () => { if (!marcados.size && !a.inscritos.length) { toast("Marque quem vai.", "erro"); return false; } return salvar(a, [...marcados]); }]], comTurma(a, box));
   }
 
   // aula com opções (ex.: Stand Up ou Caiaque): cada pessoa escolhe a sua
@@ -734,7 +829,7 @@
     modal(a.atividade, linhas, [["Voltar", "btn-sec"], [a.inscritos.length ? "Salvar" : "Reservar", "btn-verde", () => {
       if (!esc.size && !a.inscritos.length) { toast("Escolha uma opção para reservar.", "erro"); return false; }
       return salvar(a, [...esc.keys()], [...esc.entries()].map(([cadastro, opcao]) => ({ cadastro, opcao })));
-    }]], box);
+    }]], comTurma(a, box));
   }
 
   function linkCancelar(a) {
@@ -762,7 +857,7 @@
   function cancelarTudo(a) {
     const quem = a.inscritos.length > 1 ? `As ${a.inscritos.length} reservas desta aula (${a.inscritos.map(nomeDe).join(", ")}) serão canceladas.` : "A vaga vai ser liberada para outra pessoa.";
     modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, quem],
-      [["Voltar", "btn-sec"], ["Cancelar reserva", "btn-verm", () => salvar(a, [], a.opcoes ? [] : undefined)]]);
+      [["Voltar", "btn-sec"], ["Cancelar reserva", "btn-verm", () => salvar(a, [], a.opcoes ? [] : undefined)]], comTurma(a));
   }
 
   // ---------- GRUPO DE AVISOS (só no primeiro agendamento) ----------

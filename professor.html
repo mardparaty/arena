@@ -53,6 +53,9 @@
   .horas.larga{grid-template-columns:repeat(2,1fr)}
   .horas li{min-height:44px;background:#fff;border:1.5px solid var(--fio);border-radius:11px;padding:5px 0;text-align:center;font-size:15.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
   .horas small{display:block;font-size:11.5px;font-weight:600;color:var(--cinza)}
+  .medidor{display:block;height:4px;margin:4px 9px 1px;border-radius:9px;background:#DCEAE2;overflow:hidden}
+  .medidor i{display:block;height:100%;border-radius:9px;background:#2C6E63}.medidor.quase i{background:#B98A35}.medidor.cheia i{background:#A8482F}
+  .meu .medidor{background:rgba(255,255,255,.3)}.meu .medidor i{background:#F3D9A4!important}
   .meu .horas li{background:var(--aula);border-color:var(--aula);color:#fff}.meu .horas small{color:#fff}
   .txt .com{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13.5px;font-weight:600;line-height:1.25;color:var(--tinta)}
   .com .rs{display:flex;flex:none}.com .rs img{position:static;width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:var(--linho)}.com .rs img+img{margin-left:-9px}
@@ -185,7 +188,7 @@
     t.append(el("h2", "", as[0].atividade), el("p", "", [min, unicos(as.map(a => a.local)).join(", ")].filter(Boolean).join(" · ")));
     f.append(i); c.append(f, t);
     if (!nome) { const d = el("div", "com"), rs = el("span", "rs"); profs.map(perfil).filter(x => x && x.foto).forEach(x => { const m = el("img"); m.src = x.foto; m.alt = ""; rs.append(m); }); if (rs.childNodes.length) d.append(rs); d.append(el("span", "", juntar(profs.map(nomeDe)) || "Professor a definir")); t.append(d); }
-    const op = nome && (as[0].opcoes || []).length, h = el("ul", op ? "horas larga" : "horas"); as.forEach(a => { const b = el("li", "", hora(a.inicio)); (nome && (a.opcoes || []).length ? a.opcoes.map(o => `${o.nome} ${o.inscritos}/${o.vagas}`) : [`${a.inscritos} de ${a.vagas}`]).forEach(x => b.append(el("small", "", x))); b.title = "Inscritos e vagas"; h.append(b); }); t.append(h);
+    const op = nome && (as[0].opcoes || []).length, h = el("ul", op ? "horas larga" : "horas"); as.forEach(a => { const b = el("li", "", hora(a.inicio)); (nome && (a.opcoes || []).length ? a.opcoes.map(o => `${o.nome} ${o.inscritos}/${o.vagas}`) : [`${a.inscritos} de ${a.vagas}`]).forEach(x => b.append(el("small", "", x))); { const pc = a.vagas ? Math.min(100, a.inscritos / a.vagas * 100) : 0, m = el("span", "medidor" + (pc >= 100 ? " cheia" : pc >= 75 ? " quase" : "")), z = el("i"); z.style.width = (pc ? Math.max(8, pc) : 0) + "%"; m.append(z); b.append(m); } b.title = "Inscritos e vagas"; h.append(b); }); t.append(h);
     if (nome) unicos(as.map(a => a.observacao)).forEach(o => t.append(el("p", "obs", o)));
     return c;
   }
