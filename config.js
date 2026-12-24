@@ -12,7 +12,7 @@ window.MARD_CONFIG = {
   SUBTITULO: "Arena de Esportes & Wellness",
   LOCAL_PADRAO: "Beach Club",
   WHATSAPP: "5511999292108", // contato de ajuda que aparece no app
-  GRUPO_AVISOS: "", // link do grupo geral de avisos (WhatsApp); se vazio, o aviso do primeiro agendamento não aparece
+  GRUPO_AVISOS: "https://chat.whatsapp.com/Iq95iRZE4bU1LWaXxyMVr8", // link do grupo geral de avisos (WhatsApp); se vazio, o aviso do primeiro agendamento não aparece
 
   // Atividades vendidas à parte: quem não tem o ingresso vê a grade e recebe o convite para comprar
   LINK_COMPRA: "https://cart.ingresse.com/4f8607b2-b67a-468d-8b24-f8cabc582676/tickets", // link da página de venda na Ingresse (se vazio, o botão abre o WhatsApp)
