@@ -232,10 +232,11 @@
   .tema{margin:14px 20px 0}.tema h2{margin:0;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:var(--mata)}.tema p{margin:3px 0 0;font-size:14.5px;color:var(--cinza)}
   .tema+.saldo{margin-top:6px}
   .txt .tem{margin-top:4px;font-weight:700;color:var(--ok)}
-  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px;margin-top:10px}
+  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;margin-top:10px}
   .horas button{min-height:44px;background:#fff;border:1.5px solid var(--fio);border-radius:11px;padding:5px 0;font-size:15.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
   .horas button:active{border-color:var(--mata)}
   .horas small{display:block;font-size:11.5px;font-weight:600;color:var(--ouro2)}
+  .horas small.folga{color:var(--cinza)}
   .horas .meu{background:var(--mata);border-color:var(--mata);color:#fff}.horas .meu small{color:#F3D9A4}
   .horas .off{background:none;border-color:transparent;color:#8A928F;font-weight:600}.horas .off small{color:#737B78;font-weight:500}
   .hora-grupo{margin:24px 0 0;font-size:19px}
@@ -245,6 +246,32 @@
   .lin h3{margin:0;font-size:17px;line-height:1.25}
   .lin p{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--cinza)}
   .lin .meu{color:var(--ok);font-weight:700}
+  .tk{position:relative;margin-top:16px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(11,58,51,.06),0 10px 26px rgba(11,58,51,.10);overflow:hidden}
+  .tk-topo{position:relative;display:flex;align-items:center;gap:14px;min-height:96px;padding:14px 18px;color:#fff;background:var(--mata);overflow:hidden}
+  .tk-topo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tk-topo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,42,37,.94) 0 35%,rgba(8,42,37,.5))}
+  .tk-topo>div{position:relative;z-index:1}
+  .tk-dia{flex:none;width:54px;text-align:center}
+  .tk-dia small{display:block;font-size:13px;text-transform:capitalize;color:#F3D9A4;font-weight:600}
+  .tk-dia b{display:block;font-family:var(--serif);font-weight:600;font-size:38px;line-height:1}
+  .tk-nome{flex:1;min-width:0;padding-left:15px;border-left:1px solid rgba(255,255,255,.3)}
+  .tk-nome h3{margin:0;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.15;letter-spacing:-.01em}
+  .tk-nome p{margin:4px 0 0;font-size:13.5px;color:#E3EDE9}
+  .tk-corte{position:relative;height:0;margin:0 16px;border-top:2px dashed var(--fio)}
+  .tk-corte::before,.tk-corte::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--cal);z-index:2}
+  .tk-corte::before{left:-27px}.tk-corte::after{right:-27px}
+  .tk-corpo{padding:4px 18px}
+  .tk .lin:last-child{border-bottom:0}
+  .tk .lin .h{width:52px}
+  .tk .bt.leve{min-width:84px;min-height:44px;padding:9px 10px;font-size:14px}
+  .tk-vazio{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-size:14.5px;color:var(--cinza)}
+  .passes{margin:14px 0 0;gap:8px}.passe{font-size:14px;padding:7px 12px;border-radius:10px;color:var(--tinta)}
+  .termo-uso{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:13px 14px;border-radius:14px;background:#fff;border:1.5px solid var(--ouro);text-align:left;color:var(--tinta)}
+  .termo-uso .cx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--ouro);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;line-height:1}
+  .termo-uso b{display:block;font-size:15px}.termo-uso small{display:block;font-size:13px;line-height:1.35;color:var(--cinza);margin-top:1px;font-weight:400}
+  .termo-uso .ver{flex:none;margin-left:auto;font-size:14px;font-weight:700;color:var(--mata);text-decoration:underline;text-underline-offset:3px}
+  .termo-uso.ok{border-color:var(--fio)}.termo-uso.ok .cx{background:var(--ok);border-color:var(--ok)}
+  #avisoBox>.termo-uso{width:calc(100% - 32px);margin:14px 16px 0}
   .bt{flex:none;min-width:98px;min-height:46px;padding:11px 14px;border-radius:12px;background:var(--mata);color:#fff;font-size:15px;font-weight:700}
   .bt.leve{background:#fff;color:var(--mata);box-shadow:inset 0 0 0 1.5px var(--fio)}
   .bt.off{background:var(--linho);color:var(--cinza)}
@@ -254,7 +281,7 @@
 
   @media(min-width:700px){.saldo{width:100%;max-width:720px;margin-left:auto;margin-right:auto;padding:0 20px}}
   @media(min-width:700px){main,.abas-atv,#avisoBox{max-width:720px;margin-left:auto;margin-right:auto}header .wrap{max-width:720px;margin:0 auto}.carteira,.aviso{margin-left:16px;margin-right:16px}}
-  @media(min-width:900px){main{max-width:1000px!important;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:start}main>:not(.atv){grid-column:1/-1}main>.atv{margin:0!important;align-self:stretch}main{margin-top:14px}.abas-atv,#avisoBox,.saldo,header .wrap{max-width:1000px!important}.foto{flex-basis:150px}}
+  @media(min-width:900px){main{max-width:1000px!important;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:start}main>:not(.atv):not(.tk){grid-column:1/-1}main>.atv{margin:0!important;align-self:stretch}main>.tk{margin:0}main>.passes,main>.termo-uso{margin:0}main{margin-top:14px}.abas-atv,#avisoBox,.saldo,header .wrap{max-width:1000px!important}.foto{flex-basis:150px}}
 </style>
 </head>
 <body>
@@ -303,7 +330,7 @@
     </button>
     <button id="abaMinhas">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-      <span>Minhas reservas<span class="badge" id="qtdMinhas" style="display:none"></span></span>
+      <span>Minha carteira<span class="badge" id="qtdMinhas" style="display:none"></span></span>
     </button>
   </nav>
 </section>
@@ -333,7 +360,7 @@
     SESSAO_EXPIRADA: "Sua sessão expirou. Entre de novo.",
     LOTADA: "Essa aula acabou de lotar.",
     SEM_DIREITO_DIA: "Seu ingresso não dá acesso a essa atividade.",
-    TERMOS_PENDENTES: "Para reservar, aceite antes o termo de participação.",
+    TERMOS_PENDENTES: "Para reservar, aceite antes o Termo de uso.",
     PESSOA_INVALIDA: "Pessoa inválida. Atualize a página.",
     RESERVAS_ENCERRADAS: "As reservas para essa aula já foram encerradas.",
     CANCELAMENTO_ENCERRADO: "O prazo para cancelar ou tirar pessoas dessa aula já passou.",
@@ -451,14 +478,15 @@
   function termos(depois) {
     const box = el("div"), sc = el("div", "termos"); box.appendChild(sc);
     TERMOS.forEach(([t, x]) => { const d = el("div", "termo"); d.appendChild(el("b", null, t)); d.appendChild(el("p", null, x)); sc.appendChild(d); });
+    if (dados.termos_ok) { const f = el("div", "termo-uso ok"); f.appendChild(el("span", "cx", "✓")); f.appendChild(el("b", null, "Termo de uso aceito")); box.appendChild(f); return modal("Termo de uso", [], [["Fechar", "btn-sec"]], box); }
     const lb = el("label", "termo-ok"), ck = el("input"); ck.type = "checkbox"; lb.appendChild(ck);
-    lb.appendChild(el("span", null, "Li e aceito o termo de participação, incluindo o uso de imagem e a declaração de aptidão física."));
+    lb.appendChild(el("span", null, "Li e aceito o Termo de uso, incluindo o uso de imagem e a declaração de aptidão física."));
     box.appendChild(lb);
-    modal("Termo de participação", ["Antes de reservar as atividades, leia e aceite:"], [["Agora não", "btn-sec"], ["Aceitar", "btn-verde", async () => {
+    modal("Termo de uso", ["Leia e marque a caixa para liberar as reservas:"], [["Agora não", "btn-sec"], ["Aceitar", "btn-verde", async () => {
       if (!ck.checked) { toast("Marque a caixa \"Li e aceito\" para continuar.", "erro"); return false; }
       const { error } = await sb.rpc("cliente_aceitar_termos", { p_token: token, p_versao: dados.termos_versao });
       if (error) { toast(msgErro(error), "erro"); return false; }
-      await carregar(true); toast("Termo aceito. Boas atividades!", "ok"); if (depois) depois();
+      await carregar(true); toast("Termo de uso aceito. Boas atividades!", "ok"); if (depois) depois();
     }]], box);
   }
   const nomeDe = id => { const p = dados.pessoas.find(x => x.id === id); return p ? p.nome : "?"; };
@@ -471,7 +499,7 @@
   function render() {
     if (!dados) return;
     const agenda = aba === "agenda", aulas = dados.aulas, minhas = aulas.filter(a => a.inscritos.length);
-    $("#ola").textContent = "Minhas reservas"; $("#ola").style.display = agenda ? "none" : "block";
+    $("#ola").textContent = "Minha carteira"; $("#ola").style.display = agenda ? "none" : "block";
     const q = $("#qtdMinhas"); q.textContent = minhas.length; q.style.display = minhas.length ? "inline" : "none";
 
     const pagas = PAGAS.filter(([t]) => aulas.some(a => a.tipo_exigido === t));
@@ -494,6 +522,7 @@
 
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
     const paga = pagas.some(([t]) => t === catSel), tm = agenda && diaSel && (CFG.TEMAS || {})[diaMes(aulas.find(a => chaveDia(a.inicio) === diaSel).inicio)];
+    if (agenda && !dados.termos_ok) av.appendChild(campoTermo());
     if (tm) { const d = el("div", "tema"); d.appendChild(el("h2", null, tm[0])); d.appendChild(el("p", null, tm[1])); av.appendChild(d); }
     if (agenda && diaSel && !paga) { const w = saldoDoDia(); if (w) av.appendChild(w); }
 
@@ -505,9 +534,10 @@
       const pos = as => { const i = PAGAS.findIndex(p => p[0] === as[0].tipo_exigido); return i < 0 ? ORDEM.indexOf(as[0].categoria) : 50 + i; };
       [...grupos.values()].sort((x, y) => pos(x) - pos(y)).forEach(as => lista.appendChild(cartaoAtv(as)));
     } else {
-      if (!minhas.length) lista.appendChild(el("div", "vazio", "Nenhuma reserva ainda. Veja a Agenda e escolha suas aulas."));
-      let g = null;
-      minhas.forEach(a => { const d = fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" }); if (d !== g) { lista.appendChild(el("div", "hora-grupo", d)); g = d; } lista.appendChild(linha(a, hora(a.inicio))); });
+      const ing = (dados.ingressos || []).filter(x => x.qtd > 0);
+      if (ing.length) { const w = el("div", "passes"); ing.forEach(x => { const d = el("div", "passe"); d.appendChild(el("b", null, x.qtd + "×")); d.appendChild(document.createTextNode(" " + x.tipo)); w.appendChild(d); }); lista.appendChild(w); }
+      lista.appendChild(campoTermo());
+      dias.forEach(([k, iso]) => { const doDia = aulas.filter(a => chaveDia(a.inicio) === k); if (doDia.some(a => a.direito > 0 || a.inscritos.length)) lista.appendChild(ingressoDoDia(k, iso, doDia)); });
     }
 
     const c = dados.config, r = [];
@@ -518,9 +548,32 @@
     const rg = $("#regras"); rg.replaceChildren(document.createTextNode(r.join(" ")));
     const lk = el("div", "rodape-links");
     if (PROFS.length) { const b = el("button", null, "Professores"); b.onclick = verProfessores; lk.appendChild(b); }
-    const bt = el("button", null, dados.termos_ok ? "Termo de participação" : "Aceitar o termo de participação"); bt.onclick = () => termos(); lk.appendChild(bt); rg.appendChild(lk);
+    rg.appendChild(lk); if (agenda && dados.termos_ok) rg.appendChild(campoTermo());
   }
   const plural = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
+
+  const FOTO_DIA = { "27/12": ["alongamento", "50%"], "28/12": ["caiaque", "55%"], "29/12": ["pilates", "60%"], "30/12": ["escuna", "45%"], "31/12": ["corrida", "18%"] }; // paisagem de cada dia
+  // um ingresso por dia: foto e tema em cima, reservas embaixo do picote
+  function ingressoDoDia(k, iso, doDia) {
+    const c = el("section", "tk"), topo = el("div", "tk-topo"), dia = el("div", "tk-dia"), nome = el("div", "tk-nome"), corpo = el("div", "tk-corpo");
+    const meus = doDia.filter(a => a.inscritos.length), tm = (CFG.TEMAS || {})[diaMes(iso)];
+    const im = new Image(), [fn, foco] = FOTO_DIA[diaMes(iso)] || ["pilates", "50%"]; im.alt = ""; im.loading = "lazy"; im.onerror = () => im.remove(); im.style.objectPosition = "50% " + foco; im.src = `fotos/${fn}.webp`; topo.appendChild(im);
+    dia.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", ""))); dia.appendChild(el("b", null, fmt(iso, { day: "2-digit" })));
+    nome.appendChild(el("h3", null, tm ? tm[0] : fmt(iso, { weekday: "long" }))); nome.appendChild(el("p", null, meus.length ? plural(meus.length, "atividade reservada", "atividades reservadas") : "Nenhuma reserva ainda"));
+    topo.appendChild(dia); topo.appendChild(nome); c.appendChild(topo); c.appendChild(el("div", "tk-corte"));
+    meus.forEach(a => corpo.appendChild(linha(a, hora(a.inicio))));
+    if (!meus.length) { const v = el("div", "tk-vazio"), b = el("button", "bt leve", "Escolher"); v.appendChild(el("span", null, "Escolha suas aulas deste dia"));
+      b.setAttribute("aria-label", "Escolher aulas de " + fmt(iso, { weekday: "long", day: "2-digit" })); b.onclick = () => { diaSel = k; catSel = "Tudo"; $("#abaAgenda").onclick(); }; v.appendChild(b); corpo.appendChild(v); }
+    c.appendChild(corpo); return c;
+  }
+
+  // campo do termo de uso: pendente pede o clique; aceito mostra a confirmação
+  function campoTermo() {
+    const ok = dados.termos_ok, b = el("button", "termo-uso" + (ok ? " ok" : "")), t = el("span"); b.type = "button";
+    b.appendChild(el("span", "cx", ok ? "✓" : "")); t.appendChild(el("b", null, ok ? "Termo de uso aceito" : "Aceite o Termo de uso"));
+    t.appendChild(el("small", null, ok ? "Uso de imagem, aptidão física e responsabilidade" : "Uso de imagem, aptidão física e responsabilidade. Obrigatório para reservar.")); b.appendChild(t);
+    b.appendChild(el("span", "ver", ok ? "Ver" : "Aceitar")); b.onclick = () => termos(); return b;
+  }
 
   // ---------- CARTEIRA (aulas por pessoa por dia) ----------
   const MAXDIA = () => (dados && dados.config && dados.config.max_por_dia) || 0;
@@ -553,7 +606,7 @@
     const encerrada = agora > ini - dados.config.reservar_ate_min * 60000, podeCancelar = agora < ini - dados.config.cancelar_ate_min * 60000;
     const podem = dados.pessoas.filter(p => !ocup[p.id] && !a.inscritos.includes(p.id) && !semSaldo(a, p.id));
     const st = { encerrada, podeCancelar, livres, ocup }, varios = dados.pessoas.length > 1 || a.opcoes, quando = `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`;
-    const nada = (txt, titulo, expl) => ({ livres, txt, cls: "off", fn: () => modal(titulo, [expl], [["Entendi", "btn-sec"], ["Minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]) });
+    const nada = (txt, titulo, expl) => ({ livres, txt, cls: "off", fn: () => modal(titulo, [expl], [["Entendi", "btn-sec"], ["Ver carteira", "btn-verde", async () => $("#abaMinhas").onclick()]]) });
     if (a.inscritos.length) {
       if (varios && (podeCancelar || (!encerrada && livres > 0 && podem.length))) return { livres, minha: true, txt: "Alterar", cls: "leve", fn: () => escolher(a, st) };
       if (podeCancelar) return { livres, minha: true, txt: "Cancelar", cls: "leve", fn: () => cancelarTudo(a) };
@@ -613,7 +666,7 @@
     const g = el("div", "horas"); let compra = null;
     const jaTem = pago && !livre && as.some(a => acao(a).minha);
     as.forEach(a => { const x = acao(a); if (jaTem && !x.minha) return; const off = x.cls === "off" && !x.minha, b = el("button", x.minha ? "meu" : off ? "off" : "", hora(a.inicio));
-      if (x.minha) b.appendChild(el("small", null, "Reservado")); else if (off) b.appendChild(el("small", null, x.txt)); else if (a.vagas <= 6 || x.livres <= 5) b.appendChild(el("small", null, plural(x.livres, "vaga", "vagas")));
+      if (x.minha) b.appendChild(el("small", null, "Reservado")); else if (off) b.appendChild(el("small", null, x.txt)); else { const v = el("small", x.livres <= 5 ? "" : "folga", plural(x.livres, "vaga", "vagas")); b.appendChild(v); }
       b.setAttribute("aria-label", `${a.atividade}, ${hora(a.inicio)}, ${x.minha ? "reservado" : x.txt}, ${plural(x.livres, "vaga livre", "vagas livres")}`); b.onclick = x.fn; g.appendChild(b); if (x.comprar && !compra) compra = a; });
     tx.appendChild(g);
     if (compra) { const b = el("button", "bt leve", `Comprar ingresso para ${diaMes(a0.inicio)}`); b.onclick = () => comprarIngresso(compra); tx.appendChild(b); }
