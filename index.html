@@ -192,7 +192,47 @@
   .termo-ok{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14.5px;font-weight:600;cursor:pointer;line-height:1.4}
   .termo-ok input{width:22px;height:22px;flex:none;margin-top:0;accent-color:var(--mata)}
 
-  @media(min-width:700px){main,.filtros,#avisoBox{max-width:720px;margin-left:auto;margin-right:auto}header .wrap{max-width:720px;margin:0 auto}.carteira,.aviso{margin-left:16px;margin-right:16px}}
+  /* ---------- VISUAL SIMPLES ---------- */
+  header{padding-top:calc(10px + env(safe-area-inset-top))}
+  .ola{font-size:20px;margin:8px 0 14px}
+  .dias{gap:2px;margin-top:12px}
+  .dia{flex:1 0 56px;padding:4px 8px 9px}
+  .dia b{font-size:23px}
+  .dia.sem{opacity:.38}
+  .dia.on::after{display:none}
+  .dia.on{background:rgba(255,255,255,.1);border-radius:12px}
+  .abas-atv{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:8px -18px 0;padding:0 18px;border-top:1px solid rgba(255,255,255,.14)}
+  .abas-atv::-webkit-scrollbar{display:none}
+  .abas-atv button{flex:0 0 auto;background:none;color:#CFE0DA;font-size:15px;font-weight:600;padding:12px 0 11px;border-bottom:3px solid transparent}
+  .abas-atv button.on{color:#fff;border-color:var(--ouro)}
+  .saldo{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 16px 0;font-size:14px;color:var(--cinza)}
+  .saldo b{color:var(--tinta)}
+  main{padding-top:4px}
+  .hora-grupo{margin:22px 0 0;font-size:18px}
+  .lin{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--fio)}
+  .lin .h{flex:none;width:50px;font-family:var(--serif);font-size:18px;font-weight:600;color:var(--mata)}
+  .lin .i{flex:1;min-width:0}
+  .lin h3{margin:0;font-size:16.5px;line-height:1.25}
+  .lin p{margin:2px 0 0;font-size:13.5px;line-height:1.4;color:var(--cinza)}
+  .lin .meu{color:var(--ok);font-weight:700}
+  .bt{flex:none;min-width:98px;padding:11px 12px;border-radius:12px;background:var(--mata);color:#fff;font-size:14.5px;font-weight:700}
+  .bt.leve{background:#fff;color:var(--mata);box-shadow:inset 0 0 0 1.5px var(--fio)}
+  .bt.off{background:var(--linho);color:var(--cinza)}
+  .paga{background:#fff;border:1px solid var(--fio);border-radius:16px;padding:16px;margin-top:16px}
+  .paga h3{margin:0;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--mata)}
+  .paga p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--cinza)}
+  .paga .tem{color:var(--ok);font-weight:700}
+  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:14px}
+  .horas button{background:var(--cal);border:1.5px solid var(--fio);border-radius:12px;padding:9px 4px;font-size:16px;font-weight:700;line-height:1.2}
+  .horas small{display:block;font-size:12.5px;font-weight:500;color:var(--cinza)}
+  .horas .meu{background:var(--mata);border-color:var(--mata);color:#fff}.horas .meu small{color:#CFE0DA}
+  .horas .off{opacity:.5}
+  .paga>.bt{width:100%;margin-top:12px}
+  .sep{margin:30px 0 0;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--mata)}
+  .rodape-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .rodape-links button{background:none;color:var(--mare);text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:6px 0}
+
+  @media(min-width:700px){.saldo{max-width:688px;margin-left:auto;margin-right:auto}main,.filtros,#avisoBox{max-width:720px;margin-left:auto;margin-right:auto}header .wrap{max-width:720px;margin:0 auto}.carteira,.aviso{margin-left:16px;margin-right:16px}}
 </style>
 </head>
 <body>
@@ -226,11 +266,10 @@
       </div>
       <div class="ola" id="ola"></div>
       <div class="dias" id="dias"></div>
+      <div class="abas-atv" id="filtros"></div>
     </div>
   </header>
   <div id="avisoBox"></div>
-  <div class="filtros" id="filtros"></div>
-  <div class="filtros sub" id="subfiltros"></div>
   <main id="lista"><div class="carregando">Carregando agenda…</div></main>
   <div class="regras" id="regras"></div>
 
@@ -295,7 +334,7 @@
     return "Não foi possível concluir agora. Verifique sua internet e tente de novo.";
   }
 
-  let token = null, dados = null, diaSel = null, catSel = "Todas", atvSel = "Todas", aba = "agenda", ocupado = false, carregadoEm = Date.now();
+  let token = null, dados = null, diaSel = null, catSel = "Tudo", aba = "agenda", ocupado = false, carregadoEm = Date.now();
   try { token = localStorage.getItem("mard_token3"); localStorage.removeItem("mard_token"); localStorage.removeItem("mard_token2"); } catch (e) {}
 
   $("#subtitulo").textContent = CFG.SUBTITULO;
@@ -385,55 +424,61 @@
   const nomeDe = id => { const p = dados.pessoas.find(x => x.id === id); return p ? p.nome : "?"; };
 
   // ---------- RENDER ----------
+  const PAGAS = [["Escuna", "Escuna"], ["Wakeboard", "Wakeboard"], ["Caiaque e Stand Up", "Caiaque e Stand Up"]]; // [tipo de ingresso, nome na barra]
+  const daAba = (a, t) => t === "Tudo" || (a.tipo_exigido ? a.tipo_exigido === t : a.categoria === t);
+
   function render() {
     if (!dados) return;
-    $("#ola").textContent = aba === "agenda" ? "Escolha suas atividades" : "Suas reservas";
-    let ing = $("#ingressosTxt"); if (!ing) { ing = el("div", "ingressos"); ing.id = "ingressosTxt"; $("#ola").after(ing); }
-    ing.replaceChildren();
-    if (PROFS.length) { const bpr = el("button", "linkbtn", "Professores Bodytech"); bpr.onclick = verProfessores; ing.appendChild(bpr); ing.appendChild(document.createTextNode("   ")); }
-    const btm = el("button", "linkbtn", dados.termos_ok ? "Termo de participação aceito" : "Aceitar o termo de participação"); btm.onclick = () => termos(); ing.appendChild(btm);
-    const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
-
-    const aulas = dados.aulas, minhas = aulas.filter(a => a.inscritos.length);
+    const agenda = aba === "agenda", aulas = dados.aulas, minhas = aulas.filter(a => a.inscritos.length);
+    $("#ola").textContent = "Minhas reservas"; $("#ola").style.display = agenda ? "none" : "block";
     const q = $("#qtdMinhas"); q.textContent = minhas.length; q.style.display = minhas.length ? "inline" : "none";
+
+    const pagas = PAGAS.filter(([t]) => aulas.some(a => a.tipo_exigido === t));
+    const abas = [["Tudo", "Tudo"], ...[...new Set(aulas.filter(a => !a.tipo_exigido).map(a => a.categoria))].map(c => [c, c]), ...pagas];
+    if (!abas.some(x => x[0] === catSel)) catSel = "Tudo";
     const dias = [...new Map(aulas.map(a => [chaveDia(a.inicio), a.inicio])).entries()];
-    if (!diaSel || !dias.some(d => d[0] === diaSel)) diaSel = dias.length ? dias[0][0] : null;
-    const dv = $("#dias"); dv.replaceChildren(); dv.style.display = aba === "agenda" ? "flex" : "none";
-    dias.forEach(([k, iso]) => { const b = el("button", "dia" + (k === diaSel ? " on" : ""));
-      b.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", ""))); b.appendChild(el("b", null, fmt(iso, { day: "2-digit" }))); b.appendChild(el("small", null, fmt(iso, { month: "short" }).replace(".", "")));
+    const tem = k => aulas.some(a => chaveDia(a.inicio) === k && daAba(a, catSel));
+    if (!diaSel || !dias.some(d => d[0] === diaSel) || !tem(diaSel)) { const d = dias.find(x => tem(x[0])); diaSel = d ? d[0] : null; }
+
+    const dv = $("#dias"), rolD = dv.scrollLeft; dv.replaceChildren(); dv.style.display = agenda ? "flex" : "none";
+    dias.forEach(([k, iso]) => { const b = el("button", "dia" + (k === diaSel ? " on" : "") + (tem(k) ? "" : " sem")); b.disabled = !tem(k); b.setAttribute("aria-pressed", k === diaSel);
+      b.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", ""))); b.appendChild(el("b", null, fmt(iso, { day: "2-digit" })));
       b.onclick = () => { diaSel = k; render(); window.scrollTo({ top: 0 }); }; dv.appendChild(b); });
-    if (aba === "agenda") { const cw = carteira(); if (cw) av.appendChild(cw); }
-    const fv = $("#filtros"); fv.replaceChildren();
-    const doDia = aulas.filter(a => chaveDia(a.inicio) === diaSel);
-    const cats = ["Todas", ...new Set(doDia.map(a => a.categoria))]; if (!cats.includes(catSel)) catSel = "Todas";
-    fv.style.display = aba === "agenda" && cats.length > 2 ? "flex" : "none";
-    cats.forEach(c => { const b = el("button", "chip" + (c === catSel ? " on" : ""), c); b.onclick = () => { catSel = c; atvSel = "Todas"; render(); }; fv.appendChild(b); });
-    // subcategoria: as atividades da categoria escolhida nesse dia
-    const sv = $("#subfiltros"); sv.replaceChildren();
-    const atvs = catSel === "Todas" ? [] : ["Todas", ...new Set(doDia.filter(a => a.categoria === catSel).map(a => a.atividade))];
-    if (!atvs.includes(atvSel)) atvSel = "Todas";
-    sv.style.display = aba === "agenda" && atvs.length > 2 ? "flex" : "none";
-    atvs.forEach(t => { const b = el("button", "chip mini" + (t === atvSel ? " on" : ""), t === "Todas" ? `Todas de ${catSel}` : t); b.onclick = () => { atvSel = t; render(); }; sv.appendChild(b); });
+    dv.scrollLeft = rolD;
+    const fv = $("#filtros"), rolF = fv.scrollLeft; fv.replaceChildren(); fv.style.display = agenda ? "flex" : "none";
+    abas.forEach(([t, nome]) => { const b = el("button", t === catSel ? "on" : "", nome); b.setAttribute("aria-pressed", t === catSel);
+      b.onclick = () => { catSel = t; render(); window.scrollTo({ top: 0 }); const on = $("#filtros .on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" }); }; fv.appendChild(b); });
+    fv.scrollLeft = rolF;
+
+    const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
+    const paga = pagas.some(([t]) => t === catSel);
+    if (agenda && diaSel && !paga) { const w = saldoDoDia(); if (w) av.appendChild(w); }
 
     const lista = $("#lista"); lista.replaceChildren();
-    const mostrar = aba === "agenda" ? doDia.filter(a => (catSel === "Todas" || a.categoria === catSel) && (atvSel === "Todas" || a.atividade === atvSel)) : minhas;
-    if (!mostrar.length) lista.appendChild(el("div", "vazio", aba === "agenda" ? (aulas.length ? "Nenhuma aula nesse filtro." : "Nenhuma atividade disponível para o seu ingresso.") : "Nenhuma reserva ainda. Veja a Agenda e escolha suas aulas."));
-    let grupo = null, alvo = lista;
-    mostrar.forEach(a => {
-      const g = aba === "agenda" ? hora(a.inicio) : fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" });
-      if (g !== grupo) {
-        grupo = g;
-        if (aba === "agenda") { const sl = el("section", "slot"); sl.appendChild(el("div", "slot-hora", g)); alvo = el("div", "slot-aulas"); sl.appendChild(alvo); lista.appendChild(sl); }
-        else { lista.appendChild(el("div", "hora-grupo", g)); alvo = lista; }
-      }
-      alvo.appendChild(cartao(a));
-    });
+    if (agenda) {
+      const doDia = aulas.filter(a => chaveDia(a.inicio) === diaSel && daAba(a, catSel));
+      if (!doDia.length) lista.appendChild(el("div", "vazio", "Nenhuma atividade disponível para o seu ingresso."));
+      doDia.filter(a => !a.tipo_exigido).forEach(a => lista.appendChild(linha(a, hora(a.inicio))));
+      const ps = pagas.filter(([t]) => doDia.some(a => a.tipo_exigido === t));
+      if (ps.length && !paga) lista.appendChild(el("div", "sep", "Com ingresso próprio"));
+      ps.forEach(([t]) => lista.appendChild(cartaoPago(t, doDia.filter(a => a.tipo_exigido === t))));
+    } else {
+      if (!minhas.length) lista.appendChild(el("div", "vazio", "Nenhuma reserva ainda. Veja a Agenda e escolha suas aulas."));
+      let g = null;
+      minhas.forEach(a => { const d = fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" }); if (d !== g) { lista.appendChild(el("div", "hora-grupo", d)); g = d; } lista.appendChild(linha(a, hora(a.inicio))); });
+    }
+
     const c = dados.config, r = [];
-    if (c.cancelar_ate_min) r.push(`Cancelamentos até ${c.cancelar_ate_min % 60 === 0 ? (c.cancelar_ate_min / 60) + " hora(s)" : c.cancelar_ate_min + " min"} antes da aula.`);
-    if (c.max_por_dia) r.push(`Cada pessoa pode fazer até ${c.max_por_dia} aulas por dia (Caiaque e Stand Up, Wakeboard e Escuna não contam).`);
-    r.push("Cada pessoa só pode estar em uma aula por horário. Chegue 10 minutos antes.");
-    $("#regras").textContent = r.join(" ");
+    if (c.max_por_dia) r.push(`Até ${c.max_por_dia} aulas por pessoa por dia. Escuna, Wakeboard e Caiaque não contam.`);
+    if (pagas.length) r.push("Wakeboard e Caiaque: 1 ingresso vale 1 reserva, somente no dia comprado.");
+    if (c.cancelar_ate_min) r.push(`Cancele até ${c.cancelar_ate_min % 60 === 0 ? plural(c.cancelar_ate_min / 60, "hora", "horas") : c.cancelar_ate_min + " min"} antes.`);
+    r.push("Chegue 10 minutos antes.");
+    const rg = $("#regras"); rg.replaceChildren(document.createTextNode(r.join(" ")));
+    const lk = el("div", "rodape-links");
+    if (PROFS.length) { const b = el("button", null, "Professores"); b.onclick = verProfessores; lk.appendChild(b); }
+    const bt = el("button", null, dados.termos_ok ? "Termo de participação" : "Aceitar o termo de participação"); bt.onclick = () => termos(); lk.appendChild(bt); rg.appendChild(lk);
   }
+  const plural = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
 
   // ---------- CARTEIRA (aulas por pessoa por dia) ----------
   const MAXDIA = () => (dados && dados.config && dados.config.max_por_dia) || 0;
@@ -443,49 +488,13 @@
     return Math.max(0, max - usadas);
   }
   const semSaldo = (a, pid) => !a.tipo_exigido && !a.inscritos.includes(pid) && saldo(pid, chaveDia(a.inicio)) === 0;
-  const NOME_EXCL = { "Escuna": "Passeio + Sunset na Escuna", "Caiaque e Stand Up": "Passeio de Caiaque e Stand Up", "Wakeboard": "Wakeboard" };
-  const PASSES = { "Passaporte": ["Passaporte", "27 a 31/12"], "Mini pacote": ["Mini pacote", "29 a 31/12"] };
-  function nomePasse(i) {
-    if (PASSES[i.tipo]) return [`${i.qtd} ${PASSES[i.tipo][0]}${i.qtd > 1 ? (i.tipo === "Passaporte" ? "s" : "s") : ""}`, PASSES[i.tipo][1]];
-    if (i.tipo.startsWith("Avulso")) return [`${i.qtd} ${i.qtd > 1 ? "Festas" : "Festa"} ${i.tipo.slice(7)}`, "aulas nesse dia"];
-    return null;
-  }
-  function voucher(cls, num, titulo, linha, max, usados) {
-    const v = el("div", "voucher " + cls), st = el("div", "v-stub"), bd = el("div", "v-corpo");
-    st.appendChild(el("b", null, String(num))); st.appendChild(el("small", null, max ? `de ${max}` : ""));
-    bd.appendChild(el("strong", null, titulo)); bd.appendChild(el("span", null, linha));
-    if (max) { const pts = el("div", "v-pts"); for (let k = 0; k < max; k++) pts.appendChild(el("i", k < usados ? "usada" : "")); bd.appendChild(pts); }
-    v.appendChild(st); v.appendChild(bd); return v;
-  }
-  function carteira() {
-    const max = MAXDIA(), excl = (dados.exclusivos || []);
-    const exemplo = diaSel && dados.aulas.find(o => chaveDia(o.inicio) === diaSel);
-    const passes = (dados.ingressos || []).map(nomePasse).filter(Boolean);
-    if (!(max && exemplo) && !excl.length && !passes.length) return null;
-    const w = el("section", "carteira");
-    const hd = el("div", "cart-head"); hd.appendChild(el("h3", null, "Sua carteira"));
-    if (exemplo) { const dt = fmt(exemplo.inicio, { weekday: "long", day: "2-digit", month: "2-digit" }); hd.appendChild(el("span", null, dt.charAt(0).toUpperCase() + dt.slice(1))); }
-    w.appendChild(hd);
-    if (passes.length) { const pr = el("div", "passes"); passes.forEach(([t, d]) => { const pp = el("span", "passe"); pp.appendChild(el("b", null, t)); pp.appendChild(document.createTextNode(" · " + d)); pr.appendChild(pp); }); w.appendChild(pr); }
-    if (max && exemplo) {
-      w.appendChild(el("div", "cart-sub", "Aulas livres neste dia"));
-      const row = el("div", "vouchers");
-      dados.pessoas.forEach(p => { const sd = saldo(p.id, diaSel);
-        row.appendChild(voucher("vdia" + (sd === 0 ? " zero" : ""), sd, dados.pessoas.length > 1 ? p.nome : "Você", sd === 0 ? "Saldo do dia usado" : sd === 1 ? "aula livre hoje" : "aulas livres hoje", max, max - sd)); });
-      w.appendChild(row);
-    }
-    if (excl.length) {
-      w.appendChild(el("div", "cart-sub", "Vouchers de atividades"));
-      const row = el("div", "vouchers");
-      excl.forEach(x => { const livre = Math.max(0, x.qtd - x.usados), ap = infoPaga(x.tipo);
-        row.appendChild(voucher("ativ" + (livre === 0 ? " zero" : ""), livre, ap.nome || x.tipo, livre === 0 ? "todos usados" : (livre === 1 ? "voucher para usar" : "vouchers para usar") + (ap.duracao ? ` · ${ap.duracao}` : ""), x.qtd, x.usados)); });
-      w.appendChild(row);
-    }
-    w.appendChild(el("p", "cart-nota", `Cada reserva usa 1 aula livre do dia${max ? ` (até ${max} por pessoa)` : ""} e volta se você cancelar. Vouchers de atividades valem 1 reserva cada e não usam as aulas do dia. Os de Wakeboard e de Caiaque e Stand Up valem somente no dia comprado.`));
+  function saldoDoDia() {
+    const max = MAXDIA(); if (!max || !dados.aulas.some(a => !a.tipo_exigido && chaveDia(a.inicio) === diaSel)) return null;
+    const w = el("div", "saldo"), um = dados.pessoas.length === 1;
+    dados.pessoas.forEach(p => { const s = el("span"), n = saldo(p.id, diaSel);
+      s.appendChild(document.createTextNode(um ? "" : p.nome + ": ")); s.appendChild(el("b", null, `${n} de ${max}`)); s.appendChild(document.createTextNode(um ? " aulas livres neste dia" : " livres")); w.appendChild(s); });
     return w;
   }
-
-
 
   // quem de cada cadastro já tem outra aula sobreposta
   function ocupadosEm(a) {
@@ -494,69 +503,59 @@
     return m;
   }
 
-  function cartao(a) {
-    const agora = new Date(dados.agora).getTime() + (Date.now() - carregadoEm), ini = new Date(a.inicio).getTime();
-    const livres = Math.max(0, a.vagas - a.ocupadas);
-    const encerrada = agora > ini - dados.config.reservar_ate_min * 60000;
-    const podeCancelar = agora < ini - dados.config.cancelar_ate_min * 60000;
-    const ocup = ocupadosEm(a);
-    const livresPessoas = dados.pessoas.filter(p => !ocup[p.id] && !a.inscritos.includes(p.id) && !semSaldo(a, p.id));
-    const semIngresso = !!a.tipo_exigido && !a.direito && !a.inscritos.length;
-    const vales = (dados.exclusivos || []).filter(x => a.tipo_exigido && valeNa(x.tipo, a));
-    const ingressoUsado = !semIngresso && !a.inscritos.length && vales.length > 0 && vales.every(x => x.usados >= x.qtd);
-    const semSaldoTodos = !a.tipo_exigido && dados.pessoas.every(p => a.inscritos.includes(p.id) || ocup[p.id] || semSaldo(a, p.id)) && dados.pessoas.some(p => semSaldo(a, p.id));
-
-    const c = el("div", "aula"); c.style.setProperty("--cat", CORES[a.categoria] || "#1E8A8C");
-    const l1 = el("div", "linha1"), esq = el("div");
-    esq.appendChild(el("div", "cat", a.categoria)); esq.appendChild(el("h3", null, a.atividade));
-    l1.appendChild(esq); l1.appendChild(el("div", "hora", `${hora(a.inicio)}–${hora(fim(a))}`)); c.appendChild(l1);
-    const det = []; if (aba !== "agenda") det.push(fmt(a.inicio, { weekday: "short", day: "2-digit", month: "2-digit" }));
-    const pf = acharProf(a.instrutor);
-    if (a.local) det.push("📍 " + a.local); if (a.instrutor && !pf) det.push("Com " + a.instrutor);
-    if (det.length) c.appendChild(el("div", "det", det.join(" · ")));
-    if (pf) { const pr = el("button", "prof-linha"); pr.type = "button"; pr.appendChild(avatar(pf, 30)); const t = el("span"); t.appendChild(document.createTextNode("Com ")); t.appendChild(el("b", null, pf.nome)); pr.appendChild(t); pr.onclick = verProfessores; c.appendChild(pr); }
-    if (a.observacao) c.appendChild(el("div", "det", a.observacao));
-    if (a.opcoes && a.opcoes.length) { const od = el("div", "opc-info"); a.opcoes.forEach(o => { const lv = Math.max(0, o.vagas - o.ocupadas); const sp = el("span", lv ? "" : "zero"); sp.appendChild(el("b", null, o.nome)); sp.appendChild(document.createTextNode(` ${lv} de ${o.vagas} vagas`)); od.appendChild(sp); }); c.appendChild(od); }
-    const comOpc = id => nomeDe(id) + (a.minhas_opcoes && a.minhas_opcoes[id] ? ` (${a.minhas_opcoes[id]})` : "");
-    if (a.inscritos.length) c.appendChild(el("span", "selo", "✓ " + (dados.pessoas.length > 1 ? "Inscritos: " + a.inscritos.map(comOpc).join(", ") : "Você está inscrito" + (a.minhas_opcoes && a.minhas_opcoes[a.inscritos[0]] ? ` · ${a.minhas_opcoes[a.inscritos[0]]}` : ""))));
-    if (semIngresso) { const ap = infoPaga(a.tipo_exigido); c.appendChild(el("div", "nota compra", `🎫 Atividade com ingresso próprio${ap.preco ? ` (${ap.preco}, ${ap.duracao})` : ""}. Compre para reservar.`)); }
-    else if (ingressoUsado && !encerrada) c.appendChild(el("div", "nota", "Seu ingresso desta atividade já está em uso em outra reserva."));
-    else if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length && semSaldoTodos) {
-      c.appendChild(el("div", "nota", `⚠️ Saldo do dia esgotado: ${dados.pessoas.length > 1 ? "todos já usaram" : "você já usou"} as ${MAXDIA()} aulas deste dia. Cancele uma reserva para liberar.`));
-    } else if (!a.inscritos.length && !encerrada && livres > 0 && !livresPessoas.length) {
-      const o = Object.values(ocup)[0]; c.appendChild(el("div", "nota", `⚠️ Horário ocupado: ${dados.pessoas.length > 1 ? "todos os cadastros já têm" : "você já tem"} aula nesse horário (${o.atividade} às ${hora(o.inicio)}).`));
-    }
-
-    const rod = el("div", "rodape"), vg = el("div", "vagas"), tx = el("div", "txt");
-    if (livres === 0) tx.textContent = "Lotada"; else { tx.appendChild(el("b", null, String(livres))); tx.appendChild(document.createTextNode(livres === 1 ? " vaga disponível" : " vagas disponíveis")); }
-    const pct = a.vagas ? Math.min(100, a.ocupadas / a.vagas * 100) : 100;
-    const br = el("div", "barra" + (pct >= 100 ? " cheia" : pct >= 75 ? " quase" : "")), i = el("i"); i.style.width = pct + "%"; br.appendChild(i);
-    vg.appendChild(tx); vg.appendChild(br); rod.appendChild(vg);
-
-    let bt;
-    const podeIncluir = !encerrada && livres > 0 && livresPessoas.length > 0;
+  // o que a pessoa pode fazer com esse horário: texto do botão, estilo e ação
+  function acao(a) {
+    const agora = new Date(dados.agora).getTime() + (Date.now() - carregadoEm), ini = new Date(a.inicio).getTime(), max = MAXDIA();
+    const livres = Math.max(0, a.vagas - a.ocupadas), ocup = ocupadosEm(a);
+    const encerrada = agora > ini - dados.config.reservar_ate_min * 60000, podeCancelar = agora < ini - dados.config.cancelar_ate_min * 60000;
+    const podem = dados.pessoas.filter(p => !ocup[p.id] && !a.inscritos.includes(p.id) && !semSaldo(a, p.id));
+    const st = { encerrada, podeCancelar, livres, ocup }, varios = dados.pessoas.length > 1 || a.opcoes, quando = `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`;
+    const nada = (txt, titulo, expl) => ({ livres, txt, cls: "off", fn: () => modal(titulo, [expl], [["Entendi", "btn-sec"], ["Minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]) });
     if (a.inscritos.length) {
-      if ((dados.pessoas.length > 1 || a.opcoes) && (podeIncluir || podeCancelar)) {
-        const alt = el("button", "btn acao reservar", "Alterar"); alt.onclick = () => escolher(a, { encerrada, podeCancelar, livres, ocup });
-        if (podeCancelar) { bt = el("div", "acoes2"); const cn = el("button", "btn acao cancelar", "Cancelar"); cn.onclick = () => cancelarTudo(a); bt.appendChild(cn); bt.appendChild(alt); }
-        else bt = alt; }
-      else if (podeCancelar) { bt = el("button", "btn acao cancelar", "Cancelar");
-        bt.onclick = () => modal("Cancelar reserva?", [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })} às ${hora(a.inicio)}`, "A vaga vai ser liberada para outra pessoa."],
-          [["Voltar", "btn-sec"], ["Cancelar aula", "btn-verm", () => salvar(a, [])]]); }
-      else { bt = el("button", "btn acao off", "Confirmado"); bt.disabled = true; }
-    } else if (encerrada) { bt = el("button", "btn acao off", "Encerrada"); bt.disabled = true; }
-    else if (livres === 0) { bt = el("button", "btn acao off", "Lotada"); bt.disabled = true; }
-    else if (semIngresso) { bt = el("button", "btn acao comprar", "Comprar ingresso"); bt.onclick = () => comprarIngresso(a); }
-    else if (ingressoUsado) { bt = el("button", "btn acao off", "Ingresso usado"); bt.disabled = true; }
-    else if (!livresPessoas.length && semSaldoTodos) { bt = el("button", "btn acao off", "Reservar");
-      bt.onclick = () => modal("Saldo do dia esgotado", [`Cada pessoa pode fazer até ${MAXDIA()} aulas por dia. Cancele uma reserva deste dia para liberar saldo.`], [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]); }
-    else if (!livresPessoas.length) { bt = el("button", "btn acao off", "Reservar");
-      bt.onclick = () => modal("Horário ocupado", ["Cada pessoa só pode estar em uma aula por horário. Para trocar, cancele a outra reserva primeiro."], [["Entendi", "btn-sec"], ["Ver minhas reservas", "btn-verde", async () => $("#abaMinhas").onclick()]]); }
-    else { bt = el("button", "btn acao reservar", "Reservar");
-      bt.onclick = () => dados.pessoas.length > 1 || a.opcoes ? escolher(a, { encerrada, podeCancelar, livres, ocup })
-        : modal("Confirmar reserva", [a.atividade, `${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" })}, das ${hora(a.inicio)} às ${hora(fim(a))}`, a.local ? "📍 " + a.local : "", !a.tipo_exigido && MAXDIA() ? `Usa 1 aula da sua carteira: ficam ${saldo(dados.eu.id, chaveDia(a.inicio)) - 1} de ${MAXDIA()} neste dia.` : ""].filter(Boolean),
-                [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => salvar(a, [dados.eu.id])]]); }
-    rod.appendChild(bt); c.appendChild(rod);
+      if (varios && (podeCancelar || (!encerrada && livres > 0 && podem.length))) return { livres, minha: true, txt: "Alterar", cls: "leve", fn: () => escolher(a, st) };
+      if (podeCancelar) return { livres, minha: true, txt: "Cancelar", cls: "leve", fn: () => cancelarTudo(a) };
+      return { livres, minha: true, txt: "Confirmada", cls: "off", fn: () => modal("Reserva confirmada", [`${a.atividade} · ${quando}`, "O prazo para cancelar já passou."], [["Fechar", "btn-sec"]]) };
+    }
+    if (encerrada) return nada("Encerrada", "Reservas encerradas", "O prazo para reservar esse horário já passou.");
+    if (livres === 0) return nada("Lotada", "Horário lotado", "Não há mais vagas. Se alguém cancelar, a vaga volta a aparecer.");
+    if (a.tipo_exigido && !a.direito) return { livres, comprar: true, txt: "Comprar", cls: "leve", fn: () => comprarIngresso(a) };
+    const vales = (dados.exclusivos || []).filter(x => a.tipo_exigido && valeNa(x.tipo, a));
+    if (vales.length && vales.every(x => x.usados >= x.qtd)) return nada("Usado", "Ingresso em uso", "Seu ingresso já está em outro horário. Para trocar, cancele a outra reserva primeiro.");
+    if (!podem.length && dados.pessoas.some(p => semSaldo(a, p.id))) return nada("Limite", "Limite do dia", `Cada pessoa pode fazer até ${max} aulas por dia. Cancele uma reserva deste dia para liberar.`);
+    if (!podem.length) return nada("Indisponível", "Você já tem aula nesse horário", "Para trocar, cancele a outra reserva primeiro.");
+    return { livres, txt: "Reservar", cls: "", fn: () => varios ? escolher(a, st) : modal("Confirmar reserva", [a.atividade, quando, a.local || ""].filter(Boolean), [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => salvar(a, [dados.eu.id])]]) };
+  }
+  const nomeOpc = (a, id) => nomeDe(id) + (a.minhas_opcoes && a.minhas_opcoes[id] ? ` (${a.minhas_opcoes[id]})` : "");
+  function textoMeu(a) {
+    if (dados.pessoas.length > 1) return "✓ " + a.inscritos.map(id => nomeOpc(a, id)).join(", ");
+    const o = a.minhas_opcoes && a.minhas_opcoes[a.inscritos[0]]; return "✓ Reservado" + (o ? ` · ${o}` : "");
+  }
+
+  // aula em uma linha: horário, nome, detalhe curto e um botão
+  function linha(a, h) {
+    const c = el("div", "lin"), i = el("div", "i"), x = acao(a), pf = acharProf(a.instrutor);
+    i.appendChild(el("h3", null, a.atividade));
+    i.appendChild(el("p", null, [`${a.duracao_min} min`, a.local, pf ? pf.nome : a.instrutor].filter(Boolean).join(" · ")));
+    if (a.observacao && !a.tipo_exigido) i.appendChild(el("p", null, a.observacao));
+    i.appendChild(a.inscritos.length ? el("p", "meu", textoMeu(a)) : el("p", null, x.livres ? plural(x.livres, "vaga", "vagas") : "Sem vagas"));
+    const b = el("button", "bt " + x.cls, x.txt); b.setAttribute("aria-label", `${x.txt}: ${a.atividade}, ${hora(a.inicio)}`); b.onclick = x.fn;
+    c.appendChild(el("div", "h", h)); c.appendChild(i); c.appendChild(b); return c;
+  }
+
+  // atividade com ingresso próprio: um cartão por dia, com os horários em botões
+  function cartaoPago(tipo, as) {
+    const p = infoPaga(tipo), a0 = as[0], c = el("section", "paga"), vales = (dados.exclusivos || []).filter(x => valeNa(x.tipo, a0));
+    const livre = vales.reduce((n, x) => n + Math.max(0, x.qtd - x.usados), 0);
+    c.appendChild(el("h3", null, p.nome));
+    c.appendChild(el("p", null, [p.preco && `${p.preco} por pessoa`, a0.local, !a0.observacao && p.duracao].filter(Boolean).join(" · ")));
+    if (a0.observacao) c.appendChild(el("p", null, a0.observacao));
+    if (vales.length) c.appendChild(el("p", "tem", livre ? `Você tem ${plural(livre, "ingresso", "ingressos")} para usar` : "Ingresso já reservado"));
+    const g = el("div", "horas"); let compra = null;
+    as.forEach(a => { const x = acao(a), b = el("button", x.minha ? "meu" : x.cls === "off" ? "off" : "", hora(a.inicio));
+      b.appendChild(el("small", null, x.minha ? "Reservado" : x.cls === "off" ? x.txt : plural(x.livres, "vaga", "vagas"))); b.setAttribute("aria-label", `${p.nome}, ${hora(a.inicio)}, ${x.txt}`);
+      b.onclick = x.fn; g.appendChild(b); if (x.comprar && !compra) compra = a; });
+    c.appendChild(g);
+    if (compra) { const b = el("button", "bt", `Comprar ingresso para ${diaMes(a0.inicio)}`); b.onclick = () => comprarIngresso(compra); c.appendChild(b); }
     return c;
   }
 
@@ -638,12 +637,12 @@
   function comprarIngresso(a) {
     const ap = infoPaga(a.tipo_exigido);
     const linhas = [`Para reservar ${ap.nome} é preciso ter o ingresso dessa atividade${ap.preco ? `: ${ap.preco} por pessoa, ${ap.duracao}` : ""}.`,
-      "Compre com o mesmo e-mail que você usa aqui. Assim que a compra entrar no sistema, o ingresso aparece na sua carteira e você já consegue reservar o horário.",
-      a.tipo_exigido !== "Escuna" ? `Cada ingresso vale 1 reserva, somente no dia comprado. Para este horário, compre o de ${diaMes(a.inicio)}.` : "Cada ingresso vale 1 reserva da atividade."];
+      "Compre com o mesmo e-mail que você usa aqui. Assim que a compra entrar no sistema, o ingresso aparece aqui e você já consegue reservar o horário.",
+      a.tipo_exigido !== "Escuna" ? `Cada ingresso vale 1 reserva, somente no dia comprado. Escolha o ingresso de ${diaMes(a.inicio)}.` : "Cada ingresso vale 1 reserva da atividade."];
     const link = CFG.LINK_COMPRA || (CFG.WHATSAPP ? `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(`Olá! Quero comprar o ingresso de ${ap.nome} (e-mail ${dados.eu.email}).`)}` : "");
     modal("Ingresso da atividade", linhas, [["Já comprei", "btn-sec", async () => { await carregar(true);
         const ok = (dados.exclusivos || []).some(x => valeNa(x.tipo, a) && x.qtd > x.usados);
-        toast(ok ? "Ingresso encontrado! Já pode reservar." : "Ainda não recebemos sua compra. A atualização leva alguns minutos; tente de novo daqui a pouco.", ok ? "ok" : "erro"); }],
+        toast(ok ? "Ingresso encontrado! Já pode reservar." : "Sua compra ainda não apareceu aqui. Se já pagou, fale com a gente pelo WhatsApp para liberar.", ok ? "ok" : "erro"); }],
       ["Comprar ingresso", "btn-verde", () => { if (link) window.open(link, "_blank", "noopener"); return false; }]]);
   }
 
