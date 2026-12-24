@@ -44,8 +44,7 @@ declare v_ins int; v_upd int; v_del int; v_n int; v_base int;
 begin
   perform pg_advisory_xact_lock(hashtext('ingresse_sincronizar'));
   create temp table _alvo on commit drop as
-    select a.* from ingresse_alvo() a
-     where a.novo or not exists (select 1 from ingressos m where m.email = a.email and m.origem = 'manual');
+    select a.* from ingresse_alvo() a; -- ajuste manual vale só para aquele tipo; os outros pacotes da pessoa seguem a Ingresse
   select coalesce(sum(qtd), 0) into v_n from _alvo;
   select coalesce(sum(qtd), 0), count(*) filter (where not exists (select 1 from _alvo a where a.email = i.email and a.tipo = i.tipo))
     into v_base, v_del from ingressos i where origem = 'mailing';
