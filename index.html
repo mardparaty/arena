@@ -199,10 +199,10 @@
   .ola{font-size:22px;margin:12px 0 0;padding-bottom:19px}
   nav.abas button{white-space:nowrap;padding:11px 6px}
   header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#B99A5B 0 25%,#8DB7C2 25% 50%,#17848C 50% 75%,#1E3A4A 75%)}
-  .dias{gap:8px;margin:14px -18px 0;padding:0 18px 19px}
-  .dia{flex:1 0 58px;padding:9px 4px 8px;border-radius:14px;background:rgba(255,255,255,.08);color:#DCE9E4;min-width:0}
+  .dias{gap:7px;margin:9px -18px 0;padding:0 18px 15px}
+  .dia{flex:1 0 54px;padding:7px 4px 6px;border-radius:13px;background:rgba(255,255,255,.08);color:#DCE9E4;min-width:0}
   .dia small{font-size:13px}
-  .dia b{font-size:25px;color:#fff;opacity:1}
+  .dia b{font-size:22px;color:#fff;opacity:1}
   .dia.on{background:var(--cal);color:var(--mata)}.dia.on b{color:var(--mata)}
   .dia.on::after{display:none}
   .dia.sem{opacity:.35}
@@ -214,19 +214,17 @@
   .saldo{display:flex;flex-wrap:wrap;gap:2px 16px;margin:12px 20px 0;font-size:14px;color:var(--cinza)}
   .saldo b{color:var(--tinta)}
   main{padding:0 16px}
-  .atv{margin-top:26px}
-  main>.atv:first-child{margin-top:16px}
-  .foto{position:relative;height:176px;border-radius:20px;overflow:hidden;background:var(--mata);display:flex;align-items:flex-end;isolation:isolate}
-  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-  .foto::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,30,28,.88) 0,rgba(5,30,28,.62) 34%,rgba(5,30,28,0) 74%)}
-  .foto div{padding:16px 18px 15px;color:#fff;min-width:0}
-  .foto h3{margin:0;font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
-  .foto p{margin:5px 0 0;font-size:14px;line-height:1.35;color:#EFEBDF}
-  .tem{margin:12px 2px 0;font-size:14.5px;font-weight:700;color:var(--ok)}
-  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:12px}
-  .horas button{min-height:48px;background:#fff;border:1.5px solid var(--fio);border-radius:12px;padding:7px 2px;font-size:16.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .atv{display:flex;margin-top:12px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(11,58,51,.05),0 6px 18px rgba(11,58,51,.06)}
+  .foto{position:relative;flex:0 0 104px;background:var(--mata)}
+  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .txt{flex:1;min-width:0;padding:12px 12px 13px 13px}
+  .txt h3{margin:0;font-family:var(--serif);font-weight:600;font-size:18.5px;line-height:1.15;letter-spacing:-.01em;color:var(--mata);text-wrap:balance}
+  .txt p{margin:3px 0 0;font-size:13.5px;line-height:1.35;color:var(--cinza)}
+  .txt .tem{margin-top:4px;font-weight:700;color:var(--ok)}
+  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px;margin-top:10px}
+  .horas button{min-height:44px;background:#fff;border:1.5px solid var(--fio);border-radius:11px;padding:5px 0;font-size:15.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
   .horas button:active{border-color:var(--mata)}
-  .horas small{display:block;font-size:12px;font-weight:600;color:var(--ouro2)}
+  .horas small{display:block;font-size:11.5px;font-weight:600;color:var(--ouro2)}
   .horas .meu{background:var(--mata);border-color:var(--mata);color:#fff}.horas .meu small{color:#F3D9A4}
   .horas .off{background:none;border-color:transparent;color:#8A928F;font-weight:600}.horas .off small{color:#737B78;font-weight:500}
   .hora-grupo{margin:24px 0 0;font-size:19px}
@@ -239,13 +237,13 @@
   .bt{flex:none;min-width:98px;min-height:46px;padding:11px 14px;border-radius:12px;background:var(--mata);color:#fff;font-size:15px;font-weight:700}
   .bt.leve{background:#fff;color:var(--mata);box-shadow:inset 0 0 0 1.5px var(--fio)}
   .bt.off{background:var(--linho);color:var(--cinza)}
-  .atv>.bt{width:100%;margin-top:12px}
+  .txt>.bt{width:100%;margin-top:8px;min-height:44px;padding:9px 8px;font-size:14px}
   .rodape-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:12px}
   .rodape-links button{background:none;color:var(--mare);text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:6px 0}
 
   @media(min-width:700px){.saldo{width:100%;max-width:720px;margin-left:auto;margin-right:auto;padding:0 20px}}
   @media(min-width:700px){main,.abas-atv,#avisoBox{max-width:720px;margin-left:auto;margin-right:auto}header .wrap{max-width:720px;margin:0 auto}.carteira,.aviso{margin-left:16px;margin-right:16px}}
-  @media(min-width:900px){main{max-width:1000px!important;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}main>:not(.atv){grid-column:1/-1}main>.atv{margin-top:26px!important}.abas-atv,#avisoBox,.saldo,header .wrap{max-width:1000px!important}.foto{height:210px}}
+  @media(min-width:900px){main{max-width:1000px!important;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:start}main>:not(.atv){grid-column:1/-1}main>.atv{margin:0!important;align-self:stretch}main{margin-top:14px}.abas-atv,#avisoBox,.saldo,header .wrap{max-width:1000px!important}.foto{flex-basis:150px}}
 </style>
 </head>
 <body>
@@ -563,29 +561,30 @@
 
   // foto de cada atividade (pasta fotos/, do site mardparaty.com.br)
   const FOTOS = [["escuna", "escuna"], ["wake", "wakeboard"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "alongamento"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "beach-tennis"], ["futevolei", "quadra"], ["volei", "volei"], ["campeonato", "volei"], ["funcional", "funcional"], ["academia", "funcional"]];
+  const FOCO = { bike: "88%", escuna: "33%", funcional: "40%", alongamento: "43%", caiaque: "50%", quadra: "30%", "beach-tennis": "56%", wakeboard: "52%", corrida: "35%", volei: "28%" };
   function foto(a) {
     const t = semAcento(a.tipo_exigido || a.atividade), k = FOTOS.find(x => t.includes(x[0])), i = new Image();
-    i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.onerror = () => i.remove(); i.src = `fotos/${k ? k[1] : "pilates"}.webp`; return i;
+    i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.onerror = () => i.remove(); const n = k ? k[1] : "pilates"; i.style.objectPosition = FOCO[n] || "50%"; i.src = `fotos/${n}.webp`; return i;
   }
 
   // um cartão por atividade no dia, com os horários em botões
   function cartaoAtv(as) {
-    const a0 = as[0], pago = a0.tipo_exigido, p = pago ? infoPaga(pago) : null, c = el("section", "atv"), top = el("div", "foto"), tx = el("div");
+    const a0 = as[0], pago = a0.tipo_exigido, p = pago ? infoPaga(pago) : null, c = el("section", "atv"), top = el("div", "foto"), tx = el("div", "txt");
     const so = l => [...new Set(l.filter(Boolean))], nomes = so(as.map(a => { const f = acharProf(a.instrutor); return primeiro(f ? f.nome : a.instrutor) === "MCP" ? a.instrutor : primeiro(f ? f.nome : a.instrutor); }));
     const dur = so(as.map(a => a.duracao_min)).sort((x, y) => x - y), locais = so(as.map(a => a.local));
     tx.appendChild(el("h3", null, p ? p.nome : a0.atividade));
     tx.appendChild(el("p", null, p ? [p.preco || p.duracao, locais.join(", ")].filter(Boolean).join(" · ") : [`${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`, nomes.join(" e "), locais.join(", ")].filter(Boolean).join(" · ")));
     const vales = pago ? (dados.exclusivos || []).filter(x => valeNa(x.tipo, a0)) : [], livre = vales.reduce((n, x) => n + Math.max(0, x.qtd - x.usados), 0);
     if (pago === "Wakeboard") tx.appendChild(el("p", null, `${dur[0]} min · até ${a0.vagas} pessoas no barco`));
-    top.appendChild(foto(a0)); top.appendChild(tx); c.appendChild(top);
-    if (vales.length) c.appendChild(el("p", "tem", livre ? `Você tem ${plural(livre, "ingresso", "ingressos")} para usar` : "Seu ingresso já está reservado"));
+    top.appendChild(foto(a0)); c.appendChild(top); c.appendChild(tx);
+    if (vales.length) tx.appendChild(el("p", "tem", livre ? `Você tem ${plural(livre, "ingresso", "ingressos")} para usar` : "Seu ingresso já está reservado"));
     const g = el("div", "horas"); let compra = null;
     const jaTem = pago && !livre && as.some(a => acao(a).minha);
     as.forEach(a => { const x = acao(a); if (jaTem && !x.minha) return; const off = x.cls === "off" && !x.minha, b = el("button", x.minha ? "meu" : off ? "off" : "", hora(a.inicio));
       if (x.minha) b.appendChild(el("small", null, "Reservado")); else if (off) b.appendChild(el("small", null, x.txt)); else if (a.vagas <= 6 || x.livres <= 5) b.appendChild(el("small", null, plural(x.livres, "vaga", "vagas")));
       b.setAttribute("aria-label", `${a.atividade}, ${hora(a.inicio)}, ${x.minha ? "reservado" : x.txt}, ${plural(x.livres, "vaga livre", "vagas livres")}`); b.onclick = x.fn; g.appendChild(b); if (x.comprar && !compra) compra = a; });
-    c.appendChild(g);
-    if (compra) { const b = el("button", "bt leve", `Comprar ingresso para ${diaMes(a0.inicio)}`); b.onclick = () => comprarIngresso(compra); c.appendChild(b); }
+    tx.appendChild(g);
+    if (compra) { const b = el("button", "bt leve", `Comprar ingresso para ${diaMes(a0.inicio)}`); b.onclick = () => comprarIngresso(compra); tx.appendChild(b); }
     return c;
   }
 
