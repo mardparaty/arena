@@ -40,3 +40,8 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - App do cliente e painel dos professores usam o mesmo padrão: dias no topo e um cartão por atividade, com foto e horários.
 - As fotos ficam em `fotos/` e vieram de mardparaty.com.br. O vínculo atividade → foto é a lista `FOTOS` em `index.html` e em `professor.html` (mude nos dois).
 - Tema de cada dia (`TEMAS`) e a frase de cada atividade (`EXPLICA`) ficam em `config.js`. Logo da Bodytech: `bodytech.png` (site oficial). Ao mudar `config.js`, suba o número em `config.js?v=` nas duas páginas.
+
+## Vendas da Ingresse ao vivo (`supabase/18`)
+- A Ingresse avisa cada venda na função `ingresse-webhook`, que grava em `webhook_ingresse`. Um gatilho no banco libera o acesso na hora; a cada 1 minuto o banco tenta de novo o que falhou (`ingresse-pendentes`, no pg_cron).
+- Só vale aviso com assinatura conferida (`INGRESSE_WEBHOOK_SECRET`). O que precisa de uma pessoa fica em `webhook_ingresse.erro` como `REVISAR: ...`.
+- O webhook não traz vendas anteriores a ele: para essas, use `importar_mailing` com a aba Mailing completa.
