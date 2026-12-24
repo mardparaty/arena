@@ -22,6 +22,8 @@
   .w{max-width:1000px;margin:0 auto}
   .topo{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#DCE9E4;min-height:36px}
   .topo img{height:34px;display:block}
+  .marcas{display:flex;align-items:center;gap:13px}
+  .marcas .bt-logo{height:25px!important;width:auto;display:block;padding-left:13px;border-left:1px solid rgba(255,255,255,.25);box-sizing:content-box}
   .dias{display:flex;gap:7px;margin-top:9px}
   .dia{flex:1;min-width:0;padding:7px 4px 6px;border-radius:13px;background:rgba(255,255,255,.08);color:#DCE9E4;font-size:13px;line-height:1.3;text-align:center}
   .dia::first-letter{text-transform:uppercase}
@@ -52,6 +54,8 @@
   .horas li{min-height:44px;background:#fff;border:1.5px solid var(--fio);border-radius:11px;padding:5px 0;text-align:center;font-size:15.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
   .horas small{display:block;font-size:11.5px;font-weight:600;color:var(--cinza)}
   .meu .horas li{background:var(--aula);border-color:var(--aula);color:#fff}.meu .horas small{color:#fff}
+  .txt .com{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13.5px;font-weight:600;line-height:1.25;color:var(--tinta)}
+  .com .rs{display:flex;flex:none}.com .rs img{position:static;width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:var(--linho)}.com .rs img+img{margin-left:-9px}
   .txt .obs{margin-top:8px;font-size:13px}
   .sem{font:600 20px/1.3 var(--serif);color:var(--mata);margin:34px 4px 10px}
   .grade{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-variant-numeric:tabular-nums}
@@ -69,12 +73,12 @@
 </head>
 <body>
 <header><div class="w">
-  <div class="topo"><img src="logo-header.png" alt="Mar'D Paraty"><span>Professores</span></div>
+  <div class="topo"><div class="marcas"><img src="logo-header.png" alt="Mar'D Paraty"><img class="bt-logo" src="bodytech.png" alt="Bodytech"></div><span>Professores</span></div>
   <div class="dias" id="dias"></div>
 </div></header>
 <nav class="gente w" id="gente" aria-label="Professores"></nav>
 <main class="w" id="lista"></main>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script>
 (() => {
   const CFG = window.MARD_CONFIG, $ = s => document.querySelector(s);
@@ -134,11 +138,13 @@
     if (!M.some(a => chave(a.inicio) === diaSel)) diaSel = chave((prox || M[0]).inicio);
     dias(A, M);
 
-    const q = el("div", "quem"); q.append(el("h1", "", nome ? nomeDe(nome) : "Programação de todos"));
+    const tema = (CFG.TEMAS || {})[fmt(M.find(a => chave(a.inicio) === diaSel).inicio, { day: "2-digit", month: "2-digit" })];
+    const q = el("div", "quem"); q.append(el("h1", "", nome ? nomeDe(nome) : (tema || ["Programação de todos"])[0]));
     if (nome) {
       const x = el("p"); q.append(x);
       if (prox) x.append(el("b", "", new Date(prox.inicio).getTime() > agora ? "Próxima aula: " : "Agora: "), `${prox.atividade}, ${fmt(prox.inicio, { weekday: "long" })}, ${fmt(prox.inicio, { day: "2-digit", month: "2-digit" })}, às ${hora(prox.inicio)}`);
       else x.textContent = "Suas aulas já terminaram.";
+      if (tema) q.append(el("p", "", `Tema do dia: ${tema[0]}`));
     } else q.append(el("p", "", "Toque no seu nome para ver só as suas aulas."));
     L.append(q);
 
@@ -175,9 +181,10 @@
     const c = el("section", "cartao"), f = el("div", "foto"), t = el("div", "txt"), i = new Image(), n = norm(as[0].atividade), k = FOTOS.find(x => n.includes(x[0]));
     i.alt = ""; i.loading = "lazy"; i.onerror = () => i.remove(); const w = k ? k[1] : "pilates"; i.style.objectPosition = FOCO[w] || "50%"; i.src = `fotos/${w}.webp`;
     const dur = unicos(as.map(a => a.duracao_min)).sort((a, b) => a - b), min = `${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`;
-    const profs = unicos(as.map(a => a.instrutor)).map(curto);
-    t.append(el("h2", "", as[0].atividade), el("p", "", [min, !nome && (juntar(profs) || "Sem professor"), unicos(as.map(a => a.local)).join(", ")].filter(Boolean).join(" · ")));
+    const profs = unicos(as.map(a => a.instrutor));
+    t.append(el("h2", "", as[0].atividade), el("p", "", [min, unicos(as.map(a => a.local)).join(", ")].filter(Boolean).join(" · ")));
     f.append(i); c.append(f, t);
+    if (!nome) { const d = el("div", "com"), rs = el("span", "rs"); profs.map(perfil).filter(x => x && x.foto).forEach(x => { const m = el("img"); m.src = x.foto; m.alt = ""; rs.append(m); }); if (rs.childNodes.length) d.append(rs); d.append(el("span", "", juntar(profs.map(nomeDe)) || "Professor a definir")); t.append(d); }
     const op = nome && (as[0].opcoes || []).length, h = el("ul", op ? "horas larga" : "horas"); as.forEach(a => { const b = el("li", "", hora(a.inicio)); (nome && (a.opcoes || []).length ? a.opcoes.map(o => `${o.nome} ${o.inscritos}/${o.vagas}`) : [`${a.inscritos} de ${a.vagas}`]).forEach(x => b.append(el("small", "", x))); b.title = "Inscritos e vagas"; h.append(b); }); t.append(h);
     if (nome) unicos(as.map(a => a.observacao)).forEach(o => t.append(el("p", "obs", o)));
     return c;

@@ -220,6 +220,13 @@
   .txt{flex:1;min-width:0;padding:12px 12px 13px 13px}
   .txt h3{margin:0;font-family:var(--serif);font-weight:600;font-size:18.5px;line-height:1.15;letter-spacing:-.01em;color:var(--mata);text-wrap:balance}
   .txt p{margin:3px 0 0;font-size:13.5px;line-height:1.35;color:var(--cinza)}
+  .marcas{display:flex;align-items:center;gap:13px}
+  .marcas .bt-logo{height:25px!important;width:auto;display:block;padding-left:13px;border-left:1px solid rgba(255,255,255,.25);box-sizing:content-box}
+  .txt .com{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13.5px;font-weight:600;line-height:1.25;color:var(--tinta)}
+  .com .rs{display:flex;flex:none}.com .rs img{position:static;width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:var(--linho)}.com .rs img+img{margin-left:-9px}
+  .txt .ex{color:var(--tinta);font-size:14px}
+  .tema{margin:14px 20px 0}.tema h2{margin:0;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:var(--mata)}.tema p{margin:3px 0 0;font-size:14.5px;color:var(--cinza)}
+  .tema+.saldo{margin-top:6px}
   .txt .tem{margin-top:4px;font-weight:700;color:var(--ok)}
   .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px;margin-top:10px}
   .horas button{min-height:44px;background:#fff;border:1.5px solid var(--fio);border-radius:11px;padding:5px 0;font-size:15.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -253,6 +260,7 @@
   <div class="marca">
     <img class="logo-img" src="logo.png" alt="Réveillon Mar'D Paraty 2027">
     <div class="titulo" id="subtitulo">Arena de Esportes &amp; Wellness</div>
+    <img src="bodytech.png" alt="Bodytech" style="height:38px;margin-top:18px;display:block">
   </div>
   <div class="cartao-login">
     <h2>Agende suas atividades</h2>
@@ -272,7 +280,7 @@
   <header>
     <div class="wrap">
       <div class="topo">
-        <div class="logo"><img src="logo-header.png" alt="Mar'D Paraty" style="height:34px;width:auto;display:block"></div>
+        <div class="marcas"><img src="logo-header.png" alt="Mar'D Paraty" style="height:34px;width:auto;display:block"><img class="bt-logo" src="bodytech.png" alt="Bodytech"></div>
         <button class="sair" id="btnSair">Sair</button>
       </div>
       <div class="ola" id="ola"></div>
@@ -299,7 +307,7 @@
 <div class="modal" id="modal"><div class="folha" id="folha"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=4"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
@@ -464,7 +472,8 @@
     fv.scrollLeft = rolF;
 
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
-    const paga = pagas.some(([t]) => t === catSel);
+    const paga = pagas.some(([t]) => t === catSel), tm = agenda && diaSel && (CFG.TEMAS || {})[diaMes(aulas.find(a => chaveDia(a.inicio) === diaSel).inicio)];
+    if (tm) { const d = el("div", "tema"); d.appendChild(el("h2", null, tm[0])); d.appendChild(el("p", null, tm[1])); av.appendChild(d); }
     if (agenda && diaSel && !paga) { const w = saldoDoDia(); if (w) av.appendChild(w); }
 
     const lista = $("#lista"); lista.replaceChildren();
@@ -570,12 +579,14 @@
   // um cartão por atividade no dia, com os horários em botões
   function cartaoAtv(as) {
     const a0 = as[0], pago = a0.tipo_exigido, p = pago ? infoPaga(pago) : null, c = el("section", "atv"), top = el("div", "foto"), tx = el("div", "txt");
-    const so = l => [...new Set(l.filter(Boolean))], nomes = so(as.map(a => { const f = acharProf(a.instrutor); return primeiro(f ? f.nome : a.instrutor) === "MCP" ? a.instrutor : primeiro(f ? f.nome : a.instrutor); }));
+    const so = l => [...new Set(l.filter(Boolean))], profs = so(as.map(a => a.instrutor)).map(n => acharProf(n) || { nome: n });
     const dur = so(as.map(a => a.duracao_min)).sort((x, y) => x - y), locais = so(as.map(a => a.local));
     tx.appendChild(el("h3", null, p ? p.nome : a0.atividade));
-    tx.appendChild(el("p", null, p ? [p.preco || p.duracao, locais.join(", ")].filter(Boolean).join(" · ") : [`${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`, nomes.join(" e "), locais.join(", ")].filter(Boolean).join(" · ")));
+    const ex = (CFG.EXPLICA || []).find(x => semAcento(pago || a0.atividade).includes(x[0])); if (ex) tx.appendChild(el("p", "ex", ex[1]));
+    tx.appendChild(el("p", null, p ? [p.preco || p.duracao, locais.join(", ")].filter(Boolean).join(" · ") : [`${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`, locais.join(", ")].filter(Boolean).join(" · ")));
     const vales = pago ? (dados.exclusivos || []).filter(x => valeNa(x.tipo, a0)) : [], livre = vales.reduce((n, x) => n + Math.max(0, x.qtd - x.usados), 0);
     if (pago === "Wakeboard") tx.appendChild(el("p", null, `${dur[0]} min · até ${a0.vagas} pessoas no barco`));
+    if (profs.length) { const d = el("div", "com"), rs = el("span", "rs"); profs.filter(x => x.foto).forEach(x => { const i = new Image(); i.src = x.foto; i.alt = ""; rs.appendChild(i); }); if (rs.childNodes.length) d.appendChild(rs); d.appendChild(el("span", null, (rs.childNodes.length ? "" : "com ") + profs.map(x => x.nome).join(" e "))); tx.appendChild(d); }
     top.appendChild(foto(a0)); c.appendChild(top); c.appendChild(tx);
     if (vales.length) tx.appendChild(el("p", "tem", livre ? `Você tem ${plural(livre, "ingresso", "ingressos")} para usar` : "Seu ingresso já está reservado"));
     const g = el("div", "horas"); let compra = null;

@@ -30,5 +30,23 @@ window.MARD_CONFIG = {
     { nome: "Laís Giannini", funcao: "Funcional", foto: "prof/lais.jpg" },
     { nome: "Ana Carolina Melo", funcao: "Pilates e Yoga", foto: "prof/ana.jpg" },
     { nome: "William Rodrigues", funcao: "Bike", foto: "prof/will.jpg" }
+  ],
+
+  // Tema de cada dia (do site mardparaty.com.br): nome e uma frase curta
+  TEMAS: {
+    "27/12": ["Ritual das Águas", "Corpo, natureza e energia."],
+    "28/12": ["Ventos do Vale", "Mini campeonatos e pagode no pôr do sol."],
+    "29/12": ["Som das Marés", "Treinos e praia de dia, festa à noite."],
+    "30/12": ["Travessia das Tribos", "Trilha guarani, escuna e sunset."],
+    "31/12": ["Maré Mansa", "Um dia leve antes da virada."]
+  },
+
+  // Uma linha sobre cada atividade: vale a primeira cujo trecho aparece no nome (sem acento)
+  EXPLICA: [
+    ["escuna", "Pôr do sol navegando pela baía"], ["wake", "Manobras na água, com instrutor"], ["caiaque", "Remada tranquila pela baía"],
+    ["yoga", "Respiração e equilíbrio"], ["pilates", "Força, postura e controle"], ["along", "Mobilidade e relaxamento"],
+    ["bike", "Pedal em grupo à beira-mar"], ["corrida", "5 km em grupo pela praia"], ["campeonato", "Disputa na areia, com prêmios"],
+    ["tennis", "Fundamentos e jogo na areia"], ["futevolei", "Técnica e jogo com professor"], ["volei", "Jogo em dupla na areia"],
+    ["funcional", "Circuito de força na areia"], ["academia", "Treino livre ao ar livre"]
   ]
 };
