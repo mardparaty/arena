@@ -3,7 +3,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const AUTH = "https://auth.prod.ingresse.com/realms/ingresse/protocol/openid-connect/token";
-const BASE = Deno.env.get("INGRESSE_API_BASE") ?? "https://apigw-backstage-bff.prod.ingresse.com";
+const BASE = Deno.env.get("INGRESSE_API_BASE") ?? "https://apigw-partner-bff.prod.ingresse.com";
 const ORG = "0884f6e8-4807-45fd-9a19-fe81a9d46b1f";
 const EVENTO = "4f8607b2-b67a-468d-8b24-f8cabc582676";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
