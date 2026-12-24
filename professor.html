@@ -8,75 +8,72 @@
 <title>Mar'D Paraty · Professores da Arena</title>
 <meta name="theme-color" content="#0B3A33">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
-  :root{--mata:#0B3A33;--mare:#2C6E63;--cal:#FAF8F3;--linho:#EFE9DC;--fio:#E4DCCB;--ouro:#B98A3C;--tinta:#16201E;--cinza:#5C6763;--verm:#B0412C;
-    --aula:#1B8047; /* verde usado só nos quadradinhos das aulas */
+  :root{--mata:#0B3A33;--mare:#2C6E63;--cal:#FAF8F3;--linho:#EFE9DC;--fio:#E4DCCB;--ouro:#B98A3C;--tinta:#16201E;--cinza:#5C6763;
+    --aula:#1B7A45; /* verde só nas aulas do professor escolhido */
     --serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--cal);color:var(--tinta);font:16px/1.45 var(--sans)}
-  button,input{font:inherit}button{cursor:pointer;border:0}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--cal);color:var(--tinta);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer;border:0;color:inherit}
   :focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-  [hidden]{display:none!important}
-  header{background:var(--mata);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 20px;border-bottom:3px solid var(--ouro)}
-  .w{max-width:680px;margin:0 auto}
-  .topo{display:flex;justify-content:space-between;align-items:center}
-  .topo img{height:34px}.topo button{background:none;color:#fff;padding:10px 0 10px 12px}
-  .id{display:flex;align-items:center;gap:16px;margin-top:14px}
-  .foto{width:76px;height:76px;flex:none;border-radius:50%;overflow:hidden;background:var(--linho);color:var(--mata);display:grid;place-items:center;font:600 26px var(--serif);box-shadow:0 0 0 2px var(--mata),0 0 0 4px var(--ouro)}
-  .foto img{width:100%;height:100%;object-fit:cover}
-  h1{font:600 25px/1.15 var(--serif);margin:0}
-  header p{margin:3px 0 0;color:#CFE0DA;font-size:14px}
-  main{padding:20px 14px 40px}
-  h2{font:600 20px/1.3 var(--serif);color:var(--mata);margin:26px 0 10px}
-  .brief p{margin:0;font-size:16px}
-  .brief .prox{margin-top:12px;padding-top:12px;border-top:1px solid var(--fio)}
-  .grade{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;background:#fff;border:1px solid var(--fio);border-radius:14px;padding:4px}
-  .grade th{color:var(--mata);font-size:12.5px;font-weight:600;padding:6px 0}
-  .grade thead b{display:block;font:600 20px/1.1 var(--serif)}
-  .grade .h{width:42px}
-  .grade td{background:var(--cal);border-radius:8px;padding:0;height:52px;vertical-align:top}
-  .bl{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:52px;background:var(--aula);color:#fff;border-radius:8px;padding:5px 4px;text-align:center;font-size:11.5px;line-height:1.2;font-weight:600}
-  .bl+.bl{margin-top:3px}
-  .dia{background:#fff;border:1px solid var(--fio);border-radius:14px;padding:0 16px}
-  .aula{display:flex;gap:14px;align-items:center;padding:12px 0;scroll-margin:80px;border-radius:6px}
-  .aula+.aula{border-top:1px solid var(--linho)}
-  .aula.foco{box-shadow:0 0 0 3px var(--ouro)}
-  .hora{flex:none;width:52px;font:600 18px/1.1 var(--serif);color:var(--mata)}
-  .hora small{display:block;font:400 12.5px var(--sans);color:var(--cinza);margin-top:3px}
-  .info{flex:1;min-width:0}.info h3{margin:0;font-size:16px}.info p{margin:2px 0 0;color:var(--cinza);font-size:14px}
-  .n{text-align:right;flex:none}.n b{display:block;font:600 22px/1 var(--serif);color:var(--mata)}.n span{font-size:12.5px;color:var(--cinza)}
+  header{background:var(--mata);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 19px;position:sticky;top:0;z-index:5}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#B99A5B 0 25%,#8DB7C2 25% 50%,#17848C 50% 75%,#1E3A4A 75%)}
+  .w{max-width:1000px;margin:0 auto}
+  .topo{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#DCE9E4;min-height:36px}
+  .topo img{height:34px;display:block}
+  .dias{display:flex;gap:8px;margin-top:14px}
+  .dia{flex:1;min-width:0;padding:9px 4px 8px;border-radius:14px;background:rgba(255,255,255,.08);color:#DCE9E4;font-size:13px;line-height:1.3;text-align:center}
+  .dia::first-letter{text-transform:uppercase}
+  .dia b{display:block;font:500 25px/1.1 var(--serif);color:#fff}
+  .dia[aria-pressed=true]{background:var(--cal);color:var(--mata)}.dia[aria-pressed=true] b{color:var(--mata)}
+  .dia:disabled{opacity:.35;cursor:default}
+  /* pessoas, no lugar das abas do app dos clientes */
+  .gente{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:16px 14px 4px}
+  .gente::-webkit-scrollbar{display:none}
+  .gente a{flex:0 0 76px;text-align:center;text-decoration:none;color:var(--cinza);font-size:14px;font-weight:600;line-height:1.25;border-radius:14px;padding:4px 0}
+  .rosto{width:58px;height:58px;margin:0 auto 7px;border-radius:50%;overflow:hidden;background:var(--linho);color:var(--mata);display:grid;place-items:center;font:600 19px var(--serif)}
+  .rosto img{width:100%;height:100%;object-fit:cover}
+  .gente a[aria-current]{color:var(--mata)}
+  .gente a[aria-current] .rosto{box-shadow:0 0 0 2px var(--cal),0 0 0 4px var(--ouro)}
+  main{padding:12px 16px 40px}
+  .quem h1{font:600 26px/1.15 var(--serif);letter-spacing:-.01em;margin:6px 4px 0}
+  .quem p{margin:4px 4px 0;font-size:14.5px;color:var(--cinza)}.quem b{color:var(--tinta)}
+  .cartoes{display:grid;gap:26px 24px;margin-top:18px;align-items:start}
+  @media(min-width:900px){.cartoes{grid-template-columns:1fr 1fr}.foto{height:210px!important}}
+  .foto{position:relative;height:176px;border-radius:20px;overflow:hidden;background:var(--mata);display:flex;align-items:flex-end;isolation:isolate}
+  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .foto::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,30,28,.88) 0,rgba(5,30,28,.62) 34%,rgba(5,30,28,0) 74%)}
+  .foto div{padding:16px 18px 15px;color:#fff;min-width:0}
+  .foto h2{margin:0;font:500 25px/1.12 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+  .foto p{margin:5px 0 0;font-size:14px;line-height:1.35;color:#EFEBDF}
+  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin:12px 0 0;padding:0;list-style:none}
+  .horas li{min-height:54px;background:#fff;border:1.5px solid var(--fio);border-radius:12px;padding:7px 2px;text-align:center;font-size:16.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .horas small{display:block;font-size:12.5px;font-weight:600;color:var(--cinza);margin-top:2px}
+  .meu .horas li{background:var(--aula);border-color:var(--aula);color:#fff}.meu .horas small{color:#fff}
+  .obs{margin:10px 2px 0;font-size:14px;line-height:1.45;color:var(--cinza)}
+  .sem{font:600 20px/1.3 var(--serif);color:var(--mata);margin:34px 4px 10px}
+  .grade{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-variant-numeric:tabular-nums}
+  .grade th{color:var(--cinza);font-size:13px;font-weight:600;padding:4px 0}
+  .grade thead th::first-letter{text-transform:uppercase}
+  .grade .h{width:46px;text-align:left}
+  .grade td{height:40px;padding:0;border-radius:9px;background:var(--linho)}
+  .grade td.tem{background:none}
+  .grade button{width:100%;min-height:40px;height:100%;border-radius:9px;background:var(--aula);color:#fff;font-size:13px;font-weight:700}
+  .grade button+button{margin-top:3px}
   .tentar{width:100%;padding:14px;border-radius:12px;background:var(--mata);color:#fff;font-weight:700}
   .vazio{text-align:center;color:var(--cinza);padding:40px 10px}
-  .rod{text-align:center;color:var(--cinza);font-size:14px;margin:24px 0 0}
-  #lista>h2:first-child{margin-top:0}
-  .profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
-  .prof{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid var(--fio);border-radius:14px;padding:18px 10px 14px;color:var(--tinta);text-decoration:none}
-  .prof:hover{border-color:var(--ouro)}
-  .prof .foto{width:72px;height:72px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ouro);margin-bottom:12px}
-  .prof b{line-height:1.25}.prof span{font-size:13.5px;line-height:1.35;color:var(--cinza);margin-top:3px}
-  .prof .qt{margin-top:auto;padding-top:8px;color:var(--mare);font-weight:700}
-  .dias{display:flex;gap:6px;position:sticky;top:0;background:var(--cal);padding:8px 0;z-index:3}
-  .dias button{flex:1;background:#fff;border:1px solid var(--fio);border-radius:12px;padding:7px 2px;font-size:13px;color:var(--cinza)}
-  .dias b{display:block;font:600 20px/1.1 var(--serif);color:var(--mata)}
-  .dias button[aria-pressed=true]{background:var(--mata);border-color:var(--mata);color:#CFE0DA}.dias button[aria-pressed=true] b{color:#F3D9A4}
-  .faixa{display:flex;gap:12px;background:#fff;border:1px solid var(--fio);border-radius:14px;padding:4px 14px;margin-top:8px}
-  .faixa>.hora{padding-top:13px}
-  .faixa>div:last-child{flex:1;min-width:0}
-  .item{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0}.item+.item{border-top:1px solid var(--linho)}
-  .item b{display:block;line-height:1.3}.item a{display:inline-block;color:var(--mare);font-size:14px;padding:3px 0}
-  .item .qt{flex:none;font-size:14px;color:var(--cinza);font-variant-numeric:tabular-nums}.item .qt b{display:inline;color:var(--mata)}
+  .rod{text-align:center;color:var(--cinza);font-size:14px;margin:30px 0 0}
 </style>
 </head>
 <body>
 <header><div class="w">
-  <div class="topo"><img src="logo-header.png" alt="Mar'D Paraty"><button id="voltar" hidden>Todos os professores</button></div>
-  <div class="id"><div class="foto" id="foto" hidden></div><div><h1 id="nome">Professores da Arena</h1><p id="sub">Toque no seu nome para ver as suas aulas</p></div></div>
+  <div class="topo"><img src="logo-header.png" alt="Mar'D Paraty"><span>Professores</span></div>
+  <div class="dias" id="dias"></div>
 </div></header>
-<main class="w">
-  <div id="lista"></div>
-</main>
-<script src="config.js?v=2"></script>
+<nav class="gente w" id="gente" aria-label="Professores"></nav>
+<main class="w" id="lista"></main>
+<script src="config.js?v=3"></script>
 <script>
 (() => {
   const CFG = window.MARD_CONFIG, $ = s => document.querySelector(s);
@@ -91,6 +88,8 @@
   const diaLongo = x => { const k = fmt(x, { weekday: "long", day: "2-digit", month: "long" }); return k[0].toUpperCase() + k.slice(1); };
   const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
   let dados = null, versao = "", diaSel = "";
+  // foto de cada atividade (as mesmas do app dos clientes)
+  const FOTOS = [["escuna", "escuna"], ["wake", "wakeboard"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "alongamento"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "beach-tennis"], ["futevolei", "quadra"], ["volei", "volei"], ["campeonato", "volei"], ["funcional", "funcional"], ["academia", "funcional"]];
 
   function perfil(nome) {
     const n = norm(nome), P = CFG.PROFESSORES || [];
@@ -120,88 +119,78 @@
   }
   const rodape = t => { const x = $("#rod"); if (x) x.textContent = t; };
 
+  const nomeDe = n => { const p = perfil(n); return p ? p.nome : n; };
+  const curto = n => /^[A-Z]{3}\b/.test(n) ? n : nomeDe(n).split(" ")[0];
+  const fimDe = a => new Date(a.inicio).getTime() + a.duracao_min * 6e4;
+
   function mostrar() {
     if (!dados) return;
-    const L = $("#lista"), nome = unicos(dados.aulas.map(a => a.instrutor)).find(n => slug(n) === location.hash.slice(1));
-    L.replaceChildren(); $("#voltar").hidden = $("#foto").hidden = !nome;
-    if (nome) pagina(L, nome); else inicio(L);
+    const A = dados.aulas, L = $("#lista"), nome = unicos(A.map(a => a.instrutor)).find(n => slug(n) === location.hash.slice(1)) || "";
+    const M = nome ? A.filter(a => a.instrutor === nome) : A, agora = new Date(dados.agora).getTime(), prox = M.find(a => fimDe(a) > agora);
+    document.title = `${nome ? nomeDe(nome) : "Professores da Arena"} · Mar'D Paraty`;
+    L.replaceChildren(); gente(A, nome);
+    if (!A.length) return L.append(el("div", "vazio", "Nenhuma aula programada."));
+    if (!M.some(a => chave(a.inicio) === diaSel)) diaSel = chave((prox || M[0]).inicio);
+    dias(A, M);
+
+    const q = el("div", "quem"); q.append(el("h1", "", nome ? nomeDe(nome) : "Programação de todos"));
+    if (nome) {
+      const x = el("p"); q.append(x);
+      if (prox) x.append(el("b", "", new Date(prox.inicio).getTime() > agora ? "Próxima aula: " : "Agora: "), `${prox.atividade}, ${fmt(prox.inicio, { weekday: "long" })}, ${fmt(prox.inicio, { day: "2-digit", month: "2-digit" })}, às ${hora(prox.inicio)}`);
+      else x.textContent = "Suas aulas já terminaram.";
+    } else q.append(el("p", "", "Toque no seu nome para ver só as suas aulas."));
+    L.append(q);
+
+    const g = el("div", nome ? "cartoes meu" : "cartoes"), D = M.filter(a => chave(a.inicio) === diaSel);
+    unicos(D.map(a => a.atividade)).forEach(n => g.append(cartao(D.filter(a => a.atividade === n), nome)));
+    L.append(g);
+    if (nome) L.append(el("h2", "sem", "Minha semana"), grade(M));
     const f = el("p", "rod", `Atualizado às ${hora(dados.agora)}`); f.id = "rod"; L.append(f);
   }
 
-  // início: escolher o nome e ver a programação geral
-  function inicio(L) {
-    const A = dados.aulas;
-    document.title = "Mar'D Paraty · Professores da Arena";
-    $("#nome").textContent = "Professores da Arena"; $("#sub").textContent = "Toque no seu nome para ver as suas aulas";
-    if (!A.length) return L.append(el("div", "vazio", "Nenhuma aula programada."));
-    const g = el("div", "profs");
+  function gente(A, nome) {
+    const G = $("#gente"), x = G.scrollLeft; G.replaceChildren();
+    const item = (href, rosto, txt, on) => { const a = el("a"); a.href = href; a.append(rosto, txt); if (on) a.setAttribute("aria-current", "true"); G.append(a); return a; };
+    const marca = el("div", "rosto"), im = el("img"); im.src = "icon-192.png"; im.alt = ""; marca.append(im); item("#", marca, "Todos", !nome);
     unicos(A.map(a => a.instrutor)).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(n => {
-      const m = A.filter(a => a.instrutor === n), c = el("a", "prof"), p = perfil(n); c.href = "#" + slug(n);
-      c.append(porFoto(el("div", "foto"), n), el("b", "", p ? p.nome : n), el("span", "", juntar(unicos(m.map(a => a.atividade.replace(/^(Clínica|Passeio) de /, ""))))), el("span", "qt", plural(m.length, "aula", "aulas")));
-      g.append(c);
+      const a = item("#" + slug(n), porFoto(el("div", "rosto"), n), curto(n), n === nome); a.setAttribute("aria-label", nomeDe(n));
     });
-    const box = el("div"); L.append(el("h2", "", "Escolha o seu nome"), g, el("h2", "", "Programação de todos"), box); geral(box);
-  }
-  function geral(box) {
-    const A = dados.aulas, dias = [...new Map(A.map(a => [chave(a.inicio), a.inicio])).entries()], nav = el("div", "dias");
-    if (!dias.some(d => d[0] === diaSel)) diaSel = dias[0][0];
-    dias.forEach(([k, i]) => { const b = el("button", "", fmt(i, { weekday: "short" }).replace(".", "")); b.prepend(el("b", "", fmt(i, { day: "2-digit" })));
-      b.setAttribute("aria-pressed", k === diaSel); b.setAttribute("aria-label", diaLongo(i)); b.onclick = () => { diaSel = k; geral(box); box.querySelector("[aria-pressed=true]").focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); }; nav.append(b); });
-    box.replaceChildren(nav);
-    const D = A.filter(a => chave(a.inicio) === diaSel);
-    unicos(D.map(a => hora(a.inicio))).forEach(h => {
-      const f = el("div", "faixa"), c = el("div"); f.append(el("div", "hora", h), c);
-      D.filter(a => hora(a.inicio) === h).forEach(a => {
-        const i = el("div", "item"), t = el("div"), q = el("div", "qt"); t.append(el("b", "", a.atividade));
-        if (a.instrutor) { const p = perfil(a.instrutor), k = el("a", "", p ? p.nome : a.instrutor); k.href = "#" + slug(a.instrutor); t.append(k); }
-        q.append(el("b", "", a.inscritos), ` de ${a.vagas}`); q.title = "Inscritos e vagas"; i.append(t, q); c.append(i);
-      });
-      box.append(f);
-    });
+    G.scrollLeft = x; const on = G.querySelector("[aria-current]");
+    if (on.offsetLeft - G.offsetLeft < G.scrollLeft || on.offsetLeft - G.offsetLeft + 90 > G.scrollLeft + G.clientWidth) G.scrollLeft = on.offsetLeft - G.offsetLeft - G.clientWidth / 2 + 38;
   }
 
-  // página de um professor
-  function pagina(L, nome) {
-    const d = { ...dados, aulas: dados.aulas.filter(a => a.instrutor === nome) }, p = perfil(nome);
-    $("#nome").textContent = p ? p.nome : nome; $("#sub").textContent = p ? p.funcao : "Professor da Arena"; porFoto($("#foto"), nome);
-    document.title = `${p ? p.nome : nome} · Mar'D Paraty`;
-    L.append(briefing(d), el("h2", "", "Grade de horários"), grade(d.aulas));
-    let dia = "", cx;
-    d.aulas.forEach(a => {
-      if (chave(a.inicio) !== dia) { dia = chave(a.inicio); cx = el("div", "dia"); L.append(el("h2", "", diaLongo(a.inicio)), cx); }
-      const c = el("div", "aula"), h = el("div", "hora", hora(a.inicio)), t = el("div", "info"), n = el("div", "n"); c.id = "a-" + a.id; c.tabIndex = -1;
-      h.append(el("small", "", a.duracao_min + " min")); t.append(el("h3", "", a.atividade));
-      [a.local, a.observacao].filter(Boolean).forEach(x => t.append(el("p", "", x)));
-      (a.opcoes || []).forEach(o => t.append(el("p", "", `${o.nome}: ${o.inscritos} de ${o.vagas}`)));
-      n.append(el("b", "", a.inscritos), el("span", "", `de ${a.vagas} vagas`)); c.append(h, t, n); cx.append(c);
-    });
+  function dias(A, M) {
+    $("#dias").replaceChildren(...[...new Map(A.map(a => [chave(a.inicio), a.inicio])).entries()].map(([k, i]) => {
+      const b = el("button", "dia", fmt(i, { weekday: "short" }).replace(".", "")); b.append(el("b", "", fmt(i, { day: "2-digit" })));
+      b.setAttribute("aria-label", diaLongo(i)); b.setAttribute("aria-pressed", k === diaSel); b.disabled = !M.some(a => chave(a.inicio) === k);
+      b.onclick = () => irPara(k); return b;
+    }));
+  }
+  const irPara = k => { diaSel = k; mostrar(); scrollTo(0, 0); $("#dias [aria-pressed=true]").focus({ preventScroll: true }); };
+
+  // um cartão por atividade no dia: horário e "inscritos de vagas"
+  function cartao(as, nome) {
+    const c = el("section"), f = el("div", "foto"), t = el("div"), i = new Image(), n = norm(as[0].atividade), k = FOTOS.find(x => n.includes(x[0]));
+    i.alt = ""; i.loading = "lazy"; i.onerror = () => i.remove(); i.src = `fotos/${k ? k[1] : "pilates"}.webp`;
+    const dur = unicos(as.map(a => a.duracao_min)).sort((a, b) => a - b), min = `${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`;
+    const profs = unicos(as.map(a => a.instrutor)).map(curto);
+    t.append(el("h2", "", as[0].atividade), el("p", "", [min, !nome && (juntar(profs) || "Sem professor"), unicos(as.map(a => a.local)).join(", ")].filter(Boolean).join(" · ")));
+    f.append(i, t); c.append(f);
+    const h = el("ul", "horas"); as.forEach(a => { const b = el("li", "", hora(a.inicio)); (nome && (a.opcoes || []).length ? a.opcoes.map(o => `${o.nome} ${o.inscritos}/${o.vagas}`) : [`${a.inscritos} de ${a.vagas}`]).forEach(x => b.append(el("small", "", x))); b.title = "Inscritos e vagas"; h.append(b); }); c.append(h);
+    if (nome) unicos(as.map(a => a.observacao)).forEach(o => c.append(el("p", "obs", o)));
+    return c;
   }
 
-  // resumo montado só com os dados das aulas
-  function briefing(d) {
-    const A = d.aulas, agora = new Date(d.agora).getTime(), b = el("section", "brief"), dias = unicos(A.map(a => fmt(a.inicio, { day: "2-digit" })));
-    b.append(el("p", "", `${plural(A.length, "aula", "aulas")} de ${juntar(unicos(A.map(a => a.atividade)))}, ${dias.length > 1 ? "nos dias" : "no dia"} ${juntar(dias)} de dezembro. Local: ${juntar(unicos(A.map(a => a.local))) || "a definir"}.`));
-    const x = A.find(a => new Date(a.inicio).getTime() + a.duracao_min * 6e4 > agora);
-    if (x) { const q = el("p", "prox"); q.append(el("b", "", new Date(x.inicio).getTime() > agora ? "Próxima aula: " : "Agora: "), `${x.atividade}, ${diaLongo(x.inicio).toLowerCase()}, às ${hora(x.inicio)}. ${x.local ? x.local + ". " : ""}${plural(x.inscritos, "inscrito", "inscritos")}.`); b.append(q); }
-    return b;
-  }
-
-  // grade compacta: só os horários em que o professor tem aula
-  function grade(A) {
+  // a semana do professor: só os horários em que há aula, com o número de inscritos
+  function grade(M) {
     const T = el("table", "grade"), H = T.createTHead().insertRow(), B = T.createTBody();
-    const dias = [...new Map(A.map(a => [chave(a.inicio), a.inicio])).entries()], horas = unicos(A.map(a => hora(a.inicio))).sort();
-    const th = (cls, txt, escopo) => { const x = el("th", cls, txt); x.scope = escopo; return x; };
-    H.append(th("h", "", "col"));
-    dias.forEach(([, i]) => { const c = th("", fmt(i, { weekday: "short" }).replace(".", ""), "col"); c.prepend(el("b", "", fmt(i, { day: "2-digit" }))); H.append(c); });
-    horas.forEach(h => { const R = B.insertRow(); R.append(th("h", h, "row"));
-      dias.forEach(([k]) => { const c = R.insertCell();
-        A.filter(a => chave(a.inicio) === k && hora(a.inicio) === h).forEach(a => {
-          const b = el("button", "bl", a.atividade.replace(/(\S{4})(mento|ence)\b/g, "$1\u00AD$2")); b.setAttribute("aria-label", `${a.atividade}, ${diaLongo(a.inicio)}, ${h}`);
-          b.onclick = () => { const x = document.getElementById("a-" + a.id); document.querySelectorAll(".foco").forEach(e => e.classList.remove("foco")); x.classList.add("foco"); x.scrollIntoView({ block: "center" }); x.focus({ preventScroll: true }); };
-          c.append(b); }); }); });
+    const ds = [...new Map(M.map(a => [chave(a.inicio), a.inicio])).entries()], th = (cls, txt, e) => { const x = el("th", cls, txt); x.scope = e; return x; };
+    H.append(th("h", "", "col")); ds.forEach(([, i]) => H.append(th("", `${fmt(i, { weekday: "short" }).replace(".", "")} ${fmt(i, { day: "2-digit" })}`, "col")));
+    unicos(M.map(a => hora(a.inicio))).sort().forEach(h => { const R = B.insertRow(); R.append(th("h", h, "row"));
+      ds.forEach(([k]) => { const c = R.insertCell(); M.filter(a => chave(a.inicio) === k && hora(a.inicio) === h).forEach(a => {
+        const b = el("button", "", `${a.inscritos}/${a.vagas}`); b.setAttribute("aria-label", `${a.atividade}, ${diaLongo(a.inicio)}, ${h}, ${a.inscritos} de ${a.vagas}`); b.title = a.atividade; b.onclick = () => irPara(k); c.className = "tem"; c.append(b); }); }); });
     return T;
   }
-  $("#voltar").onclick = () => { location.hash = ""; };
   addEventListener("hashchange", () => { mostrar(); scrollTo(0, 0); });
   setInterval(() => { if (dados && !document.hidden) carregar(); }, 60000);
   $("#lista").append(el("div", "vazio", "Carregando aulas…"));
