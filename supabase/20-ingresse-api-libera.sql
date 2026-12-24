@@ -36,3 +36,48 @@ language sql stable security definer set search_path = public as $$
   select n.email, n.tipo, sum(n.q)::int, max(nullif(trim(n.nome), '')), bool_or(n.novo) from n join tipos_ingresso ti on ti.tipo = n.tipo
    where n.q > 0 and n.email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' group by 1, 2 $$;
 revoke all on function public.ingresse_alvo() from public, anon, authenticated;
+
+-- deixa ingressos igual ao cálculo. Linhas manuais não são tocadas; em caso de queda grande, não aplica.
+create or replace function public.ingresse_sincronizar() returns text
+language plpgsql security definer set search_path = public as $$
+declare v_ins int; v_upd int; v_del int; v_n int; v_base int;
+begin
+  perform pg_advisory_xact_lock(hashtext('ingresse_sincronizar'));
+  create temp table _alvo on commit drop as
+    select a.* from ingresse_alvo() a
+     where a.novo or not exists (select 1 from ingressos m where m.email = a.email and m.origem = 'manual');
+  select coalesce(sum(qtd), 0) into v_n from _alvo;
+  select coalesce(sum(qtd), 0), count(*) filter (where not exists (select 1 from _alvo a where a.email = i.email and a.tipo = i.tipo))
+    into v_base, v_del from ingressos i where origem = 'mailing';
+  if v_n < v_base * 0.9 or v_del > 25 then
+    drop table _alvo; return format('NÃO APLICADO, conferir: %s ingressos na Ingresse, %s na base, %s seriam removidos', v_n, v_base, v_del);
+  end if;
+  insert into habilitados (email, nome)
+    select a.email, max(a.nome) from _alvo a where not exists (select 1 from ingressos i where i.email = a.email and i.tipo = a.tipo) group by 1
+    on conflict (email) do update set ativo = true;
+  with x as (insert into ingressos (email, tipo, qtd, origem) select email, tipo, qtd, 'mailing' from _alvo on conflict (email, tipo) do nothing returning 1)
+    select count(*) into v_ins from x;
+  update ingressos i set qtd = a.qtd from _alvo a where i.email = a.email and i.tipo = a.tipo and i.origem = 'mailing' and i.qtd <> a.qtd;
+  get diagnostics v_upd = row_count;
+  delete from ingressos i where origem = 'mailing' and not exists (select 1 from _alvo a where a.email = i.email and a.tipo = i.tipo);
+  get diagnostics v_del = row_count;
+  if v_ins + v_upd + v_del > 0 then
+    insert into sync_log (linhas, incluidos, alterados, removidos) values (v_n, v_ins, v_upd, v_del);
+  end if;
+  drop table _alvo; return null;
+end $$;
+
+create or replace function public.ingresse_api_fim(p_erro text, p_total int) returns void language plpgsql security definer set search_path = public as $$
+declare v_erro text;
+begin
+  if p_erro is not null then update ingresse_api_estado set ultimo_erro = p_erro, erro_em = now() where id = 1; return; end if;
+  begin v_erro := ingresse_sincronizar(); exception when others then v_erro := 'liberar acesso: ' || left(sqlerrm, 200); end;
+  -- volta 15 minutos: um pedido pode aparecer no relatório com atraso
+  update ingresse_api_estado set ultimo_ok = now(), ultimo_erro = v_erro, erro_em = case when v_erro is null then erro_em else now() end, ultimo_total = p_total,
+    desde = (select to_char(max(ingresse_hora_local(atualizado_em)) - interval '15 minutes', 'YYYY-MM-DD"T"HH24:MI:SS') from ingresse_pedidos) where id = 1;
+end $$;
+revoke all on function public.ingresse_sincronizar() from public, anon, authenticated;
+
+-- a API passa a ser a única fonte: o aviso do webhook continua sendo guardado, mas não mexe mais em ingressos (evita contar em dobro)
+drop trigger if exists ingresse_ao_chegar on public.webhook_ingresse;
+select cron.unschedule(jobname) from cron.job where jobname = 'ingresse-pendentes';

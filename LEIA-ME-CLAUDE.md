@@ -41,7 +41,10 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - As fotos ficam em `fotos/` e vieram de mardparaty.com.br. O vínculo atividade → foto é a lista `FOTOS` em `index.html` e em `professor.html` (mude nos dois).
 - Tema de cada dia (`TEMAS`) e a frase de cada atividade (`EXPLICA`) ficam em `config.js`. Logo da Bodytech: `bodytech.png` (site oficial). Ao mudar `config.js`, suba o número em `config.js?v=` nas duas páginas.
 
-## Vendas da Ingresse ao vivo (`supabase/18`)
-- A Ingresse avisa cada venda na função `ingresse-webhook`, que grava em `webhook_ingresse`. Um gatilho no banco libera o acesso na hora; a cada 1 minuto o banco tenta de novo o que falhou (`ingresse-pendentes`, no pg_cron).
-- Só vale aviso com assinatura conferida (`INGRESSE_WEBHOOK_SECRET`). O que precisa de uma pessoa fica em `webhook_ingresse.erro` como `REVISAR: ...`.
-- O webhook não traz vendas anteriores a ele: para essas, use `importar_mailing` com a aba Mailing completa.
+## Vendas da Ingresse ao vivo (`supabase/19` e `20`)
+- A cada minuto o pg_cron (`ingresse-api`) chama a função `ingresse-sync`, que lê na API Partner Reports os pedidos novos ou alterados e grava em `ingresse_pedidos` (sem documento, telefone ou nascimento).
+- Em seguida `ingresse_sincronizar()` deixa `ingressos` igual ao resultado de `ingresse_alvo()`: compra vale para quem comprou, cortesia vale para quem recebeu, cancelado ou reembolsado sai. Linhas `origem = 'manual'` não são tocadas.
+- Trava: se o total cair mais de 10% ou mais de 25 linhas forem sair, nada é aplicado e o motivo fica em `ingresse_api_estado.ultimo_erro`. Mudanças ficam em `sync_log`.
+- Chaves nos Secrets `INGRESSE_CLIENT_ID` e `INGRESSE_CLIENT_SECRET` (nunca no código).
+- O webhook (`ingresse-webhook`, `supabase/18`) só guarda os avisos em `webhook_ingresse`; não mexe mais em `ingressos`. A regra de tipos fica em `ingresse_tipo` e `importar_mailing`: mude nos dois.
+
