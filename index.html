@@ -373,7 +373,7 @@
   const sobrepoe = (a, o) => { const i1 = new Date(a.inicio).getTime(), f1 = i1 + a.duracao_min * 60000, i2 = new Date(o.inicio).getTime(); return i2 < f1 && i1 < i2 + o.duracao_min * 60000; };
 
   let tt;
-  function toast(t, tipo) { const x = $("#toast"); x.textContent = t; x.className = "toast show " + (tipo || ""); clearTimeout(tt); tt = setTimeout(() => x.className = "toast", 3800); }
+  function toast(t, tipo, ms) { const x = $("#toast"); x.textContent = t; x.className = "toast show " + (tipo || ""); clearTimeout(tt); tt = setTimeout(() => x.className = "toast", ms || 3800); }
   function modal(titulo, linhas, botoes, extra) {
     const f = $("#folha"); f.replaceChildren();
     f.appendChild(el("h4", "serif", titulo));
@@ -712,7 +712,7 @@
     tx.appendChild(el("b", null, "Grupo geral de avisos"));
     tx.appendChild(el("small", null, "Horários, mudanças e recados da equipe chegam por lá."));
     box.appendChild(ic); box.appendChild(tx);
-    modal("Falta só um passo", ["Para confirmar a sua reserva, entre em nosso grupo geral de avisos."], [["Voltar", "btn-sec"], ["Entrar no grupo e confirmar", "btn-verde", async () => {
+    modal("Falta só um passo", ["Para confirmar a sua reserva, entre em nosso grupo geral de avisos."], [["Voltar", "btn-sec", () => toast("Reserva cancelada.", "erro", 3000)], ["Entrar no grupo e confirmar", "btn-verde", async () => {
       window.open(LINK_GRUPO, "_blank", "noopener"); grupoOk = true;
       try { localStorage.setItem(chaveGrupo(), "1"); } catch (e) {}
       await continuar();
