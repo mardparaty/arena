@@ -113,7 +113,8 @@
   .slot-hora{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--mata);padding-top:12px;position:relative;letter-spacing:-.01em}
   .slot-hora::after{content:"";position:absolute;left:24px;top:46px;bottom:-14px;width:1px;background:var(--fio)}
   .slot-aulas{min-width:0}
-  .hora-grupo{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--mata);margin:22px 2px 10px;text-transform:capitalize}
+  .hora-grupo{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--mata);margin:22px 2px 10px}
+  .hora-grupo::first-letter{text-transform:uppercase}
   .aula{background:#fff;border-radius:16px;padding:14px 14px 14px 16px;margin-bottom:10px;border:1px solid var(--fio);position:relative;overflow:hidden}
   .aula::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--cat,var(--mare))}
   .aula .linha1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -193,46 +194,54 @@
   .termo-ok input{width:22px;height:22px;flex:none;margin-top:0;accent-color:var(--mata)}
 
   /* ---------- VISUAL SIMPLES ---------- */
-  header{padding-top:calc(10px + env(safe-area-inset-top))}
-  .ola{font-size:20px;margin:8px 0 14px}
-  .dias{gap:2px;margin-top:12px}
-  .dia{flex:1 0 56px;padding:4px 8px 9px}
-  .dia b{font-size:23px}
-  .dia.sem{opacity:.38}
+  header{padding-top:calc(12px + env(safe-area-inset-top))}
+  .ola{font-size:22px;margin:12px 0 0;padding-bottom:16px}
+  nav.abas button{white-space:nowrap;padding:11px 6px}
+  .dias{gap:8px;margin:14px -18px 0;padding:0 18px 16px}
+  .dia{flex:1 0 58px;padding:9px 4px 8px;border-radius:14px;background:rgba(255,255,255,.08);color:#DCE9E4;min-width:0}
+  .dia small{font-size:13px}
+  .dia b{font-size:25px;color:#fff;opacity:1}
+  .dia.on{background:var(--cal);color:var(--mata)}.dia.on b{color:var(--mata)}
   .dia.on::after{display:none}
-  .dia.on{background:rgba(255,255,255,.1);border-radius:12px}
-  .abas-atv{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:8px -18px 0;padding:0 18px;border-top:1px solid rgba(255,255,255,.14)}
+  .dia.sem{opacity:.35}
+  .dia .pt{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--ouro)}
+  .abas-atv{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 16px 2px;scroll-padding:0 16px}
   .abas-atv::-webkit-scrollbar{display:none}
-  .abas-atv button{flex:0 0 auto;background:none;color:#CFE0DA;font-size:15px;font-weight:600;padding:12px 0 11px;border-bottom:3px solid transparent}
-  .abas-atv button.on{color:#fff;border-color:var(--ouro)}
-  .saldo{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 16px 0;font-size:14px;color:var(--cinza)}
+  .abas-atv button{flex:0 0 auto;background:none;color:var(--cinza);font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px}
+  .abas-atv button.on{background:var(--linho);color:var(--mata)}
+  .saldo{display:flex;flex-wrap:wrap;gap:2px 16px;margin:12px 20px 0;font-size:14px;color:var(--cinza)}
   .saldo b{color:var(--tinta)}
-  main{padding-top:4px}
-  .hora-grupo{margin:22px 0 0;font-size:18px}
-  .lin{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--fio)}
-  .lin .h{flex:none;width:58px;font-family:var(--serif);font-size:18px;font-weight:600;color:var(--mata)}
+  main{padding:0 16px}
+  .atv{padding:20px 4px;border-bottom:1px solid var(--fio)}
+  .atv:last-child{border-bottom:0}
+  .atv-top{display:flex;gap:14px;align-items:center}
+  .ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--linho);color:var(--mata);display:grid;place-items:center}
+  .ico svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .atv h3{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.005em}
+  .atv p{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--cinza)}
+  .atv .tem{color:var(--ok);font-weight:700}
+  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:14px}
+  .horas button{min-height:48px;background:#fff;border:1.5px solid var(--fio);border-radius:12px;padding:7px 2px;font-size:16.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .horas button:active{border-color:var(--mata)}
+  .horas small{display:block;font-size:12px;font-weight:600;color:var(--ouro2)}
+  .horas .meu{background:var(--mata);border-color:var(--mata);color:#fff}.horas .meu small{color:#F3D9A4}
+  .horas .off{background:none;border-color:transparent;color:#8A928F;font-weight:600}.horas .off small{color:#737B78;font-weight:500}
+  .lug i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mare)}.lug i.x{background:var(--mare)}
+  .hora-grupo{margin:24px 0 0;font-size:19px}
+  .lin{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--fio)}
+  .lin .h{flex:none;width:58px;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--mata)}
   .lin .i{flex:1;min-width:0}
-  .lin h3{margin:0;font-size:16.5px;line-height:1.25}
-  .lin p{margin:2px 0 0;font-size:13.5px;line-height:1.4;color:var(--cinza)}
+  .lin h3{margin:0;font-size:17px;line-height:1.25}
+  .lin p{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--cinza)}
   .lin .meu{color:var(--ok);font-weight:700}
-  .bt{flex:none;min-width:98px;padding:11px 12px;border-radius:12px;background:var(--mata);color:#fff;font-size:14.5px;font-weight:700}
+  .bt{flex:none;min-width:98px;min-height:46px;padding:11px 14px;border-radius:12px;background:var(--mata);color:#fff;font-size:15px;font-weight:700}
   .bt.leve{background:#fff;color:var(--mata);box-shadow:inset 0 0 0 1.5px var(--fio)}
   .bt.off{background:var(--linho);color:var(--cinza)}
-  .paga{background:#fff;border:1px solid var(--fio);border-radius:16px;padding:16px;margin-top:16px}
-  .paga h3{margin:0;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--mata)}
-  .paga p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--cinza)}
-  .paga .tem{color:var(--ok);font-weight:700}
-  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:14px}
-  .horas button{background:var(--cal);border:1.5px solid var(--fio);border-radius:12px;padding:9px 4px;font-size:16px;font-weight:700;line-height:1.2}
-  .horas small{display:block;font-size:12.5px;font-weight:500;color:var(--cinza)}
-  .horas .meu{background:var(--mata);border-color:var(--mata);color:#fff}.horas .meu small{color:#CFE0DA}
-  .horas .off{opacity:.5}
-  .paga>.bt{width:100%;margin-top:12px}
-  .sep{margin:30px 0 0;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--mata)}
+  .atv>.bt{width:100%;margin-top:12px}
   .rodape-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:12px}
   .rodape-links button{background:none;color:var(--mare);text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:6px 0}
 
-  @media(min-width:700px){.saldo{max-width:688px;margin-left:auto;margin-right:auto}main,.filtros,#avisoBox{max-width:720px;margin-left:auto;margin-right:auto}header .wrap{max-width:720px;margin:0 auto}.carteira,.aviso{margin-left:16px;margin-right:16px}}
+  @media(min-width:700px){.saldo{max-width:688px;margin-left:auto;margin-right:auto}main,.abas-atv,#avisoBox{max-width:720px;margin-left:auto;margin-right:auto}header .wrap{max-width:720px;margin:0 auto}.carteira,.aviso{margin-left:16px;margin-right:16px}}
 </style>
 </head>
 <body>
@@ -266,9 +275,9 @@
       </div>
       <div class="ola" id="ola"></div>
       <div class="dias" id="dias"></div>
-      <div class="abas-atv" id="filtros"></div>
     </div>
   </header>
+  <div class="abas-atv" id="filtros"></div>
   <div id="avisoBox"></div>
   <main id="lista"><div class="carregando">Carregando agenda…</div></main>
   <div class="regras" id="regras"></div>
@@ -425,6 +434,7 @@
 
   // ---------- RENDER ----------
   const PAGAS = [["Escuna", "Escuna"], ["Wakeboard", "Wakeboard"], ["Caiaque e Stand Up", "Caiaque e Stand Up"]]; // [tipo de ingresso, nome na barra]
+  const ORDEM = ["Wellness", "Treinos", "Clínicas", "Mini campeonato", "Esporte", "Experiências"];
   const daAba = (a, t) => t === "Tudo" || (a.tipo_exigido ? a.tipo_exigido === t : a.categoria === t);
 
   function render() {
@@ -434,7 +444,7 @@
     const q = $("#qtdMinhas"); q.textContent = minhas.length; q.style.display = minhas.length ? "inline" : "none";
 
     const pagas = PAGAS.filter(([t]) => aulas.some(a => a.tipo_exigido === t));
-    const abas = [["Tudo", "Tudo"], ...[...new Set(aulas.filter(a => !a.tipo_exigido).map(a => a.categoria))].map(c => [c, c]), ...pagas];
+    const abas = [["Tudo", "Tudo"], ...[...new Set(aulas.filter(a => !a.tipo_exigido).map(a => a.categoria))].sort((x, y) => ORDEM.indexOf(x) - ORDEM.indexOf(y)).map(c => [c, c]), ...pagas];
     if (!abas.some(x => x[0] === catSel)) catSel = "Tudo";
     const dias = [...new Map(aulas.map(a => [chaveDia(a.inicio), a.inicio])).entries()];
     const tem = k => aulas.some(a => chaveDia(a.inicio) === k && daAba(a, catSel));
@@ -443,6 +453,7 @@
     const dv = $("#dias"), rolD = dv.scrollLeft; dv.replaceChildren(); dv.style.display = agenda ? "flex" : "none";
     dias.forEach(([k, iso]) => { const b = el("button", "dia" + (k === diaSel ? " on" : "") + (tem(k) ? "" : " sem")); b.disabled = !tem(k); b.setAttribute("aria-pressed", k === diaSel);
       b.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", ""))); b.appendChild(el("b", null, fmt(iso, { day: "2-digit" })));
+      if (minhas.some(a => chaveDia(a.inicio) === k)) { b.appendChild(el("i", "pt")); b.setAttribute("aria-label", fmt(iso, { weekday: "long", day: "2-digit" }) + ", com reserva"); }
       b.onclick = () => { diaSel = k; render(); window.scrollTo({ top: 0 }); }; dv.appendChild(b); });
     dv.scrollLeft = rolD;
     const fv = $("#filtros"), rolF = fv.scrollLeft; fv.replaceChildren(); fv.style.display = agenda ? "flex" : "none";
@@ -458,10 +469,9 @@
     if (agenda) {
       const doDia = aulas.filter(a => chaveDia(a.inicio) === diaSel && daAba(a, catSel));
       if (!doDia.length) lista.appendChild(el("div", "vazio", "Nenhuma atividade disponível para o seu ingresso."));
-      doDia.filter(a => !a.tipo_exigido).forEach(a => lista.appendChild(linha(a, hora(a.inicio))));
-      const ps = pagas.filter(([t]) => doDia.some(a => a.tipo_exigido === t));
-      if (ps.length && !paga) lista.appendChild(el("div", "sep", "Com ingresso próprio"));
-      ps.forEach(([t]) => lista.appendChild(cartaoPago(t, doDia.filter(a => a.tipo_exigido === t))));
+      const grupos = new Map(); doDia.forEach(a => { const k = a.tipo_exigido || a.atividade; grupos.has(k) ? grupos.get(k).push(a) : grupos.set(k, [a]); });
+      const pos = as => { const i = PAGAS.findIndex(p => p[0] === as[0].tipo_exigido); return i < 0 ? ORDEM.indexOf(as[0].categoria) : 50 + i; };
+      [...grupos.values()].sort((x, y) => pos(x) - pos(y)).forEach(as => lista.appendChild(cartaoAtv(as)));
     } else {
       if (!minhas.length) lista.appendChild(el("div", "vazio", "Nenhuma reserva ainda. Veja a Agenda e escolha suas aulas."));
       let g = null;
@@ -490,9 +500,10 @@
   const semSaldo = (a, pid) => !a.tipo_exigido && !a.inscritos.includes(pid) && saldo(pid, chaveDia(a.inicio)) === 0;
   function saldoDoDia() {
     const max = MAXDIA(); if (!max || !dados.aulas.some(a => !a.tipo_exigido && chaveDia(a.inicio) === diaSel)) return null;
-    const w = el("div", "saldo"), um = dados.pessoas.length === 1;
-    dados.pessoas.forEach(p => { const s = el("span"), n = saldo(p.id, diaSel);
-      s.appendChild(document.createTextNode(um ? "" : p.nome + ": ")); s.appendChild(el("b", null, `${n} de ${max}`)); s.appendChild(document.createTextNode(um ? " aulas livres neste dia" : " livres")); w.appendChild(s); });
+    const w = el("div", "saldo"), livres = dados.pessoas.map(p => saldo(p.id, diaSel));
+    if (livres.every(n => n === max)) { w.textContent = `Até ${max} aulas por pessoa neste dia`; return w; }
+    dados.pessoas.forEach((p, i) => { const s = el("span");
+      s.appendChild(document.createTextNode(dados.pessoas.length === 1 ? "" : p.nome + ": ")); s.appendChild(el("b", null, `${livres[i]} de ${max}`)); s.appendChild(document.createTextNode(dados.pessoas.length === 1 ? " aulas livres neste dia" : " livres")); w.appendChild(s); });
     return w;
   }
 
@@ -522,8 +533,12 @@
     const vales = (dados.exclusivos || []).filter(x => a.tipo_exigido && valeNa(x.tipo, a));
     if (vales.length && vales.every(x => x.usados >= x.qtd)) return nada("Usado", "Ingresso em uso", "Seu ingresso já está em outro horário. Para trocar, cancele a outra reserva primeiro.");
     if (!podem.length && dados.pessoas.some(p => semSaldo(a, p.id))) return nada("Limite", "Limite do dia", `Cada pessoa pode fazer até ${max} aulas por dia. Cancele uma reserva deste dia para liberar.`);
-    if (!podem.length) return nada("Indisponível", "Você já tem aula nesse horário", "Para trocar, cancele a outra reserva primeiro.");
-    return { livres, txt: "Reservar", cls: "", fn: () => varios ? escolher(a, st) : modal("Confirmar reserva", [a.atividade, quando, a.local || ""].filter(Boolean), [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => salvar(a, [dados.eu.id])]]) };
+    if (!podem.length) return nada("Conflito", "Você já tem aula nesse horário", "Para trocar, cancele a outra reserva primeiro.");
+    return { livres, txt: "Reservar", cls: "", fn: () => varios ? escolher(a, st) : modal(a.atividade, detalhes(a), [["Voltar", "btn-sec"], ["Reservar", "btn-verde", () => salvar(a, [dados.eu.id])]]) };
+  }
+  function detalhes(a) {
+    const pf = acharProf(a.instrutor), d = fmt(a.inicio, { weekday: "long", day: "2-digit", month: "long" });
+    return [`${d[0].toUpperCase() + d.slice(1)}, das ${hora(a.inicio)} às ${hora(fim(a))}`, [a.local, (pf ? pf.nome : a.instrutor) && `com ${pf ? pf.nome : a.instrutor}`].filter(Boolean).join(" · "), a.observacao].filter(Boolean);
   }
   const nomeOpc = (a, id) => nomeDe(id) + (a.minhas_opcoes && a.minhas_opcoes[id] ? ` (${a.minhas_opcoes[id]})` : "");
   function textoMeu(a) {
@@ -542,20 +557,43 @@
     c.appendChild(el("div", "h", h)); c.appendChild(i); c.appendChild(b); return c;
   }
 
-  // atividade com ingresso próprio: um cartão por dia, com os horários em botões
-  function cartaoPago(tipo, as) {
-    const p = infoPaga(tipo), a0 = as[0], c = el("section", "paga"), vales = (dados.exclusivos || []).filter(x => valeNa(x.tipo, a0));
-    const livre = vales.reduce((n, x) => n + Math.max(0, x.qtd - x.usados), 0);
-    c.appendChild(el("h3", null, p.nome));
-    c.appendChild(el("p", null, [p.preco && `${p.preco} por pessoa`, a0.local, !a0.observacao && p.duracao].filter(Boolean).join(" · ")));
-    if (a0.observacao) c.appendChild(el("p", null, a0.observacao));
-    if (vales.length) c.appendChild(el("p", "tem", livre ? `Você tem ${plural(livre, "ingresso", "ingressos")} para usar` : "Ingresso já reservado"));
+  // ícones próprios, em traço, no mesmo peso
+  const ICO = {
+    yoga: '<circle cx="12" cy="4.6" r="2"/><path d="M12 8.6v5.2M12 9.2c-2.6.6-4.4 2.6-5.6 5.4M12 9.2c2.6.6 4.4 2.6 5.6 5.4M12 13.8c-3 .3-6.4 1.7-8 4.2 2.600.9 5.400.9 8-.7 2.600 1.600 5.400 1.600 8 .7-1.600-2.500-5-3.900-8-4.200"/>',
+    pilates: '<circle cx="5" cy="13.500" r="1.900"/><path d="M8 15.600c2.200 1.700 4.700 1.700 6.500.200L21 7.500M9.200 13.600l5.600-2.400M3 20h18"/>',
+    along: '<circle cx="7" cy="5" r="2"/><path d="M7.500 9c2.800.400 5.300 1.700 7 4.200M7.500 9L6 15.500l-2 4.500M6 15.500l5 1.500 8.500 3M14.500 13.200l4.500 3.300"/>',
+    bike: '<circle cx="5.800" cy="16" r="3.800"/><circle cx="18.200" cy="16" r="3.800"/><path d="M5.800 16l3.700-7h6l2.700 7M9.500 9l3.200 7h-6.900M12.700 16l2.800-7-.900-3h2.600M8 6.500h3"/>',
+    corrida: '<circle cx="14.500" cy="4.400" r="2"/><path d="M12.800 8.200l-3 5 4 2.600-1 5.200M9.800 13.200L8 17l-4.500.500M12.800 8.200L8.500 8.600 6 11.500M12.800 8.200l3 3.300 3.700-.500"/>',
+    halter: '<path d="M8.500 12h7M6 7.500v9M8.500 6v12M15.500 6v12M18 7.500v9M3.500 10v4M20.500 10v4"/>',
+    raquete: '<ellipse cx="9.800" cy="9" rx="5.800" ry="6.300" transform="rotate(-35 9.800 9)"/><path d="M13.500 14.200l5 6.300M7.500 7.500h.010M11 6.500h.010M9 11h.010M12.300 10h.010"/><circle cx="19" cy="6" r="1.700"/>',
+    bola: '<circle cx="12" cy="12" r="8.500"/><path d="M12 12c-.300-3.500 1.200-6.500 4-7.800M12 12c3.200 1.500 6.500 1.200 8.400-.700M12 12c-2.900 2-4.200 5-3.500 7.800M12 12C8.800 10.500 5.500 11 3.600 13M8 4.500c-.200 3 1 6 4 7.500M17 18.900c.200-3-1.800-5.700-5-6.900"/>',
+    barco: '<path d="M3 16h18l-2.600 4.300H5.600zM12 16V3.500M12 4.500c3.600 2 5.600 5 6 8.700h-6M10 7c-2.200 1.700-3.600 3.700-4 6.200h4"/>',
+    wake: '<circle cx="13" cy="4.500" r="2"/><path d="M12.500 8.300l-2.500 4.500 3.800 2.200-1.300 3M12.500 8.300l4 1.700 4.500-2.500M5.500 15.500l12.500 5M2.500 21c1.300-.900 2.600-.900 3.900 0"/>',
+    caiaque: '<path d="M2.500 15.500c5.500 3.300 13.500 3.300 19 0-5.500-1.700-13.500-1.700-19 0zM7 5l10 7.500M5.500 6.300L7.800 3.300M16.200 14l2.300-3M2.500 20.500c1.600-1 3.200-1 4.800 0s3.200 1 4.700 0 3.200-1 4.700 0 3.200 1 4.800 0"/>',
+    geral: '<path d="M12 3.500l2.500 5.300 5.800.700-4.300 4 1.200 5.700L12 16.300l-5.200 2.900L8 13.500l-4.300-4 5.800-.700z"/>' };
+  function icone(a) {
+    const t = semAcento(a.tipo_exigido || a.atividade), k = [["escuna", "barco"], ["wake", "wake"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "along"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "raquete"], ["volei", "bola"], ["funcional", "halter"], ["academia", "halter"]].find(x => t.includes(x[0]));
+    const d = el("div", "ico"); d.setAttribute("aria-hidden", "true"); d.innerHTML = `<svg viewBox="0 0 24 24">${ICO[k ? k[1] : "geral"]}</svg>`; return d;
+  }
+
+  // um cartão por atividade no dia, com os horários em botões
+  function cartaoAtv(as) {
+    const a0 = as[0], pago = a0.tipo_exigido, p = pago ? infoPaga(pago) : null, c = el("section", "atv"), top = el("div", "atv-top"), tx = el("div");
+    const so = l => [...new Set(l.filter(Boolean))], nomes = so(as.map(a => { const f = acharProf(a.instrutor); return primeiro(f ? f.nome : a.instrutor) === "MCP" ? a.instrutor : primeiro(f ? f.nome : a.instrutor); }));
+    const dur = so(as.map(a => a.duracao_min)).sort((x, y) => x - y), locais = so(as.map(a => a.local));
+    tx.appendChild(el("h3", null, p ? p.nome : a0.atividade));
+    tx.appendChild(el("p", null, p ? [p.preco || p.duracao, locais.join(", ")].filter(Boolean).join(" · ") : [`${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`, nomes.join(" e "), locais.join(", ")].filter(Boolean).join(" · ")));
+    const vales = pago ? (dados.exclusivos || []).filter(x => valeNa(x.tipo, a0)) : [], livre = vales.reduce((n, x) => n + Math.max(0, x.qtd - x.usados), 0);
+    if (pago === "Wakeboard") tx.appendChild(el("p", null, `${dur[0]} min · até ${a0.vagas} pessoas no barco`));
+    if (vales.length) tx.appendChild(el("p", "tem", livre ? `Você tem ${plural(livre, "ingresso", "ingressos")} para usar` : "Seu ingresso já está reservado"));
+    top.appendChild(icone(a0)); top.appendChild(tx); c.appendChild(top);
     const g = el("div", "horas"); let compra = null;
-    as.forEach(a => { const x = acao(a), b = el("button", x.minha ? "meu" : x.cls === "off" ? "off" : "", hora(a.inicio));
-      b.appendChild(el("small", null, x.minha ? "Reservado" : x.cls === "off" ? x.txt : plural(x.livres, "vaga", "vagas"))); b.setAttribute("aria-label", `${p.nome}, ${hora(a.inicio)}, ${x.txt}`);
-      b.onclick = x.fn; g.appendChild(b); if (x.comprar && !compra) compra = a; });
+    const jaTem = pago && !livre && as.some(a => acao(a).minha);
+    as.forEach(a => { const x = acao(a); if (jaTem && !x.minha) return; const off = x.cls === "off" && !x.minha, b = el("button", x.minha ? "meu" : off ? "off" : "", hora(a.inicio));
+      if (x.minha) b.appendChild(el("small", null, "Reservado")); else if (off) b.appendChild(el("small", null, x.txt)); else if (a.vagas <= 6 || x.livres <= 5) b.appendChild(el("small", null, plural(x.livres, "vaga", "vagas")));
+      b.setAttribute("aria-label", `${a.atividade}, ${hora(a.inicio)}, ${x.minha ? "reservado" : x.txt}, ${plural(x.livres, "vaga livre", "vagas livres")}`); b.onclick = x.fn; g.appendChild(b); if (x.comprar && !compra) compra = a; });
     c.appendChild(g);
-    if (compra) { const b = el("button", "bt", `Comprar ingresso para ${diaMes(a0.inicio)}`); b.onclick = () => comprarIngresso(compra); c.appendChild(b); }
+    if (compra) { const b = el("button", "bt leve", `Comprar ingresso para ${diaMes(a0.inicio)}`); b.onclick = () => comprarIngresso(compra); c.appendChild(b); }
     return c;
   }
 
@@ -575,9 +613,9 @@
       else if (ja && !st.podeCancelar) t.appendChild(el("small", null, "Prazo de cancelamento encerrado"));
       lb.appendChild(cb); lb.appendChild(t); box.appendChild(lb);
     });
-    const linhas = [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`, "Marque um ingresso para cada pessoa que vai nesta aula:"];
+    const linhas = [...detalhes(a), "Quem vai?"];
     if (a.inscritos.length && st.podeCancelar) box.appendChild(linkCancelar(a));
-    modal(a.inscritos.length ? "Alterar reserva" : "Reservar", linhas, [["Voltar", "btn-sec"], ["Salvar", "btn-verde", () => salvar(a, [...marcados])]], box);
+    modal(a.atividade, linhas, [["Voltar", "btn-sec"], [a.inscritos.length ? "Salvar" : "Reservar", "btn-verde", () => { if (!marcados.size && !a.inscritos.length) { toast("Marque quem vai.", "erro"); return false; } return salvar(a, [...marcados]); }]], box);
   }
 
   // aula com opções (ex.: Stand Up ou Caiaque): cada pessoa escolhe a sua
@@ -615,10 +653,9 @@
       row.appendChild(chips); box.appendChild(row);
     });
     desenhar();
-    const linhas = [`${a.atividade} · ${fmt(a.inicio, { weekday: "long", day: "2-digit", month: "2-digit" })}, ${hora(a.inicio)}–${hora(fim(a))}`,
-      unico ? `Escolha a sua opção (${a.opcoes.map(o => o.nome).join(" ou ")}):` : "Escolha a opção de cada pessoa que vai (1 ingresso por pessoa):"];
+    const linhas = [...detalhes(a), unico ? `Escolha ${a.opcoes.map(o => o.nome).join(" ou ")}:` : "Quem vai, e em qual opção?"];
     if (a.inscritos.length && st.podeCancelar) box.appendChild(linkCancelar(a));
-    modal(a.inscritos.length ? "Alterar reserva" : "Reservar", linhas, [["Voltar", "btn-sec"], ["Salvar", "btn-verde", () => {
+    modal(a.atividade, linhas, [["Voltar", "btn-sec"], [a.inscritos.length ? "Salvar" : "Reservar", "btn-verde", () => {
       if (!esc.size && !a.inscritos.length) { toast("Escolha uma opção para reservar.", "erro"); return false; }
       return salvar(a, [...esc.keys()], [...esc.entries()].map(([cadastro, opcao]) => ({ cadastro, opcao })));
     }]], box);
