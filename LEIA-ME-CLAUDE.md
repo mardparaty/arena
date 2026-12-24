@@ -49,3 +49,9 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - Chaves nos Secrets `INGRESSE_CLIENT_ID` e `INGRESSE_CLIENT_SECRET` (nunca no código).
 - O webhook (`ingresse-webhook`) guarda o aviso em `webhook_ingresse` e, se a assinatura for válida, dispara a leitura da API na hora (`supabase/21`); não mexe direto em `ingressos`. A cada hora todos os pedidos são relidos. A regra de tipos fica em `ingresse_tipo` e `importar_mailing`: mude nos dois.
 
+
+## Agendamento (24/12, noite)
+- Aulas abre em "Por horário" (quadro) com foto do professor; "Por atividade" mostra os cartões. Um toque em + reserva quando há uma pessoa e não há opção a escolher (com "Desfazer"); senão abre a escolha.
+- Ingressos aparecem como emoji (🎟️ livre, ✅ usado). Carteira com contador no topo.
+- Perfil: nome, foto da galeria (miniatura de 192 px) e Instagram, visíveis só se a pessoa salvar. Depende de `supabase/22-atualiza-ao-entrar.sql`.
+- `config.js > PROGRAMACAO`: itens da planilha ainda sem reserva (capoeira, trekking, torneios, academia com influenciador, sunsets, 31/12 livre). Some sozinho quando a aula é mostrada no painel.

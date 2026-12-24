@@ -88,25 +88,13 @@
   .aviso{margin:14px 18px 0;background:var(--c2);border-radius:20px;padding:15px 16px;font-size:15px;line-height:1.45}
 
   /* ---------- INGRESSOS DO DIA ---------- */
-  .jogo{display:flex;align-items:stretch;gap:14px;margin:16px 18px 0;background:var(--c1);border-radius:24px;padding:14px}
-  .jogo .n{flex:none;width:58px;align-self:center;text-align:center}
-  .jogo .n b{display:block;font-weight:500;font-size:46px;line-height:.9;color:var(--areia)}
-  .jogo .n small{display:block;font-size:12.5px;line-height:1.15;color:var(--mut);margin-top:5px}
-  .jogo.zero .n b{color:#5F7F75}
   .cups{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;min-width:0}
   .cup{position:relative;height:72px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:var(--areia);color:var(--mata);border-radius:14px;overflow:hidden;
     -webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 6px at 0 50%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 96%,#000) 100% 0/51% 100% no-repeat}
   .cup b{font-weight:600;font-size:24px;line-height:1}
   .cup small{font-size:13px;line-height:1.15;max-width:100%;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .cup.pago{height:88px}.cup.pago small{white-space:normal;text-align:center}
   .cup.usado{background:var(--c2);color:var(--mut)}
-  .cup.usado i{font-style:normal;font-size:13.5px;font-weight:600;color:var(--selo);border:1.5px solid var(--selo);border-radius:6px;padding:2px 6px;transform:rotate(-6deg)}
-  .cup.novo i{animation:carimbo .5s cubic-bezier(.2,1.4,.4,1) both}
-  @keyframes carimbo{from{transform:rotate(-24deg) scale(2.6);opacity:0}60%{opacity:1}to{transform:rotate(-6deg) scale(1);opacity:1}}
-  .jogo.peq{gap:10px;margin-top:6px;align-items:center;padding:10px 12px;border-radius:18px}.jogo.peq:first-child{margin-top:16px}
-  .jogo.peq .quem{flex:none;width:92px;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
-  .jogo.peq .quem small{display:block;font-size:13px;color:var(--mut)}
-  .jogo.peq .cup{height:40px}.jogo.peq .cup b{font-size:18px}.jogo.peq .cup small{display:none}.jogo.peq .cup.usado i{font-size:12px;padding:1px 4px}
+  .cup.pago{height:88px}.cup.pago small{white-space:normal;text-align:center}
   .jogo-mais{display:block;margin:8px 18px 0;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
   .extras{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:10px}
 
@@ -160,7 +148,6 @@
   .tk-corte::before,.tk-corte::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--fundo);z-index:2}
   .tk-corte::before{left:-26px}.tk-corte::after{right:-26px}
   .tk-corpo{padding:4px 16px 8px}
-  .tk .jogo{margin:12px 0 8px;background:none;padding:0}.tk .jogo.peq{margin:8px 0 0;padding:0}
   .lin{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--linha)}
   .lin .h{flex:none;width:56px;font-size:19px;font-weight:600;color:var(--areia);font-variant-numeric:tabular-nums}
   .lin .i{flex:1;min-width:0}
@@ -242,12 +229,59 @@
   .grupo .ic svg{width:24px;height:24px;fill:var(--mata)}
   .grupo b{display:block;font-weight:500}.grupo small{display:block;font-size:14.5px;color:var(--mut);line-height:1.4;margin-top:2px}
 
+  /* ---------- QUADRO DE HORÁRIOS ---------- */
+  .carteirinha{margin-left:auto;margin-right:8px;height:46px;padding:0 15px;border-radius:99px;background:var(--c1);font-weight:600;font-size:17px;white-space:nowrap}
+  .vistas{display:flex;gap:4px;margin:16px 0 0;padding:4px;background:var(--c1);border-radius:99px}
+  .vistas button{flex:1;padding:10px;border-radius:99px;color:var(--mut);font-size:14.5px}
+  .vistas button.on{background:var(--areia);color:var(--mata);font-weight:600}
+  .quadro{margin-top:6px}
+  .faixa{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;margin-top:14px}
+  .faixa>time{font-weight:600;font-size:16px;color:var(--areia);padding-top:17px;font-variant-numeric:tabular-nums}
+  .faixa>div{display:flex;flex-direction:column;gap:7px}
+  .item{display:flex;align-items:center;gap:11px;background:var(--c1);border-radius:20px;padding:10px 10px 10px 11px}
+  .item.meu{background:var(--c2);box-shadow:inset 0 0 0 1.5px var(--areia)}
+  .item .info{flex:1;min-width:0;text-align:left;padding:0}
+  .item b{display:block;font-weight:500;font-size:15.5px;line-height:1.15}
+  .item small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+  .item .medidor{max-width:120px;margin-top:5px}
+  .rosto{width:46px;height:46px;flex:none;border-radius:50%;overflow:hidden;background:var(--c2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--areia)}
+  .rosto img{width:100%;height:100%;object-fit:cover}.rosto.emo{font-size:22px}
+  .um{flex:none;width:52px;height:52px;border-radius:50%;background:var(--areia);color:var(--mata);font-size:26px;font-weight:500;line-height:1;display:flex;align-items:center;justify-content:center}
+  .um.ok{background:var(--ok)}.um.txt{font-size:12px;font-weight:600;background:var(--c2);color:var(--mut)}
+  .um.compra{font-size:13px;font-weight:600;background:none;color:var(--cal);box-shadow:inset 0 0 0 1px rgba(246,243,236,.3)}
+  .item.info-só{background:none;box-shadow:inset 0 0 0 1px var(--linha)}
+  .selo{flex:none;max-width:92px;text-align:center;font-size:12px;line-height:1.2;color:var(--areia)}
+
+  /* ---------- INGRESSOS EM EMOJI ---------- */
+  .bilhetes{display:flex;align-items:center;gap:10px;margin:14px 18px 0;padding:10px 16px;border-radius:99px;background:var(--c1);font-size:14px;color:var(--mut)}
+  .bilhetes+.bilhetes{margin-top:6px}
+  .bilhetes b{color:var(--cal);font-weight:500;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bilhetes .emos{margin-left:auto;font-size:22px;letter-spacing:4px;white-space:nowrap}
+  .tk .bilhetes{margin:12px 0 6px;padding:6px 0;background:none}
+
+  /* ---------- MEU PERFIL ---------- */
+  .form-perfil{margin-top:10px;background:var(--c1);border-radius:24px;padding:18px 16px}
+  .folha .form-perfil{background:none;padding:12px 0 0;margin:0}
+  .foto-pick{display:flex;align-items:center;gap:14px;margin-bottom:14px;cursor:pointer}
+  .foto-pick .rosto{width:72px;height:72px;font-size:28px}
+  .foto-pick span:last-child{font-size:15px;font-weight:500;color:var(--areia)}
+  .foto-pick input{position:absolute;opacity:0;width:1px;height:1px}
+  .form-perfil .btn{width:100%;margin-top:4px}.form-perfil .nota{font-size:13px;color:var(--mut);line-height:1.45;margin:10px 0 0;text-align:center}
+  .form-perfil .link-cancelar{margin-top:6px}
+  .quem-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .gente .av{overflow:hidden}.gente .av img{width:100%;height:100%;object-fit:cover}
+  .dono{display:flex;align-items:center;gap:11px;margin-top:12px;font-size:15px}
+  .lin .rosto{width:38px;height:38px;font-size:12px}
+  .toast button{margin-left:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit;padding:0}
+  .toast.acao{pointer-events:auto}
+
   /* ---------- COMPUTADOR ---------- */
   @media(min-width:900px){
     .capa .card{min-height:260px;padding:28px}.capa h2{font-size:44px}
     .abas-atv{justify-content:center}.abas-atv button{flex:0 0 100px}
-    #avisoBox .jogo{max-width:560px}
+    #avisoBox .bilhetes{max-width:560px}
     main{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}main>:not(.atv):not(.tk){grid-column:1/-1}
+    .vistas,.quadro,.form-perfil{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
     .ficha,.menu{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
     .foto{height:200px}
   }
@@ -279,6 +313,7 @@
 <section id="app">
   <header class="topo">
     <div class="marcas"><img class="md" src="logo-header.png" alt="Mar'D Paraty"><img class="bt-logo" src="bodytech.png" alt="Bodytech"></div>
+    <button class="carteirinha" id="btnCart" type="button"></button>
     <button class="eu" id="btnEu" aria-label="Meu perfil"></button>
   </header>
   <div class="ola"><h1 id="ola"></h1><p id="olaSub"></p></div>
@@ -299,7 +334,7 @@
 <div class="modal" id="modal"><div class="folha" id="folha"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="icones.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -328,7 +363,8 @@
     CANCELAMENTO_ENCERRADO: "O prazo para cancelar ou tirar pessoas dessa aula já passou.",
     AULA_NAO_ENCONTRADA: "Essa aula não está mais disponível.",
     NOME_PERFIL: "Digite o seu nome, com pelo menos 2 letras.",
-    INSTAGRAM_INVALIDO: "Confira o Instagram: use só o seu @, por exemplo @seunome."
+    INSTAGRAM_INVALIDO: "Confira o Instagram: use só o seu @, por exemplo @seunome.",
+    FOTO_INVALIDA: "Não consegui usar essa foto. Escolha outra."
   };
   function msgErro(e) {
     const m = (e && e.message) || ""; const p = m.split("|");
@@ -364,7 +400,8 @@
   const sobrepoe = (a, o) => { const i1 = new Date(a.inicio).getTime(), f1 = i1 + a.duracao_min * 60000, i2 = new Date(o.inicio).getTime(); return i2 < f1 && i1 < i2 + o.duracao_min * 60000; };
 
   let tt;
-  function toast(t, tipo, ms) { const x = $("#toast"); x.textContent = t; x.className = "toast show " + (tipo || ""); clearTimeout(tt); tt = setTimeout(() => x.className = "toast", ms || 3800); }
+  function toast(t, tipo, ms, acaoTxt, fn) { const x = $("#toast"); x.textContent = t; x.className = "toast show " + (tipo || "") + (fn ? " acao" : "");
+    if (fn) { const b = el("button", null, acaoTxt); b.onclick = () => { x.className = "toast"; fn(); }; x.appendChild(b); } clearTimeout(tt); tt = setTimeout(() => x.className = "toast", ms || 3800); }
   let aoFecharFora = null;
   function modal(titulo, linhas, botoes, extra) {
     aoFecharFora = null;
@@ -469,10 +506,10 @@
     const q = $("#qtdMinhas"); q.textContent = minhas.length; q.style.display = minhas.length ? "inline" : "none";
 
     const pagas = PAGAS.filter(([t]) => aulas.some(a => a.tipo_exigido === t));
-    const abas = [["Tudo", "Tudo"], ...[...new Set(aulas.filter(a => !a.tipo_exigido).map(a => a.categoria))].sort((x, y) => ORDEM.indexOf(x) - ORDEM.indexOf(y)).map(c => [c, c]), ...pagas];
+    const abas = [["Tudo", "Tudo"], ...[...new Set([...aulas.filter(a => !a.tipo_exigido).map(a => a.categoria), ...extras().map(x => x.cat).filter(c => c !== "Experiências")])].sort((x, y) => ORDEM.indexOf(x) - ORDEM.indexOf(y)).map(c => [c, c]), ...pagas];
     if (!abas.some(x => x[0] === catSel)) catSel = "Tudo";
     const dias = [...new Map(aulas.map(a => [chaveDia(a.inicio), a.inicio])).entries()];
-    const tem = k => aulas.some(a => chaveDia(a.inicio) === k && daAba(a, catSel));
+    const tem = k => aulas.some(a => chaveDia(a.inicio) === k && daAba(a, catSel)) || extrasDe(k, catSel).length > 0;
     if (!diaSel || !dias.some(d => d[0] === diaSel) || !tem(diaSel)) { const d = dias.find(x => tem(x[0])); diaSel = d ? d[0] : null; }
 
     const dv = $("#dias"), rolD = dv.scrollLeft; dv.replaceChildren(); $("#barra").style.display = agenda ? "" : "none";
@@ -490,24 +527,31 @@
     const paga = pagas.some(([t]) => t === catSel), tm = agenda && diaSel && (CFG.TEMAS || {})[diaMes(aulas.find(a => chaveDia(a.inicio) === diaSel).inicio)];
     if (agenda && !dados.termos_ok) av.appendChild(campoTermo());
     const eu = nomeReal(dados.eu.nome);
-    $("#btnEu").textContent = eu ? iniciais(eu) : "EU";
+    const bEu = $("#btnEu"), mf = dados.social && (dados.social.meus[dados.eu.id] || {}).foto; bEu.textContent = eu ? iniciais(eu) : "EU"; if (mf) imagem(bEu, mf);
     $("#ola").textContent = agenda ? (eu ? `Oi, ${primeiro(eu)}` : "Oi!") : aba === "perfil" ? "Meu perfil" : "Minha carteira";
     $("#olaSub").textContent = agenda ? (CFG.SUBTITULO || "") : aba === "perfil" ? "Seus dados e avisos" : "Seus ingressos e aulas de cada dia";
     capa(agenda && diaSel ? (tm ? tm[0] : fmt(aulas.find(a => chaveDia(a.inicio) === diaSel).inicio, { weekday: "long" })) : null, tm ? tm[1] : "", agenda && diaSel ? FOTO_DIA[diaMes(aulas.find(a => chaveDia(a.inicio) === diaSel).inicio)] : null);
     if (agenda && diaSel && !paga) av.append(...jogos(diaSel));
+    const nIng = totalIngressos(); $("#btnCart").textContent = `🎟️ ${nIng}`; $("#btnCart").setAttribute("aria-label", `Minha carteira: ${plural(nIng, "ingresso", "ingressos")}`);
 
     const lista = $("#lista"); lista.replaceChildren();
     if (agenda) {
       const doDia = aulas.filter(a => chaveDia(a.inicio) === diaSel && daAba(a, catSel));
-      if (!doDia.length) lista.appendChild(el("div", "vazio", "Nenhuma atividade disponível para o seu ingresso."));
+      lista.appendChild(seletorVista());
+      const soltos = extrasDe(diaSel, catSel);
+      if (!doDia.length && !soltos.length) lista.appendChild(el("div", "vazio", "Nenhuma atividade disponível para o seu ingresso."));
+      if (vista === "quadro") lista.appendChild(quadro(doDia, soltos));
+      else {
       const grupos = new Map(); doDia.forEach(a => { const k = a.tipo_exigido || a.atividade; grupos.has(k) ? grupos.get(k).push(a) : grupos.set(k, [a]); });
       const pos = as => { const i = PAGAS.findIndex(p => p[0] === as[0].tipo_exigido); return i < 0 ? ORDEM.indexOf(as[0].categoria) : 50 + i; };
       [...grupos.values()].sort((x, y) => pos(x) - pos(y)).forEach(as => lista.appendChild(cartaoAtv(as)));
+      if (soltos.length) lista.appendChild(quadro([], soltos));
+      }
     } else if (aba === "perfil") {
       lista.append(...telaPerfil());
     } else {
       const exc = (dados.exclusivos || []).filter(x => x.qtd > 0), ing = (dados.ingressos || []).filter(x => x.qtd > 0 && !exc.some(e => e.tipo === x.tipo));
-      if (ing.length) { const w = el("div", "passes"); ing.forEach(x => { const d = el("div", "passe"); d.appendChild(el("b", null, x.qtd + "×")); d.appendChild(document.createTextNode(" " + x.tipo)); w.appendChild(d); }); lista.appendChild(w); }
+      if (ing.length) { const w = el("div", "passes"); ing.forEach(x => { const d = el("div", "passe"); d.appendChild(el("b", null, "🎟️ " + x.qtd + "×")); d.appendChild(document.createTextNode(" " + x.tipo)); w.appendChild(d); }); lista.appendChild(w); }
       if (exc.length) { const g = el("div", "extras"); exc.forEach(x => { for (let i = 0; i < Math.min(x.qtd, 12); i++) g.appendChild(cupom(" pago", "1", x.tipo, i < x.usados)); }); lista.appendChild(g); }
       lista.appendChild(campoTermo());
       dias.forEach(([k, iso]) => { const doDia = aulas.filter(a => chaveDia(a.inicio) === k); if (doDia.some(a => a.direito > 0 || a.inscritos.length)) lista.appendChild(ingressoDoDia(k, iso, doDia)); });
@@ -525,8 +569,8 @@
   // tela Perfil: quem sou, termo, turma, professores, avisos e sair
   function telaPerfil() {
     const f = el("div", "ficha"), d = el("div"), nome = nomeReal(dados.eu.nome), m = el("div", "menu"), out = [f];
-    f.appendChild(el("span", "eu", nome ? iniciais(nome) : "EU")); d.appendChild(el("b", null, nome || "Participante")); d.appendChild(el("small", null, dados.eu.email || "")); f.appendChild(d);
-    out.push(campoTermo()); if (dados.social) out.push(campoPerfil());
+    const minha = dados.social && (dados.social.meus[dados.eu.id] || {}).foto, av = el("span", "eu", nome ? iniciais(nome) : "EU"); if (minha) imagem(av, minha); f.appendChild(av); d.appendChild(el("b", null, nome || "Participante")); d.appendChild(el("small", null, dados.eu.email || "")); f.appendChild(d);
+    if (dados.social) out.push(...meuPerfil()); out.push(campoTermo());
     const item = (txt, fn, href) => { const b = el(href ? "a" : "button"); if (href) { b.href = href; b.target = "_blank"; b.rel = "noopener"; } else { b.type = "button"; b.onclick = fn; } b.appendChild(el("span", null, txt)); b.appendChild(el("span", null, "›")); m.appendChild(b); };
     if (PROFS.length) item("Professores Bodytech", verProfessores);
     if (LINK_GRUPO) item("Grupo geral de avisos", null, LINK_GRUPO);
@@ -569,24 +613,79 @@
     return Math.max(0, max - usadas);
   }
   const semSaldo = (a, pid) => !a.tipo_exigido && !a.inscritos.includes(pid) && saldo(pid, chaveDia(a.inicio)) === 0;
-  const carimbados = {}; // para animar só o ingresso que acabou de ser usado
-  function cupom(cls, num, txt, usado) { const c = el("div", "cup" + cls + (usado ? " usado" : "")); c.appendChild(usado ? el("i", null, "Usado") : el("b", null, num)); if (txt) c.appendChild(el("small", null, txt)); return c; }
-  // os ingressos de aula de uma pessoa no dia: 3, 2, 1; cada reserva carimba um
-  function jogo(p, dia, peq) {
-    const max = MAXDIA(), usos = dados.aulas.filter(o => !o.tipo_exigido && chaveDia(o.inicio) === dia && o.inscritos.includes(p.id)), livres = Math.max(0, max - usos.length), k = p.id + dia;
-    const w = el("div", "jogo" + (peq ? " peq" : "") + (livres ? "" : " zero")), cs = el("div", "cups"), novo = carimbados[k] != null && usos.length > carimbados[k];
-    if (peq) { const q = el("div", "quem", p.nome); q.appendChild(el("small", null, livres ? plural(livres, "aula livre", "aulas livres") : "Tudo usado")); w.appendChild(q); }
-    else { const n = el("div", "n"); n.appendChild(el("b", null, livres)); n.appendChild(el("small", null, livres === 1 ? "aula livre" : "aulas livres")); w.appendChild(n); }
-    for (let i = 0; i < max; i++) { const a = usos[i], c = cupom("", max - i, a ? hora(a.inicio) : "Livre", !!a); if (novo && i === usos.length - 1) c.classList.add("novo"); cs.appendChild(c); }
-    if (novo) setTimeout(() => { carimbados[k] = usos.length; }, 900); else carimbados[k] = usos.length;
+  function cupom(cls, num, txt, usado) { const c = el("div", "cup" + cls + (usado ? " usado" : "")); c.appendChild(el("b", null, usado ? "✅" : "🎟️")); if (txt) c.appendChild(el("small", null, txt)); return c; }
+  // ingressos de aula do dia: um emoji para cada um (🎟️ livre, ✅ usado)
+  function jogo(p, dia) {
+    const max = MAXDIA(), usados = dados.aulas.filter(o => !o.tipo_exigido && chaveDia(o.inicio) === dia && o.inscritos.includes(p.id)).length, livres = Math.max(0, max - usados);
+    const w = el("div", "bilhetes");
+    if (dados.pessoas.length > 1) w.appendChild(el("b", null, p.nome));
+    w.appendChild(el("span", null, livres ? plural(livres, "aula livre", "aulas livres") : "Tudo usado"));
+    w.appendChild(el("span", "emos", "🎟️".repeat(livres) + "✅".repeat(Math.min(usados, max))));
     w.setAttribute("role", "img"); w.setAttribute("aria-label", `${p.nome}: ${livres} de ${max} aulas livres neste dia`);
-    w.appendChild(cs); return w;
+    return w;
   }
   function jogos(dia, todos) {
     if (!MAXDIA() || !dados.aulas.some(a => !a.tipo_exigido && a.direito > 0 && chaveDia(a.inicio) === dia)) return [];
-    const ps = dados.pessoas, v = (todos ? ps : ps.slice(0, 3)).map(p => jogo(p, dia, ps.length > 1));
+    const ps = dados.pessoas, v = (todos ? ps : ps.slice(0, 3)).map(p => jogo(p, dia));
     if (!todos && ps.length > 3) { const b = el("button", "jogo-mais", `Ver as ${ps.length} pessoas na carteira`); b.onclick = () => $("#abaMinhas").onclick(); v.push(b); }
     return v;
+  }
+
+  // ---------- QUADRO DE HORÁRIOS ----------
+  let vista = "quadro"; try { vista = localStorage.getItem("mard_vista") || "quadro"; } catch (e) {}
+  const EMOJI = { escuna: "⛵", wake: "🏄", caiaque: "🛶", corrida: "🏃" };
+  // o que está na planilha e ainda não tem reserva; some quando a atividade é mostrada no painel
+  function extras() {
+    return (CFG.PROGRAMACAO || []).filter(x => !dados.aulas.some(a => diaMes(a.inicio) === x.dia && semAcento(a.atividade) === semAcento(x.nome)));
+  }
+  const extrasDe = (k, cat) => { const a = dados.aulas.find(o => chaveDia(o.inicio) === k); return a ? extras().filter(x => x.dia === diaMes(a.inicio) && (cat === "Tudo" || x.cat === cat)) : []; };
+  function totalIngressos() {
+    const exc = (dados.exclusivos || []).filter(x => x.qtd > 0), ing = (dados.ingressos || []).filter(x => x.qtd > 0 && !exc.some(e => e.tipo === x.tipo));
+    return ing.reduce((n, x) => n + x.qtd, 0) + exc.reduce((n, x) => n + Math.max(0, x.qtd - x.usados), 0);
+  }
+  function rosto(nome) {
+    const p = acharProf(nome) || { nome }, d = el("span", "rosto");
+    if (p.foto) imagem(d, p.foto); else d.textContent = iniciais(p.nome);
+    return d;
+  }
+  function seletorVista() {
+    const d = el("div", "vistas");
+    [["quadro", "🕘 Por horário"], ["fotos", "🖼️ Por atividade"]].forEach(([v, t]) => { const b = el("button", vista === v ? "on" : "", t); b.type = "button"; b.setAttribute("aria-pressed", vista === v);
+      b.onclick = () => { vista = v; try { localStorage.setItem("mard_vista", v); } catch (e) {} render(); }; d.appendChild(b); });
+    return d;
+  }
+  function item(a) {
+    const x = acao(a), meu = a.inscritos.length > 0, d = el("div", "item" + (meu ? " meu" : "")), info = el("button", "info"), pf = acharProf(a.instrutor), k = Object.keys(EMOJI).find(n => semAcento(a.tipo_exigido || a.atividade).includes(n));
+    if (a.instrutor) d.appendChild(rosto(a.instrutor)); else d.appendChild(el("span", "rosto emo", EMOJI[k] || "✨"));
+    info.type = "button"; info.appendChild(el("b", null, a.tipo_exigido ? infoPaga(a.tipo_exigido).nome : a.atividade));
+    info.appendChild(el("small", null, [pf ? pf.nome : a.instrutor, a.local, `${a.duracao_min} min`].filter(Boolean).join(" · ")));
+    info.appendChild(el("small", null, meu ? textoMeu(a) : x.livres ? plural(x.livres, "vaga", "vagas") : "Sem vagas")); info.appendChild(medidor(a));
+    info.onclick = () => meu ? (x.ver || x.fn)() : modal(a.atividade, detalhes(a), [["Fechar", "btn-sec"], ...(x.cls === "off" ? [] : [[x.txt, "btn-verde", async () => { setTimeout(() => rapido(a), 50); }]])], comTurma(a));
+    const b = el("button", "um" + (meu ? " ok" : x.comprar ? " compra" : x.cls === "off" ? " txt" : ""), meu ? "✓" : x.comprar ? "R$" : x.cls === "off" ? x.txt : "+");
+    b.type = "button"; b.setAttribute("aria-label", `${meu ? "Reservado" : x.txt}: ${a.atividade}, ${hora(a.inicio)}`); b.onclick = () => rapido(a);
+    d.append(info, b); return d;
+  }
+  function soInfo(x) {
+    const d = el("div", "item info-só"), i = el("div", "info"); d.appendChild(el("span", "rosto emo", x.emoji));
+    i.appendChild(el("b", null, x.nome)); i.appendChild(el("small", null, `${x.ini} às ${x.fim} · ${x.local}`)); d.appendChild(i); d.appendChild(el("span", "selo", x.situacao)); return d;
+  }
+  function quadro(aulas, soltos) {
+    const q = el("div", "quadro"), m = new Map(), põe = (h, n) => (m.get(h) || m.set(h, []).get(h)).push(n);
+    aulas.forEach(a => põe(hora(a.inicio), item(a))); soltos.forEach(x => põe(x.ini, soInfo(x)));
+    [...m.keys()].sort().forEach(h => { const f = el("div", "faixa"), c = el("div"); c.append(...m.get(h)); f.append(el("time", null, h), c); q.appendChild(f); });
+    return q;
+  }
+  // um toque reserva quando não há o que escolher; senão abre a escolha
+  async function rapido(a) {
+    a = dados.aulas.find(o => o.id === a.id) || a;
+    const x = acao(a);
+    if (x.txt !== "Reservar") return (x.ver || x.fn)();
+    if (!dados.termos_ok) return termos(() => rapido(a));
+    if (dados.pessoas.length > 1 || a.opcoes) return x.fn();
+    await salvar(a, [dados.eu.id]);
+    const n = dados.aulas.find(o => o.id === a.id);
+    if (n && n.inscritos.includes(dados.eu.id) && new Date(n.inicio).getTime() - new Date(dados.agora).getTime() > dados.config.cancelar_ate_min * 60000)
+      toast(`Reservado: ${n.atividade}, ${hora(n.inicio)}`, "ok", 6000, "Desfazer", () => salvar(n, []));
   }
 
   // ---------- VAGAS EM DESENHO E TURMA ----------
@@ -600,30 +699,52 @@
       l.setAttribute("role", "img"); l.setAttribute("aria-label", `${a.ocupadas} de ${a.vagas} vagas ocupadas`); d.appendChild(l); }
     else d.appendChild(medidor(a));
     if (quem.length) { const u = el("ul", "gente");
-      quem.forEach(q => { const li = el("li"); li.appendChild(el("span", "av", iniciais(q.nome))); li.appendChild(el("span", null, q.nome));
+      quem.forEach(q => { const li = el("li"), av = el("span", "av", iniciais(q.nome)); li.appendChild(av); fotoDe(q, av); li.appendChild(el("span", null, q.nome));
         if (/^[a-z0-9._]{1,30}$/.test(q.instagram || "")) { const x = el("a", null, "@" + q.instagram); x.href = "https://www.instagram.com/" + q.instagram + "/"; x.target = "_blank"; x.rel = "noopener noreferrer"; li.appendChild(x); }
         u.appendChild(li); }); d.appendChild(u);
       const mais = a.ocupadas - quem.length; if (mais > 0) d.appendChild(el("p", null, `E mais ${plural(mais, "pessoa", "pessoas")} na turma.`)); }
     if (soc) { const eu = [...a.inscritos, dados.eu.id].find(id => soc.meus[id] && !soc.meus[id].publico); if (eu) { const b = el("button", "bt leve", "Aparecer na turma"); b.type = "button"; b.onclick = () => perfil(eu); d.appendChild(b); } }
     return d;
   }
-  const comTurma = (a, box) => { const w = el("div"); if (box) w.appendChild(box); w.appendChild(turma(a)); return w; };
-  // nome e Instagram: só aparecem depois que a pessoa toca em "Aparecer na turma"
-  function perfil(id) {
-    const m = dados.social.meus[id], box = el("div"), cp = (lab, val, ph) => { const d = el("div", "campo"), l = el("label", null, lab), i = el("input"); l.style.color = "var(--cinza)"; i.value = val; i.placeholder = ph; i.maxLength = 80; i.autocapitalize = "none"; l.appendChild(i); d.appendChild(l); box.appendChild(d); return i; };
-    const n = cp("Nome", /^ingresso \d+$/i.test(m.nome) ? "" : m.nome, "Como quer aparecer"), g = cp("Instagram (opcional)", m.instagram ? "@" + m.instagram : "", "@seunome"); n.autocapitalize = "words";
-    const salva = pub => async () => { const { error } = await sb.rpc("cliente_perfil", { p_token: token, p_cadastro: id, p_nome: n.value, p_instagram: g.value, p_publico: pub });
-      if (error) { toast(msgErro(error), "erro"); return false; } await carregar(true); toast(pub ? "Pronto! Você aparece nas suas turmas." : "Seu nome não aparece mais nas turmas.", "ok"); };
-    modal("Aparecer na turma", ["Seu nome e Instagram ficam visíveis para todos os participantes nas aulas que você reservar. Você pode sair quando quiser. Só para maiores de 18 anos."], [m.publico ? ["Não aparecer", "btn-sec", salva(false)] : ["Agora não", "btn-sec"], [m.publico ? "Salvar" : "Aparecer na turma", "btn-verde", salva(true)]], box);
+  const comTurma = (a, box) => { const w = el("div"); if (a.instrutor) { const d = el("div", "dono"); d.append(rosto(a.instrutor), el("span", null, (acharProf(a.instrutor) || { nome: a.instrutor }).nome)); w.appendChild(d); } if (box) w.appendChild(box); w.appendChild(turma(a)); return w; };
+  // nome, foto e Instagram: só aparecem depois que a pessoa toca em "Salvar e aparecer na turma"
+  function imagem(alvo, src) { const i = new Image(); i.alt = ""; i.src = src; i.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:50%"; alvo.replaceChildren(i); }
+  // corta a foto da galeria num quadrado pequeno antes de enviar
+  function miniatura(arquivo) {
+    return new Promise((ok, falha) => { const url = URL.createObjectURL(arquivo), i = new Image();
+      i.onload = () => { const l = Math.min(i.naturalWidth, i.naturalHeight), c = document.createElement("canvas"); c.width = c.height = 192;
+        c.getContext("2d").drawImage(i, (i.naturalWidth - l) / 2, (i.naturalHeight - l) / 2, l, l, 0, 0, 192, 192); URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .8)); };
+      i.onerror = () => { URL.revokeObjectURL(url); falha(); }; i.src = url; });
   }
-  function campoPerfil() {
-    const ms = dados.pessoas.map(p => [p, dados.social.meus[p.id]]).filter(x => x[1]), pub = ms.filter(x => x[1].publico), um = ms.length === 1, b = el("button", "termo-uso" + (pub.length ? " ok" : "")), t = el("span"); b.type = "button";
-    b.appendChild(el("span", "cx", pub.length ? "✓" : "")); t.appendChild(el("b", null, pub.length ? "Você aparece nas turmas" : "Apareça nas suas turmas"));
-    t.appendChild(el("small", null, pub.length ? pub.map(x => x[1].nome + (x[1].instagram ? ` · @${x[1].instagram}` : "")).join(", ") : "Mostre seu nome e Instagram para quem vai na mesma aula. Opcional.")); b.appendChild(t); b.appendChild(el("span", "ver", pub.length ? "Editar" : "Preencher"));
-    b.onclick = () => { if (um) return perfil(ms[0][0].id); const box = el("div", "pessoas");
-      ms.forEach(([p, m]) => { const x = el("button", "pessoa"); x.type = "button"; x.style.cssText = "background:#fff;text-align:left"; const d = el("div"); d.appendChild(el("b", null, m.nome)); d.appendChild(el("small", null, m.publico ? "Aparece nas turmas" + (m.instagram ? ` · @${m.instagram}` : "") : "Não aparece")); x.appendChild(d); x.onclick = () => perfil(p.id); box.appendChild(x); });
-      modal("Quem quer aparecer?", ["Preencha os dados de outra pessoa só com a autorização dela."], [["Fechar", "btn-sec"]], box); };
-    return b;
+  function formPerfil(id, depois) {
+    const m = dados.social.meus[id], f = el("form", "form-perfil"); let foto = null;
+    const pick = el("label", "foto-pick"), prev = el("span", "rosto", "📷"), arq = el("input"), legenda = el("span", null, m.foto ? "Trocar foto" : "Escolher foto da galeria");
+    arq.type = "file"; arq.accept = "image/*"; if (m.foto) imagem(prev, m.foto); pick.append(prev, legenda, arq); f.appendChild(pick);
+    arq.onchange = async () => { if (!arq.files[0]) return; try { foto = await miniatura(arq.files[0]); imagem(prev, foto); legenda.textContent = "Trocar foto"; } catch (e) { toast(ERROS.FOTO_INVALIDA, "erro"); } };
+    const cp = (lab, val, ph) => { const d = el("div", "campo"), l = el("label", null, lab), i = el("input"); i.value = val; i.placeholder = ph; i.maxLength = 80; l.appendChild(i); d.appendChild(l); f.appendChild(d); return i; };
+    const n = cp("Nome", nomeReal(m.nome), "Como quer aparecer"), g = cp("Instagram (opcional)", m.instagram ? "@" + m.instagram : "", "@seunome"); n.autocapitalize = "words"; g.autocapitalize = "none";
+    const salva = async pub => { const { error } = await sb.rpc("cliente_perfil", { p_token: token, p_cadastro: id, p_nome: n.value, p_instagram: g.value, p_publico: pub, p_foto: foto });
+      if (error) return toast(msgErro(error), "erro"); if (depois) depois(); await carregar(true); toast(pub ? "Pronto! Você aparece nas suas turmas." : "Seu nome e foto não aparecem mais.", "ok"); };
+    f.appendChild(el("button", "btn btn-verde", m.publico ? "Salvar" : "Salvar e aparecer na turma"));
+    f.onsubmit = e => { e.preventDefault(); salva(true); };
+    if (m.publico) { const b = el("button", "link-cancelar", "Não aparecer mais (apaga a foto)"); b.type = "button"; b.onclick = () => salva(false); f.appendChild(b); }
+    f.appendChild(el("p", "nota", "Foto, nome e Instagram ficam visíveis para todos os participantes nas suas aulas. Só para maiores de 18 anos; de outra pessoa, só com a autorização dela."));
+    return f;
+  }
+  let perfilDe = null;
+  function meuPerfil() {
+    const ids = dados.pessoas.map(p => p.id).filter(id => dados.social.meus[id]); if (!ids.length) return [];
+    if (!ids.includes(perfilDe)) perfilDe = ids.includes(dados.eu.id) ? dados.eu.id : ids[0];
+    const out = [];
+    if (ids.length > 1) { const c = el("div", "quem-chips"); ids.forEach(id => { const b = el("button", "chip" + (id === perfilDe ? " on" : ""), nomeDe(id)); b.type = "button"; b.onclick = () => { perfilDe = id; render(); }; c.appendChild(b); }); out.push(c); }
+    out.push(formPerfil(perfilDe)); return out;
+  }
+  function perfil(id) { modal("Aparecer na turma", [], [["Fechar", "btn-sec"]], formPerfil(id, fecharModal)); }
+  const fotos = {}; // fotos já baixadas, por pessoa e versão
+  async function fotoDe(q, alvo) {
+    if (!q.fv || !q.id) return; const k = q.id + q.fv;
+    if (!fotos[k]) fotos[k] = sb.rpc("cliente_fotos", { p_token: token, p_ids: [q.id] }).then(r => (r.data || {})[q.id], () => null);
+    const src = await fotos[k]; if (src) imagem(alvo, src);
   }
 
   // quem de cada cadastro já tem outra aula sobreposta
@@ -673,7 +794,7 @@
     if (a.observacao && !a.tipo_exigido) i.appendChild(el("p", null, a.observacao));
     i.appendChild(a.inscritos.length ? el("p", "meu", textoMeu(a)) : el("p", null, x.livres ? plural(x.livres, "vaga", "vagas") : "Sem vagas"));
     const b = el("button", "bt " + x.cls, x.txt); b.setAttribute("aria-label", `${x.txt}: ${a.atividade}, ${hora(a.inicio)}`); b.onclick = x.fn;
-    c.appendChild(el("div", "h", h)); c.appendChild(i); c.appendChild(b); return c;
+    c.appendChild(el("div", "h", h)); if (a.instrutor) c.appendChild(rosto(a.instrutor)); c.appendChild(i); c.appendChild(b); return c;
   }
 
   // foto de cada atividade (pasta fotos/, do site mardparaty.com.br)
@@ -702,7 +823,7 @@
     as.forEach(a => { const x = acao(a); if (jaTem && !x.minha) return; const off = x.cls === "off" && !x.minha, b = el("button", x.minha ? "meu" : off ? "off" : "", hora(a.inicio));
       if (x.minha) b.appendChild(el("small", null, "Reservado")); else if (off) b.appendChild(el("small", null, x.txt)); else { const v = el("small", x.livres <= 5 ? "" : "folga", plural(x.livres, "vaga", "vagas")); b.appendChild(v); }
       if (!off) b.appendChild(medidor(a));
-      b.setAttribute("aria-label", `${a.atividade}, ${hora(a.inicio)}, ${x.minha ? "reservado" : x.txt}, ${plural(x.livres, "vaga livre", "vagas livres")}`); b.onclick = x.ver || x.fn; g.appendChild(b); if (x.comprar && !compra) compra = a; });
+      b.setAttribute("aria-label", `${a.atividade}, ${hora(a.inicio)}, ${x.minha ? "reservado" : x.txt}, ${plural(x.livres, "vaga livre", "vagas livres")}`); b.onclick = () => rapido(a); g.appendChild(b); if (x.comprar && !compra) compra = a; });
     c.appendChild(g);
     if (compra) { const b = el("button", "bt leve", `Comprar ingresso para ${diaMes(a0.inicio)}`); b.onclick = () => comprarIngresso(compra); c.appendChild(b); }
     return c;
@@ -910,8 +1031,9 @@
   function marcarAba() { Object.entries(ABAS).forEach(([k, q]) => { $(q).classList.toggle("on", k === aba); $(q).setAttribute("aria-current", k === aba ? "page" : "false"); }); }
   Object.entries(ABAS).forEach(([k, q]) => { $(q).prepend(ICONE(k === "minhas" ? "carteira" : k)); $(q).onclick = () => { aba = k; marcarAba(); render(); window.scrollTo({ top: 0 }); }; });
   $("#btnEu").onclick = () => $("#abaPerfil").onclick();
-  setInterval(() => { if (token && dados && document.visibilityState === "visible" && !ocupado && !$("#modal").classList.contains("show")) carregar(true); }, 60000);
-  document.addEventListener("visibilitychange", () => { if (token && dados && document.visibilityState === "visible" && !$("#modal").classList.contains("show")) carregar(true); });
+  $("#btnCart").onclick = () => $("#abaMinhas").onclick();
+  setInterval(() => { if (token && dados && aba !== "perfil" && document.visibilityState === "visible" && !ocupado && !$("#modal").classList.contains("show")) carregar(true); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (token && dados && aba !== "perfil" && document.visibilityState === "visible" && !$("#modal").classList.contains("show")) carregar(true); });
 
   if (token) iniciarApp();
 })();
