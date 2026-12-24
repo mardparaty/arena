@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mar'D Paraty · Agenda da Arena</title>
-<meta name="theme-color" content="#071F1B">
+<meta name="theme-color" content="#060D0B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,14 +14,14 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* Arena Mar'D Paraty como aplicativo: noite de mata, dourado de areia, cal. Superfícies em camadas, cantos generosos, menu fixo. */
   :root{
     color-scheme:dark;
-    --fundo:#071F1B; --c1:#0E2F29; --c2:#16433A; --linha:rgba(246,243,236,.11); --cal:#F6F3EC; --mut:#A3BBB2;
+    --fundo:#060D0B; --c1:#101B17; --c2:#1C2A25; --linha:rgba(246,243,236,.11); --cal:#F6F3EC; --mut:#93A49D; --papel:#F4F3ED; --tinta:#0A110F;
     --areia:#F0D6A0; --mata:#0B3A33; --selo:#EFA58C; --ok:#8AD6AD; --verm:#B4432E;
-    --sans:"Outfit",system-ui,-apple-system,sans-serif;
+    --sans:"Urbanist",system-ui,-apple-system,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--fundo);color:var(--cal);font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased}
@@ -55,7 +55,7 @@
 
   /* ---------- TOPO ---------- */
   #app{display:none;min-height:100dvh;padding-bottom:calc(108px + env(safe-area-inset-bottom))}
-  .topo,.ola,.capa,.abas-atv,#avisoBox,main,.regras,.dias{max-width:1080px;margin-left:auto;margin-right:auto}
+  .topo,.ola,#avisoBox,main,.regras,.dias{max-width:1080px;margin-left:auto;margin-right:auto}
   .topo{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 0}
   .marcas{display:flex;align-items:center;gap:13px}
   .marcas img{display:block;width:auto}.marcas .md{height:34px}
@@ -72,19 +72,6 @@
   .dia.on{background:var(--areia);color:var(--mata)}.dia.on b{background:var(--mata);color:var(--areia)}
   .dia.sem{opacity:.35}
   .dia .pt{position:absolute;bottom:35px;left:calc(50% + 11px);width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--c1)}
-  .capa{position:relative;margin-top:8px;padding:0 18px}
-  .capa .card{position:relative;min-height:172px;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;background:var(--c2)}
-  .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .capa .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,31,27,.9),rgba(7,31,27,.05) 75%)}
-  .capa h2,.capa p{position:relative;z-index:1;margin:0}
-  .capa h2{font-size:30px;line-height:1.02}.capa p{margin-top:5px;font-size:15px}
-
-  /* ---------- CATEGORIAS ---------- */
-  .abas-atv{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:18px 12px 2px;scroll-padding:0 12px}
-  .abas-atv::-webkit-scrollbar{display:none}
-  .abas-atv button{flex:1 0 76px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.5px;line-height:1.15;color:var(--mut);text-align:center;padding:0 2px}
-  .abas-atv .ico{width:58px;height:58px;padding:15px;border-radius:20px;background:var(--c1);color:var(--areia);--corte:var(--c1)}
-  .abas-atv button.on{color:var(--cal);font-weight:500}.abas-atv button.on .ico{background:var(--areia);color:var(--mata);--corte:var(--areia)}
   .aviso{margin:14px 18px 0;background:var(--c2);border-radius:20px;padding:15px 16px;font-size:15px;line-height:1.45}
 
   /* ---------- INGRESSOS DO DIA ---------- */
@@ -275,13 +262,142 @@
   .toast button{margin-left:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit;padding:0}
   .toast.acao{pointer-events:auto}
 
+  /* =========================================================
+     Telas: preto de mata, papel, letra fina, arte com luz de Paraty
+     ========================================================= */
+  #app{font-weight:400;transition:background-color .2s}
+  h1,h2,h3,h4{letter-spacing:-.015em}
+  .ola h1{font-weight:400;font-size:clamp(38px,11vw,54px);letter-spacing:-.025em}
+  .topo{justify-content:flex-start;gap:8px}.marcas{margin-right:auto}
+  .carteirinha,.eu{height:44px}.eu{width:44px}.carteirinha{margin:0;font-size:15px;font-weight:600;background:var(--c1)}
+  .barra{padding-left:14px;padding-right:14px}
+  .dias{gap:2px}
+  .dia{background:none;gap:2px;padding:10px 0 12px;border-radius:22px;color:var(--mut)}
+  .dia b{width:auto;height:auto;background:none;font-size:30px;font-weight:300;line-height:1.05;color:inherit}
+  .dia small{font-size:13px}
+  .dia.on{background:var(--c2);color:var(--cal)}.dia.on b{background:none;color:var(--areia);font-weight:500}
+  .dia .pt{width:6px;height:6px;bottom:4px;left:calc(50% - 3px);box-shadow:none;background:var(--areia)}
+
+  /* menu flutuante */
+  nav.abas{background:rgba(20,31,27,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  nav.abas button{font-size:12px;font-weight:500}
+  nav.abas button.on{background:var(--papel);color:var(--tinta)}
+
+  /* ---------- INÍCIO (claro) ---------- */
+  #app[data-aba=inicio]{background:var(--papel);color:var(--tinta);padding-bottom:0}
+  [data-aba=inicio] .marcas .md{filter:brightness(0) opacity(.88)}[data-aba=inicio] .marcas .bt-logo{filter:invert(1) hue-rotate(180deg)}
+  [data-aba=inicio] .marcas .bt-logo{border-color:rgba(10,17,15,.15)}
+  [data-aba=inicio] .carteirinha{background:#fff}
+  [data-aba=inicio] .ola p{color:#66746F}
+  [data-aba=inicio] .barra{background:var(--papel)}
+  [data-aba=inicio] .dia{color:#86928E}
+  [data-aba=inicio] .dia.on{background:#fff;color:var(--tinta);box-shadow:0 8px 20px rgba(10,17,15,.07)}
+  [data-aba=inicio] .dia.on b{color:var(--tinta)}
+  [data-aba=inicio] .dia .pt{background:#0B3A33}
+  [data-aba=inicio] main{padding:0}
+  .heroi{position:relative;display:block;width:calc(100% - 28px);margin:6px 14px 0;height:250px;border-radius:30px;overflow:hidden;color:#fff;text-align:left;background:#10201B;padding:0}
+  .heroi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+  .heroi::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,14,11,.88),rgba(4,14,11,0) 62%)}
+  .heroi div{position:absolute;z-index:1;left:20px;right:20px;bottom:18px}
+  .heroi h2{margin:0;font-size:34px;font-weight:400;line-height:1}.heroi p{margin:6px 0 0;font-size:15px;opacity:.85}
+  .numeros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 14px 0}
+  .numero{background:#fff;border-radius:26px;padding:15px 16px 14px;text-align:left;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;color:var(--tinta);min-width:0}
+  .numero small{font-size:13.5px;color:#6C7974}
+  .numero b{font-size:44px;font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .numero b i{font-style:normal;font-size:18px;color:#8B9792;letter-spacing:0;margin-left:3px}
+  .numero span{font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .numero span.emos{font-size:19px;letter-spacing:3px}
+  .folha-escura{margin-top:18px;background:var(--fundo);color:var(--cal);border-radius:36px 36px 0 0;padding:24px 0 calc(116px + env(safe-area-inset-bottom));min-height:300px}
+  .sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 20px;margin:0 0 12px}
+  .sec h2{margin:0;font-size:25px;font-weight:400}
+  .sec button{font-size:14.5px;color:var(--mut);padding:6px 0}
+  .carrossel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:0 20px 4px;scrollbar-width:none}
+  .carrossel::-webkit-scrollbar{display:none}
+  .carrossel .orbe{flex:0 0 148px;scroll-snap-align:start}
+
+  /* ---------- CARTÕES COM LUZ ---------- */
+  .orbe{position:relative;display:block;aspect-ratio:4/5;border-radius:30px;overflow:hidden;text-align:left;padding:0;color:#fff;background:#0E1B16;isolation:isolate}
+  .orbe svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+  .orbe b{position:absolute;left:15px;right:44px;top:14px;font-weight:500;font-size:17px;line-height:1.1;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .orbe small{position:absolute;left:15px;right:12px;bottom:13px;font-size:13px;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  .orbe i{position:absolute;right:11px;top:11px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+  .orbe.meu i{background:var(--areia);color:var(--tinta);font-weight:700}
+  .orbe.fechado{color:#C6CFCB}
+
+  /* ---------- PROGRAMA ---------- */
+  .grupo-ttl{display:flex;justify-content:space-between;align-items:baseline;margin:26px 2px 12px;font-size:21px;font-weight:400}
+  .grupo-ttl small{font-size:13.5px;color:var(--mut)}
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vistas{margin-top:8px;background:var(--c1)}.vistas button.on{background:var(--papel);color:var(--tinta)}
+  .item{background:var(--c1);border-radius:24px}.item b{font-size:16px}
+  .faixa>time{font-weight:400;font-size:17px;color:var(--cal)}
+  .um{width:46px;height:46px;font-weight:400}
+  .item.meu{background:var(--c1);box-shadow:inset 0 0 0 1px var(--areia)}
+
+  /* ---------- TELA DA ATIVIDADE ---------- */
+  #tela{position:fixed;inset:0;z-index:20;background:var(--fundo);color:var(--cal);overflow-y:auto;display:none;animation:sobe .25s ease-out}
+  #tela.show{display:block}
+  .t-in{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+  .t-capa{position:relative;height:min(46vh,400px);min-height:290px;flex:none;isolation:isolate;overflow:hidden}
+  .t-capa>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+  .t-capa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:grayscale(1) contrast(1.05);mix-blend-mode:luminosity;opacity:.72}
+  .t-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--fundo) 2%,rgba(6,13,11,0) 58%)}
+  .t-volta{position:absolute;z-index:2;left:16px;top:calc(14px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:24px;line-height:1}
+  .t-nome{position:absolute;z-index:1;left:22px;right:22px;bottom:4px}
+  .t-nome h2{margin:0;font-size:42px;font-weight:300;line-height:1;letter-spacing:-.03em}.t-nome p{margin:8px 0 0;color:#C9D4D0;font-size:15.5px}
+  .t-corpo{padding:18px 18px calc(24px + env(safe-area-inset-bottom));flex:1;display:flex;flex-direction:column;gap:14px}
+  .t-dias,.t-horas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+  .t-horas{flex-wrap:wrap;overflow:visible}
+  .pil{flex:none;border-radius:99px;padding:11px 17px;background:var(--c1);font-size:15px;color:var(--mut)}
+  .pil.on{background:var(--c2);color:var(--cal);box-shadow:inset 0 0 0 1px rgba(245,245,241,.35)}
+  .hr{min-width:76px;padding:11px 6px 10px;border-radius:22px;background:var(--c1);font-size:21px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1}
+  .hr small{display:block;font-size:11.5px;font-weight:500;color:var(--mut);margin-top:6px}
+  .hr.on{background:var(--papel);color:var(--tinta)}.hr.on small{color:#55635E}
+  .hr.meu small{color:var(--areia)}.hr.on.meu small{color:#0B3A33}
+  .hr.off{opacity:.45}
+  .t-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .t-dados div{background:var(--c1);border-radius:22px;padding:13px 12px;min-width:0}
+  .t-dados small{display:block;font-size:12.5px;color:var(--mut)}.t-dados b{display:block;font-size:22px;font-weight:300;line-height:1.15;margin-top:5px}
+  .t-dados b.txt{font-size:14px;font-weight:500;line-height:1.25}
+  .t-prof{display:flex;align-items:center;gap:12px;background:var(--c1);border-radius:99px;padding:8px 18px 8px 8px}
+  .t-prof span:last-child{min-width:0}.t-prof b{display:block;font-weight:500;line-height:1.15}.t-prof small{font-size:13px;color:var(--mut)}
+  #tela .turma{margin-top:0;border:0;padding:0}
+  .t-regra{margin:0;text-align:center;font-size:12.5px;color:var(--mut)}
+  .t-cta{margin-top:auto;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+  .t-cta button{width:100%;border-radius:99px;padding:19px;font-size:17px;font-weight:600;background:var(--areia);color:var(--tinta);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+  .t-cta button.leve{background:var(--c2);color:var(--cal)}.t-cta button.off{background:var(--c2);color:var(--mut)}
+  .t-cta p{margin:0;text-align:center;font-size:12.5px;color:var(--mut)}
+
+  /* ---------- MINHA AGENDA (caminho) ---------- */
+  .rota{position:relative;margin-top:14px}
+  .rota::before{content:"";position:absolute;left:37px;top:30px;bottom:30px;width:1px;background:linear-gradient(var(--areia),rgba(240,214,160,.08))}
+  .no{position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:9px 0}
+  .no .orbe{flex:none;width:76px;aspect-ratio:1;border-radius:26px}
+  .no span{min-width:0}.no time{display:block;font-size:30px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+  .no b{display:block;font-weight:500;font-size:16.5px;margin-top:4px;line-height:1.15}.no small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+  .no.apagado{opacity:.55}
+  .convite{margin-top:22px;text-align:center;padding:34px 22px;border-radius:32px;background:var(--c1)}
+  .convite .orbe{width:128px;aspect-ratio:1;margin:0 auto 18px;border-radius:40px}
+  .convite h3{margin:0;font-size:24px;font-weight:400}.convite p{margin:8px 0 18px;color:var(--mut)}
+  .convite .bt{width:100%}
+
+  .regras:empty{display:none}
+  #tela.show~.toast{bottom:calc(128px + env(safe-area-inset-bottom))}
+
+  /* ---------- CARTEIRA ---------- */
+  .tk{border-radius:32px}.tk-topo{min-height:170px}.tk-topo img{filter:saturate(.75)}
+  .tk-dia{background:var(--papel);border-radius:22px}.tk-dia b{font-weight:300;font-size:34px}
+  .tk-nome h3{font-weight:400;font-size:26px}
+  .termo-uso.ok{background:var(--c1)}
+  .folha{border-radius:36px 36px 0 0}.folha h4{font-weight:400}
+  @media(min-width:700px){.folha{border-radius:36px}}
+
   /* ---------- COMPUTADOR ---------- */
   @media(min-width:900px){
-    .capa .card{min-height:260px;padding:28px}.capa h2{font-size:44px}
-    .abas-atv{justify-content:center}.abas-atv button{flex:0 0 100px}
     #avisoBox .bilhetes{max-width:560px}
-    main{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}main>:not(.atv):not(.tk){grid-column:1/-1}
-    .vistas,.quadro,.form-perfil{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
+    [data-aba=minhas] main{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}[data-aba=minhas] main>:not(.tk){grid-column:1/-1}
+    .heroi,.numeros,.dias,.folha-escura .sec{max-width:720px;margin-left:auto;margin-right:auto}.heroi{height:340px}
+    .vistas,.quadro,.form-perfil,.rota,.convite,.grupo-ttl,.grade{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
     .ficha,.menu{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
     .foto{height:200px}
   }
@@ -318,19 +434,19 @@
   </header>
   <div class="ola"><h1 id="ola"></h1><p id="olaSub"></p></div>
   <div class="barra" id="barra"><div class="dias" id="dias"></div></div>
-  <div class="capa" id="capa"><div class="card"><img id="capaFoto" alt=""><h2 id="capaTit"></h2><p id="capaSub"></p></div></div>
-  <div class="abas-atv" id="filtros"></div>
   <div id="avisoBox"></div>
   <main id="lista"><div class="carregando">Carregando agenda…</div></main>
   <div class="regras" id="regras"></div>
 
   <nav class="abas">
-    <button id="abaAgenda" class="on"><span>Aulas</span></button>
-    <button id="abaMinhas"><span>Carteira</span><span class="badge" id="qtdMinhas" style="display:none"></span></button>
-    <button id="abaPerfil"><span>Perfil</span></button>
+    <button id="abaInicio" class="on"><span>Início</span></button>
+    <button id="abaAgenda"><span>Programa</span></button>
+    <button id="abaRota"><span>Agenda</span><span class="badge" id="qtdMinhas" style="display:none"></span></button>
+    <button id="abaMinhas"><span>Carteira</span></button>
   </nav>
 </section>
 
+<div id="tela" role="dialog" aria-modal="true" aria-label="Atividade"></div>
 <div class="modal" id="modal"><div class="folha" id="folha"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -384,7 +500,7 @@
     return "Não foi possível concluir agora. Verifique sua internet e tente de novo.";
   }
 
-  let token = null, dados = null, diaSel = null, catSel = "Tudo", aba = "agenda", ocupado = false, carregadoEm = Date.now();
+  let token = null, dados = null, diaSel = null, catSel = "Tudo", aba = "inicio", ocupado = false, carregadoEm = Date.now();
   try { token = localStorage.getItem("mard_token3"); localStorage.removeItem("mard_token"); localStorage.removeItem("mard_token2"); } catch (e) {}
 
   $("#subtitulo").textContent = CFG.SUBTITULO;
@@ -449,7 +565,7 @@
     token = data.token; try { localStorage.setItem("mard_token3", token); } catch (e) {}
     iniciarApp();
   });
-  const sair = async () => {
+  const sair = async () => { fecharTela(); aba = "inicio";
     if (token) await sb.rpc("cliente_sair", { p_token: token });
     aba = "agenda"; marcarAba();
     token = null; dados = null; try { localStorage.removeItem("mard_token3"); } catch (e) {}
@@ -501,69 +617,165 @@
 
   function render() {
     if (!dados) return;
-    const agenda = aba === "agenda", aulas = dados.aulas, minhas = aulas.filter(a => a.inscritos.length);
-    
+    const aulas = dados.aulas, minhas = aulas.filter(a => a.inscritos.length), comDias = aba === "inicio" || aba === "agenda" || aba === "rota";
+    $("#app").dataset.aba = aba;
     const q = $("#qtdMinhas"); q.textContent = minhas.length; q.style.display = minhas.length ? "inline" : "none";
-
-    const pagas = PAGAS.filter(([t]) => aulas.some(a => a.tipo_exigido === t));
-    const abas = [["Tudo", "Tudo"], ...[...new Set([...aulas.filter(a => !a.tipo_exigido).map(a => a.categoria), ...extras().map(x => x.cat).filter(c => c !== "Experiências")])].sort((x, y) => ORDEM.indexOf(x) - ORDEM.indexOf(y)).map(c => [c, c]), ...pagas];
-    if (!abas.some(x => x[0] === catSel)) catSel = "Tudo";
     const dias = [...new Map(aulas.map(a => [chaveDia(a.inicio), a.inicio])).entries()];
-    const tem = k => aulas.some(a => chaveDia(a.inicio) === k && daAba(a, catSel)) || extrasDe(k, catSel).length > 0;
-    if (!diaSel || !dias.some(d => d[0] === diaSel) || !tem(diaSel)) { const d = dias.find(x => tem(x[0])); diaSel = d ? d[0] : null; }
+    if (!diaSel || !dias.some(d => d[0] === diaSel)) diaSel = dias.length ? dias[0][0] : null;
 
-    const dv = $("#dias"), rolD = dv.scrollLeft; dv.replaceChildren(); $("#barra").style.display = agenda ? "" : "none";
-    dias.forEach(([k, iso]) => { const b = el("button", "dia" + (k === diaSel ? " on" : "") + (tem(k) ? "" : " sem")); b.disabled = !tem(k); b.setAttribute("aria-pressed", k === diaSel);
-      b.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", ""))); b.appendChild(el("b", null, fmt(iso, { day: "2-digit" })));
+    const dv = $("#dias"); dv.replaceChildren(); $("#barra").style.display = comDias ? "" : "none";
+    dias.forEach(([k, iso]) => { const b = el("button", "dia" + (k === diaSel ? " on" : "")); b.type = "button"; b.setAttribute("aria-pressed", k === diaSel);
+      b.appendChild(el("b", null, fmt(iso, { day: "2-digit" }))); b.appendChild(el("small", null, fmt(iso, { weekday: "short" }).replace(".", "")));
       if (minhas.some(a => chaveDia(a.inicio) === k)) { b.appendChild(el("i", "pt")); b.setAttribute("aria-label", fmt(iso, { weekday: "long", day: "2-digit" }) + ", com reserva"); }
-      b.onclick = () => { diaSel = k; render(); window.scrollTo({ top: 0 }); }; dv.appendChild(b); });
-    dv.scrollLeft = rolD;
-    const fv = $("#filtros"), rolF = fv.scrollLeft; fv.replaceChildren(); fv.style.display = agenda ? "flex" : "none";
-    abas.forEach(([t, nome]) => { const b = el("button", t === catSel ? "on" : ""); b.append(ICONE(t), el("span", null, nome)); b.setAttribute("aria-pressed", t === catSel);
-      b.onclick = () => { catSel = t; render(); window.scrollTo({ top: 0 }); const on = $("#filtros .on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" }); }; fv.appendChild(b); });
-    fv.scrollLeft = rolF;
+      b.onclick = () => { diaSel = k; render(); }; dv.appendChild(b); });
 
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
-    const paga = pagas.some(([t]) => t === catSel), tm = agenda && diaSel && (CFG.TEMAS || {})[diaMes(aulas.find(a => chaveDia(a.inicio) === diaSel).inicio)];
-    if (agenda && !dados.termos_ok) av.appendChild(campoTermo());
+    if (aba === "inicio" && !dados.termos_ok) av.appendChild(campoTermo());
     const eu = nomeReal(dados.eu.nome);
     const bEu = $("#btnEu"), mf = dados.social && (dados.social.meus[dados.eu.id] || {}).foto; bEu.textContent = eu ? iniciais(eu) : "EU"; if (mf) imagem(bEu, mf);
-    $("#ola").textContent = agenda ? (eu ? `Oi, ${primeiro(eu)}` : "Oi!") : aba === "perfil" ? "Meu perfil" : "Minha carteira";
-    $("#olaSub").textContent = agenda ? (CFG.SUBTITULO || "") : aba === "perfil" ? "Seus dados e avisos" : "Seus ingressos e aulas de cada dia";
-    capa(agenda && diaSel ? (tm ? tm[0] : fmt(aulas.find(a => chaveDia(a.inicio) === diaSel).inicio, { weekday: "long" })) : null, tm ? tm[1] : "", agenda && diaSel ? FOTO_DIA[diaMes(aulas.find(a => chaveDia(a.inicio) === diaSel).inicio)] : null);
-    if (agenda && diaSel && !paga) av.append(...jogos(diaSel));
+    $("#ola").textContent = { inicio: eu ? `Olá, ${primeiro(eu)}` : "Olá", agenda: "Programa", rota: "Minha agenda", minhas: "Carteira", perfil: "Perfil" }[aba];
+    $("#olaSub").textContent = { inicio: CFG.SUBTITULO || "", agenda: "", rota: "", minhas: "", perfil: "" }[aba];
+    $("#olaSub").style.display = aba === "inicio" ? "" : "none";
     const nIng = totalIngressos(); $("#btnCart").textContent = `🎟️ ${nIng}`; $("#btnCart").setAttribute("aria-label", `Minha carteira: ${plural(nIng, "ingresso", "ingressos")}`);
 
-    const lista = $("#lista"); lista.replaceChildren();
-    if (agenda) {
-      const doDia = aulas.filter(a => chaveDia(a.inicio) === diaSel && daAba(a, catSel));
-      lista.appendChild(seletorVista());
-      const soltos = extrasDe(diaSel, catSel);
-      if (!doDia.length && !soltos.length) lista.appendChild(el("div", "vazio", "Nenhuma atividade disponível para o seu ingresso."));
-      if (vista === "quadro") lista.appendChild(quadro(doDia, soltos));
-      else {
-      const grupos = new Map(); doDia.forEach(a => { const k = a.tipo_exigido || a.atividade; grupos.has(k) ? grupos.get(k).push(a) : grupos.set(k, [a]); });
-      const pos = as => { const i = PAGAS.findIndex(p => p[0] === as[0].tipo_exigido); return i < 0 ? ORDEM.indexOf(as[0].categoria) : 50 + i; };
-      [...grupos.values()].sort((x, y) => pos(x) - pos(y)).forEach(as => lista.appendChild(cartaoAtv(as)));
-      if (soltos.length) lista.appendChild(quadro([], soltos));
-      }
-    } else if (aba === "perfil") {
-      lista.append(...telaPerfil());
-    } else {
+    const lista = $("#lista"), rol = [...lista.querySelectorAll(".carrossel")].map(c => c.scrollLeft); lista.replaceChildren();
+    if (aba === "inicio") { lista.append(...telaInicio()); const c = lista.querySelector(".carrossel"); if (c && rol.length) c.scrollLeft = rol[0]; }
+    else if (aba === "agenda") lista.append(...telaPrograma());
+    else if (aba === "rota") lista.append(...telaRota());
+    else if (aba === "perfil") lista.append(...telaPerfil());
+    else {
       const exc = (dados.exclusivos || []).filter(x => x.qtd > 0), ing = (dados.ingressos || []).filter(x => x.qtd > 0 && !exc.some(e => e.tipo === x.tipo));
       if (ing.length) { const w = el("div", "passes"); ing.forEach(x => { const d = el("div", "passe"); d.appendChild(el("b", null, "🎟️ " + x.qtd + "×")); d.appendChild(document.createTextNode(" " + x.tipo)); w.appendChild(d); }); lista.appendChild(w); }
       if (exc.length) { const g = el("div", "extras"); exc.forEach(x => { for (let i = 0; i < Math.min(x.qtd, 12); i++) g.appendChild(cupom(" pago", "1", x.tipo, i < x.usados)); }); lista.appendChild(g); }
       lista.appendChild(campoTermo());
       dias.forEach(([k, iso]) => { const doDia = aulas.filter(a => chaveDia(a.inicio) === k); if (doDia.some(a => a.direito > 0 || a.inscritos.length)) lista.appendChild(ingressoDoDia(k, iso, doDia)); });
     }
-
-    const c = dados.config, r = [];
-    if (c.max_por_dia) r.push(`Até ${c.max_por_dia} aulas por pessoa por dia. Escuna, Wakeboard e Caiaque não contam.`);
-    if (pagas.length) r.push("Wakeboard e Caiaque: 1 ingresso vale 1 reserva, somente no dia comprado.");
-    if (c.cancelar_ate_min) r.push(`Cancele até ${c.cancelar_ate_min % 60 === 0 ? plural(c.cancelar_ate_min / 60, "hora", "horas") : c.cancelar_ate_min + " min"} antes.`);
-    r.push("Chegue 10 minutos antes. Fotos ilustrativas.");
-    $("#regras").textContent = agenda ? r.join(" ") : "";
+    $("#regras").textContent = "";
+    if (tela) renderTela();
   }
+
+  // ---------- ARTE: formas de luz com as cores de Paraty ----------
+  const LUZ = { mar: ["#06241F", "#1F8C78", "#BDEFD9"], sol: ["#2B1D08", "#A9772C", "#F7E2AE"], mata: ["#0B2112", "#4E7F35", "#D3E99A"], coral: ["#2A100C", "#A9482F", "#F6BCA2"], noite: ["#0A1420", "#2F5E8C", "#BBD8EE"], cinza: ["#151918", "#4A5250", "#AEB6B3"] };
+  const FORMAS = {
+    onda: "M-10 72 C18 46 38 92 62 66 S98 44 112 58 L112 130 L-10 130Z",
+    sol: "M50 40 a27 27 0 1 0 .1 0Z M-10 88 C30 78 70 98 110 84 L110 130 L-10 130Z",
+    serra: "M-10 104 L24 58 L40 76 L63 42 L110 104 L110 130 L-10 130Z",
+    folha: "M50 112 C10 96 12 56 50 38 C88 56 90 96 50 112Z M50 112 C28 108 4 92 2 66 C28 68 46 86 50 112Z M50 112 C72 108 96 92 98 66 C72 68 54 86 50 112Z",
+    pulso: "M50 46 C78 40 94 66 84 88 C74 112 34 118 18 96 C4 76 22 52 50 46Z"
+  };
+  const ARTES = [["escuna", "sol", "onda"], ["wake", "noite", "onda"], ["caiaque", "mar", "onda"], ["stand", "mar", "onda"], ["yoga", "mata", "folha"], ["pilates", "mar", "folha"], ["along", "mata", "pulso"],
+    ["bike", "sol", "sol"], ["corrida", "coral", "serra"], ["torneio", "coral", "sol"], ["campeonato", "coral", "sol"], ["tennis", "sol", "pulso"], ["futevolei", "mar", "sol"], ["volei", "noite", "sol"], ["funcional", "coral", "pulso"],
+    ["academia", "mata", "serra"], ["capoeira", "sol", "pulso"], ["trekking", "mata", "serra"], ["sunset", "coral", "sol"], ["livre", "mar", "pulso"]];
+  let nArte = 0;
+  function arte(nome, apagada) {
+    const t = semAcento(nome), m = ARTES.find(x => t.includes(x[0])) || ["", "mar", "pulso"], [f, meio, luz] = LUZ[apagada ? "cinza" : m[1]], id = "l" + (++nArte);
+    const d = document.createElement("div");
+    d.innerHTML = `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${id}a" cx="50%" cy="68%" r="75%"><stop offset="0" stop-color="${meio}"/><stop offset="1" stop-color="${f}"/></radialGradient><linearGradient id="${id}b" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${luz}"/><stop offset=".75" stop-color="${meio}" stop-opacity=".35"/></linearGradient><filter id="${id}c" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter></defs><rect width="100" height="125" fill="url(#${id}a)"/><path d="${FORMAS[m[2]]}" fill="url(#${id}b)" filter="url(#${id}c)"/></svg>`;
+    return d.firstChild;
+  }
+  const nomeAtv = a => a.tipo_exigido ? infoPaga(a.tipo_exigido).nome : a.atividade;
+  const chaveAtv = a => a.tipo_exigido || a.atividade;
+  function porAtividade(lista) { const g = new Map(); lista.forEach(a => { const k = chaveAtv(a); g.has(k) ? g.get(k).push(a) : g.set(k, [a]); }); return [...g.entries()]; }
+  function cartaoLuz(k, as) {
+    const meu = as.some(a => a.inscritos.length), abertos = as.filter(a => acao(a).cls !== "off").length, b = el("button", "orbe" + (meu ? " meu" : "")); b.type = "button";
+    b.appendChild(arte(k)); b.appendChild(el("b", null, nomeAtv(as[0]))); b.appendChild(el("i", null, meu ? "✓" : "→"));
+    const meus = as.filter(a => a.inscritos.length).map(a => hora(a.inicio));
+    b.appendChild(el("small", null, meu ? `Reservado ${meus.join(" e ")}` : abertos ? plural(abertos, "horário", "horários") : { Lotada: "Lotada", Conflito: "Choca com outra aula", Limite: "Limite do dia", Encerrada: "Encerrada", Usado: "Ingresso em uso" }[acao(as[0]).txt] || "Indisponível"));
+    b.onclick = () => abrirTela(k); return b;
+  }
+  function cartaoFechado(nome, xs) {
+    const b = el("button", "orbe fechado"); b.type = "button"; b.appendChild(arte(nome, true)); b.appendChild(el("b", null, nome)); b.appendChild(el("i", null, "🔒"));
+    b.appendChild(el("small", null, `${xs.map(x => x.ini).join(" e ")} · ${xs[0].situacao}`));
+    b.onclick = () => modal(nome, [...xs.map(x => `${x.ini} às ${x.fim} · ${x.local}`), xs[0].situacao], [["Fechar", "btn-sec"]]); return b;
+  }
+  const soltosDoDia = () => { const g = new Map(); extrasDe(diaSel, "Tudo").forEach(x => { g.has(x.nome) ? g.get(x.nome).push(x) : g.set(x.nome, [x]); }); return [...g.entries()]; };
+  const doDiaSel = () => dados.aulas.filter(a => chaveDia(a.inicio) === diaSel);
+
+  // ---------- INÍCIO ----------
+  function telaInicio() {
+    const doDia = doDiaSel(), iso = doDia.length ? doDia[0].inicio : null; if (!iso) return [el("div", "vazio", "Nenhuma atividade disponível para o seu ingresso.")];
+    const tm = (CFG.TEMAS || {})[diaMes(iso)] || [fmt(iso, { weekday: "long" }), ""], [ft, foco] = FOTO_DIA[diaMes(iso)] || ["entrada", "50%"];
+    const h = el("button", "heroi"), im = new Image(), t = el("div"); h.type = "button"; im.alt = ""; im.src = `fotos/${ft}.webp`; im.style.objectPosition = "50% " + foco;
+    t.appendChild(el("h2", null, tm[0])); t.appendChild(el("p", null, tm[1])); h.append(im, t); h.onclick = () => $("#abaAgenda").onclick();
+    const n = el("div", "numeros"), max = MAXDIA(), usados = dados.pessoas.reduce((s, p) => s + Math.min(max, doDia.filter(o => !o.tipo_exigido && o.inscritos.includes(p.id)).length), 0), total = max * dados.pessoas.length, livres = total - usados;
+    const c1 = el("button", "numero"); c1.type = "button"; c1.appendChild(el("small", null, "Aulas livres"));
+    const b1 = el("b", null, max ? String(livres) : "∞"); if (max) b1.appendChild(el("i", null, `de ${total}`)); c1.appendChild(b1);
+    c1.appendChild(el("span", "emos", max && total <= 6 ? "🎟️".repeat(livres) + "✅".repeat(usados) : "🎟️")); c1.onclick = () => $("#abaMinhas").onclick();
+    const agora = new Date(dados.agora).getTime() + (Date.now() - carregadoEm);
+    const prox = dados.aulas.filter(a => a.inscritos.length && new Date(fim(a)).getTime() > agora).sort((a, b) => a.inicio < b.inicio ? -1 : 1)[0];
+    const c2 = el("button", "numero"); c2.type = "button"; const outroDia = prox && fmt(prox.inicio, { day: "2-digit" }) !== fmt(iso, { day: "2-digit" }); c2.appendChild(el("small", null, outroDia ? `Próxima aula, dia ${fmt(prox.inicio, { day: "2-digit" })}` : "Próxima aula"));
+    const b2 = el("b", null, prox ? hora(prox.inicio) : "–"); c2.appendChild(b2);
+    c2.appendChild(el("span", null, prox ? nomeAtv(prox) : "Escolha a primeira")); c2.onclick = () => prox ? $("#abaRota").onclick() : $("#abaAgenda").onclick();
+    n.append(c1, c2);
+    const esc = el("section", "folha-escura"), sec = el("div", "sec"), ver = el("button", null, "Ver tudo"), car = el("div", "carrossel"); ver.type = "button"; ver.onclick = () => $("#abaAgenda").onclick();
+    sec.append(el("h2", null, "Programa do dia"), ver);
+    porAtividade(doDia).forEach(([k, as]) => car.appendChild(cartaoLuz(k, as)));
+    soltosDoDia().forEach(([nome, xs]) => car.appendChild(cartaoFechado(nome, xs)));
+    esc.append(sec, car);
+    return [h, n, esc];
+  }
+
+  // ---------- PROGRAMA ----------
+  const GRUPOS = [["Corpo e mente", a => !a.tipo_exigido && a.categoria === "Wellness"], ["Treinos", a => !a.tipo_exigido && (a.categoria === "Treinos" || a.categoria === "Esporte")],
+    ["Na areia", a => !a.tipo_exigido && (a.categoria === "Clínicas" || a.categoria === "Mini campeonato")], ["No mar", a => !!a.tipo_exigido], ["Experiências", a => !a.tipo_exigido]];
+  function telaPrograma() {
+    const doDia = doDiaSel(), out = [seletorVista()];
+    if (vista === "quadro") { out.push(quadro(doDia, extrasDe(diaSel, "Tudo"))); return out; }
+    let resta = porAtividade(doDia);
+    GRUPOS.forEach(([titulo, teste]) => { const g = resta.filter(([, as]) => teste(as[0])); resta = resta.filter(x => !g.includes(x)); if (!g.length) return;
+      const h = el("h2", "grupo-ttl", titulo); h.appendChild(el("small", null, plural(g.length, "atividade", "atividades"))); const d = el("div", "grade"); g.forEach(([k, as]) => d.appendChild(cartaoLuz(k, as))); out.push(h, d); });
+    const s = soltosDoDia(); if (s.length) { const d = el("div", "grade"); s.forEach(([nome, xs]) => d.appendChild(cartaoFechado(nome, xs))); out.push(el("h2", "grupo-ttl", "Também no dia"), d); }
+    return out;
+  }
+
+  // ---------- MINHA AGENDA ----------
+  function telaRota() {
+    const meus = doDiaSel().filter(a => a.inscritos.length).sort((a, b) => a.inicio < b.inicio ? -1 : 1);
+    if (!meus.length) { const c = el("div", "convite"), o = el("div", "orbe"), b = el("button", "bt", "Ver o programa"); o.appendChild(arte("yoga")); b.type = "button"; b.onclick = () => $("#abaAgenda").onclick();
+      c.append(o, el("h3", null, "Seu dia está livre"), el("p", null, "Escolha uma aula para começar."), b); return [c]; }
+    const r = el("div", "rota");
+    meus.forEach(a => { const b = el("button", "no"), o = el("span", "orbe"), t = el("span"), pf = acharProf(a.instrutor); b.type = "button"; o.appendChild(arte(chaveAtv(a)));
+      t.appendChild(el("time", null, hora(a.inicio))); t.appendChild(el("b", null, nomeAtv(a))); t.appendChild(el("small", null, [pf ? pf.nome : a.instrutor, a.local].filter(Boolean).join(" · ")));
+      if (dados.pessoas.length > 1) t.appendChild(el("small", null, textoMeu(a)));
+      b.append(o, t); b.onclick = () => abrirTela(chaveAtv(a), a.id); r.appendChild(b); });
+    return [r];
+  }
+
+  // ---------- TELA DA ATIVIDADE ----------
+  let tela = null; // { k: atividade, dia, id: horário escolhido }
+  function abrirTela(k, id) { tela = { k, dia: diaSel, id: id || null }; history.pushState({ tela: 1 }, ""); renderTela(); $("#tela").scrollTop = 0; }
+  function fecharTela() { tela = null; $("#tela").classList.remove("show"); $("#tela").replaceChildren(); document.body.style.overflow = ""; }
+  window.addEventListener("popstate", () => { if (tela) { fecharModal(); fecharTela(); } });
+  function renderTela() {
+    const todas = dados.aulas.filter(a => chaveAtv(a) === tela.k); if (!todas.length) return fecharTela();
+    const dias = [...new Map(todas.map(a => [chaveDia(a.inicio), a.inicio])).entries()];
+    if (!dias.some(d => d[0] === tela.dia)) tela.dia = dias[0][0];
+    const as = todas.filter(a => chaveDia(a.inicio) === tela.dia).sort((a, b) => a.inicio < b.inicio ? -1 : 1);
+    let a = as.find(x => x.id === tela.id) || as.find(x => x.inscritos.length) || as.find(x => acao(x).cls !== "off") || as[0]; tela.id = a.id;
+    const x = acao(a), pf = acharProf(a.instrutor), meu = a.inscritos.length > 0, cont = el("div", "t-in"), capa = el("header", "t-capa"), corpo = el("div", "t-corpo");
+    const volta = el("button", "t-volta", "←"); volta.type = "button"; volta.setAttribute("aria-label", "Voltar"); volta.onclick = () => history.back();
+    const ex = (CFG.EXPLICA || []).find(y => semAcento(a.tipo_exigido || a.atividade).includes(y[0])), nm = el("div", "t-nome");
+    nm.appendChild(el("h2", null, nomeAtv(a))); const preco = a.tipo_exigido && infoPaga(a.tipo_exigido).preco, frase = [ex && ex[1], preco].filter(Boolean).join(" · "); if (frase) nm.appendChild(el("p", null, frase));
+    const im = foto(a); im.loading = "eager"; capa.append(arte(tela.k), im, volta, nm);
+    if (dias.length > 1) { const d = el("div", "t-dias"); dias.forEach(([k, iso]) => { const b = el("button", "pil" + (k === tela.dia ? " on" : ""), `${fmt(iso, { weekday: "short" }).replace(".", "")} ${fmt(iso, { day: "2-digit" })}`); b.type = "button"; b.onclick = () => { tela.dia = k; tela.id = null; diaSel = k; render(); }; d.appendChild(b); }); corpo.appendChild(d); }
+    const hs = el("div", "t-horas");
+    as.forEach(o => { const y = acao(o), m = o.inscritos.length > 0, b = el("button", "hr" + (o.id === a.id ? " on" : "") + (m ? " meu" : y.cls === "off" ? " off" : ""), hora(o.inicio)); b.type = "button"; b.setAttribute("aria-pressed", o.id === a.id);
+      b.appendChild(el("small", null, m ? "✓ seu" : y.cls === "off" ? y.txt : plural(y.livres, "vaga", "vagas"))); b.onclick = () => { tela.id = o.id; renderTela(); }; hs.appendChild(b); });
+    corpo.appendChild(hs);
+    const dd = el("div", "t-dados");
+    [["Duração", `${a.duracao_min} min`], ["Vagas", String(x.livres)], ["Local", a.local || "A confirmar"]].forEach(([r, v], i) => { const c = el("div"); c.appendChild(el("small", null, r)); c.appendChild(el("b", i === 2 ? "txt" : "", v)); dd.appendChild(c); });
+    corpo.appendChild(dd);
+    if (a.instrutor) { const p = el("div", "t-prof"), t = el("span"); t.appendChild(el("b", null, pf ? pf.nome : a.instrutor)); t.appendChild(el("small", null, pf && pf.funcao || "Professor")); p.append(rosto(a.instrutor), t); corpo.appendChild(p); }
+    if (a.observacao) corpo.appendChild(el("p", null, a.observacao));
+    corpo.appendChild(turma(a));
+    const cta = el("div", "t-cta"), txt = meu ? (x.txt === "Alterar" ? "Alterar reserva" : x.txt === "Cancelar" ? "Cancelar reserva" : "Reserva confirmada") : x.comprar ? "Comprar ingresso" : x.cls === "off" ? x.txt : `Reservar às ${hora(a.inicio)}`;
+    const bt = el("button", meu ? "leve" : x.cls === "off" ? "off" : "", txt); bt.type = "button"; bt.onclick = () => meu ? (x.ver || x.fn)() : rapido(a); cta.appendChild(bt); corpo.appendChild(cta);
+    const c = dados.config, regra = [a.tipo_exigido ? (a.tipo_exigido !== "Escuna" && "1 ingresso vale 1 reserva, no dia comprado.") : c.max_por_dia && `Até ${c.max_por_dia} aulas por pessoa por dia.`, c.cancelar_ate_min && `Cancele até ${c.cancelar_ate_min % 60 === 0 ? c.cancelar_ate_min / 60 + " h" : c.cancelar_ate_min + " min"} antes.`, "Foto ilustrativa."].filter(Boolean).join(" ");
+    corpo.insertBefore(el("p", "t-regra", regra), cta);
+    cont.append(capa, corpo);
+    const t = $("#tela"), pos = t.scrollTop; t.replaceChildren(cont); t.classList.add("show"); t.scrollTop = pos; document.body.style.overflow = "hidden";
+  }
+
   const nomeReal = n => /^ingresso \d+$/i.test(n || "") ? "" : (n || "").trim();
 
   // tela Perfil: quem sou, termo, turma, professores, avisos e sair
@@ -581,7 +793,6 @@
   }
   const plural = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
 
-  function capa(t, sub, ft) { $("#capa").style.display = t ? "" : "none"; if (!t) return; $("#capaTit").textContent = t[0].toUpperCase() + t.slice(1); $("#capaSub").textContent = sub; const [f, foco] = ft || ["entrada", "50%"], i = $("#capaFoto"), src = `fotos/${f}.webp`; if (i.getAttribute("src") !== src) i.src = src; i.style.objectPosition = "50% " + foco; }
   const FOTO_DIA = { "27/12": ["alongamento", "50%"], "28/12": ["caiaque", "55%"], "29/12": ["pilates", "60%"], "30/12": ["escuna", "45%"], "31/12": ["corrida", "18%"] }; // paisagem de cada dia
   // um ingresso por dia: foto e tema em cima, reservas embaixo do picote
   function ingressoDoDia(k, iso, doDia) {
@@ -632,7 +843,7 @@
   }
 
   // ---------- QUADRO DE HORÁRIOS ----------
-  let vista = "quadro"; try { vista = localStorage.getItem("mard_vista") || "quadro"; } catch (e) {}
+  let vista = "fotos"; try { vista = localStorage.getItem("mard_tela") || "fotos"; } catch (e) {}
   const EMOJI = { escuna: "⛵", wake: "🏄", caiaque: "🛶", corrida: "🏃" };
   // o que está na planilha e ainda não tem reserva; some quando a atividade é mostrada no painel
   function extras() {
@@ -650,8 +861,8 @@
   }
   function seletorVista() {
     const d = el("div", "vistas");
-    [["quadro", "🕘 Por horário"], ["fotos", "🖼️ Por atividade"]].forEach(([v, t]) => { const b = el("button", vista === v ? "on" : "", t); b.type = "button"; b.setAttribute("aria-pressed", vista === v);
-      b.onclick = () => { vista = v; try { localStorage.setItem("mard_vista", v); } catch (e) {} render(); }; d.appendChild(b); });
+    [["fotos", "Atividades"], ["quadro", "Horários"]].forEach(([v, t]) => { const b = el("button", vista === v ? "on" : "", t); b.type = "button"; b.setAttribute("aria-pressed", vista === v);
+      b.onclick = () => { vista = v; try { localStorage.setItem("mard_tela", v); } catch (e) {} render(); }; d.appendChild(b); });
     return d;
   }
   function item(a) {
@@ -805,29 +1016,6 @@
     i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.onerror = () => i.remove(); const n = k ? k[1] : "pilates"; i.style.objectPosition = FOCO[n] || "50%"; i.src = `fotos/${n}.webp`; return i;
   }
 
-  // um cartão por atividade no dia, com os horários em botões
-  function cartaoAtv(as) {
-    const a0 = as[0], pago = a0.tipo_exigido, p = pago ? infoPaga(pago) : null, c = el("section", "atv"), top = el("div", "foto"), tx = el("div", "txt");
-    const so = l => [...new Set(l.filter(Boolean))], profs = so(as.map(a => a.instrutor)).map(n => acharProf(n) || { nome: n });
-    const dur = so(as.map(a => a.duracao_min)).sort((x, y) => x - y), locais = so(as.map(a => a.local));
-    top.appendChild(el("h3", null, p ? p.nome : a0.atividade));
-    const ex = (CFG.EXPLICA || []).find(x => semAcento(pago || a0.atividade).includes(x[0])); if (ex) tx.appendChild(el("p", "ex", ex[1]));
-    tx.appendChild(el("p", null, p ? [p.preco || p.duracao, locais.join(", ")].filter(Boolean).join(", ") : [`${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`, locais.join(", ")].filter(Boolean).join(", ")));
-    const vales = pago ? (dados.exclusivos || []).filter(x => valeNa(x.tipo, a0)) : [], livre = vales.reduce((n, x) => n + Math.max(0, x.qtd - x.usados), 0);
-    if (pago === "Wakeboard") tx.appendChild(el("p", null, `${dur[0]} min, até ${a0.vagas} pessoas no barco`));
-    if (profs.length) { const d = el("div", "com"), rs = el("span", "rs"); profs.filter(x => x.foto).forEach(x => { const i = new Image(); i.src = x.foto; i.alt = ""; rs.appendChild(i); }); if (rs.childNodes.length) d.appendChild(rs); d.appendChild(el("span", null, (rs.childNodes.length ? "" : "com ") + profs.map(x => x.nome).join(" e "))); tx.appendChild(d); }
-    top.prepend(foto(a0)); top.append(ICONE(pago || a0.atividade)); c.append(top, tx);
-    if (vales.length) tx.appendChild(el("p", "tem", livre ? `Você tem ${plural(livre, "ingresso", "ingressos")} para usar` : "Seu ingresso já está reservado"));
-    const g = el("div", "horas"); let compra = null;
-    const jaTem = pago && !livre && as.some(a => acao(a).minha);
-    as.forEach(a => { const x = acao(a); if (jaTem && !x.minha) return; const off = x.cls === "off" && !x.minha, b = el("button", x.minha ? "meu" : off ? "off" : "", hora(a.inicio));
-      if (x.minha) b.appendChild(el("small", null, "Reservado")); else if (off) b.appendChild(el("small", null, x.txt)); else { const v = el("small", x.livres <= 5 ? "" : "folga", plural(x.livres, "vaga", "vagas")); b.appendChild(v); }
-      if (!off) b.appendChild(medidor(a));
-      b.setAttribute("aria-label", `${a.atividade}, ${hora(a.inicio)}, ${x.minha ? "reservado" : x.txt}, ${plural(x.livres, "vaga livre", "vagas livres")}`); b.onclick = () => rapido(a); g.appendChild(b); if (x.comprar && !compra) compra = a; });
-    c.appendChild(g);
-    if (compra) { const b = el("button", "bt leve", `Comprar ingresso para ${diaMes(a0.inicio)}`); b.onclick = () => comprarIngresso(compra); c.appendChild(b); }
-    return c;
-  }
 
   // escolher quem vai (cadastros do mesmo e-mail)
   function escolher(a, st) {
@@ -1027,10 +1215,10 @@
     }]], box);
   }
 
-  const ABAS = { agenda: "#abaAgenda", minhas: "#abaMinhas", perfil: "#abaPerfil" };
+  const ABAS = { inicio: "#abaInicio", agenda: "#abaAgenda", rota: "#abaRota", minhas: "#abaMinhas" };
   function marcarAba() { Object.entries(ABAS).forEach(([k, q]) => { $(q).classList.toggle("on", k === aba); $(q).setAttribute("aria-current", k === aba ? "page" : "false"); }); }
-  Object.entries(ABAS).forEach(([k, q]) => { $(q).prepend(ICONE(k === "minhas" ? "carteira" : k)); $(q).onclick = () => { aba = k; marcarAba(); render(); window.scrollTo({ top: 0 }); }; });
-  $("#btnEu").onclick = () => $("#abaPerfil").onclick();
+  Object.entries(ABAS).forEach(([k, q]) => { $(q).prepend(ICONE({ inicio: "Tudo", agenda: "Wellness", rota: "agenda", minhas: "carteira" }[k])); $(q).onclick = () => { aba = k; marcarAba(); render(); window.scrollTo({ top: 0 }); }; });
+  $("#btnEu").onclick = () => { aba = "perfil"; marcarAba(); render(); window.scrollTo({ top: 0 }); };
   $("#btnCart").onclick = () => $("#abaMinhas").onclick();
   setInterval(() => { if (token && dados && aba !== "perfil" && document.visibilityState === "visible" && !ocupado && !$("#modal").classList.contains("show")) carregar(true); }, 60000);
   document.addEventListener("visibilitychange", () => { if (token && dados && aba !== "perfil" && document.visibilityState === "visible" && !$("#modal").classList.contains("show")) carregar(true); });
