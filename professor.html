@@ -6,82 +6,96 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Mar'D Paraty · Professores da Arena</title>
-<meta name="theme-color" content="#0B3A33">
+<meta name="theme-color" content="#2B2A29">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--mata:#0B3A33;--mare:#2C6E63;--cal:#FAF8F3;--linho:#EFE9DC;--fio:#E4DCCB;--ouro:#B98A3C;--tinta:#16201E;--cinza:#5C6763;
-    --aula:#1B7A45; /* verde só nas aulas do professor escolhido */
-    --serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif}
+  /* Mar'D Paraty — carvão, barro rosado e branco; letra geométrica grande, foto com título por cima, ícones cheios em círculo */
+  :root{
+    --carvao:#2B2A29; --carvao2:#3B3937; --barro:#EFC0B2; --barro2:#F7E2DA; --tijolo:#9C4A37; --papel:#fff; --pedra:#F4F2F1; --fio:#D9D3CF; --cinza:#6E6966;
+    --tinta:var(--carvao); --ok:#3E6B4F; --verm:#9C3A2A; --mata:var(--carvao); --mare:var(--tijolo); --cal:var(--papel); --linho:var(--pedra); --ouro:var(--tijolo);
+    --sans:"Outfit",system-ui,-apple-system,sans-serif; --serif:var(--sans);
+  }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:var(--cal);color:var(--tinta);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+  html,body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased}
   button{font:inherit;cursor:pointer;border:0;color:inherit}
-  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-  header{background:var(--mata);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 15px;position:sticky;top:0;z-index:5}
-  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#B99A5B 0 25%,#8DB7C2 25% 50%,#17848C 50% 75%,#1E3A4A 75%)}
-  .w{max-width:1000px;margin:0 auto}
-  .topo{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#DCE9E4;min-height:36px}
-  .topo img{height:34px;display:block}
+  input{font:inherit}
+  :focus-visible{outline:2px solid var(--tijolo);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  .ico{display:block;width:24px;height:24px;fill:currentColor}
+  h1,h2,h3,h4{font-weight:400;letter-spacing:-.035em;text-wrap:balance}
+
+  :root{--aula:#3E6B4F} /* verde só nas aulas do professor escolhido */
+  .capa{position:relative;color:#fff;background:var(--carvao);overflow:hidden}
+  .capa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.22) saturate(.92)}
+  .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(35,28,25,.62),rgba(35,28,25,.2) 40%,rgba(35,28,25,.68))}
+  .capa .wrap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:232px;max-width:1080px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px 20px}
+  .topo{display:flex;align-items:center;justify-content:space-between}
   .marcas{display:flex;align-items:center;gap:13px}
-  .marcas .bt-logo{height:25px!important;width:auto;display:block;padding-left:13px;border-left:1px solid rgba(255,255,255,.25);box-sizing:content-box}
-  .dias{display:flex;gap:7px;margin-top:9px}
-  .dia{flex:1;min-width:0;padding:7px 4px 6px;border-radius:13px;background:rgba(255,255,255,.08);color:#DCE9E4;font-size:13px;line-height:1.3;text-align:center}
-  .dia::first-letter{text-transform:uppercase}
-  .dia b{display:block;font:500 22px/1.1 var(--serif);color:#fff}
-  .dia[aria-pressed=true]{background:var(--cal);color:var(--mata)}.dia[aria-pressed=true] b{color:var(--mata)}
-  .dia:disabled{opacity:.35;cursor:default}
-  /* pessoas, no lugar das abas do app dos clientes */
-  .gente{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:12px 10px 2px}
+  .marcas .bt-logo{height:24px;width:auto;display:block;padding-left:13px;border-left:1px solid rgba(255,255,255,.4);box-sizing:content-box}
+  .topo>span{font-size:15px}
+  .capa h1{margin:0;font-weight:300;font-size:clamp(42px,12.4vw,84px);line-height:.94;letter-spacing:-.05em}
+  .capa p{margin:9px 0 0;font-size:17px;font-weight:300}
+  .barra{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px dashed var(--fio);padding:max(10px,env(safe-area-inset-top)) 12px 10px}
+  .dias{display:flex;gap:6px;max-width:1032px;margin:0 auto}
+  .dia{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px 9px;border-radius:6px;background:var(--pedra);color:var(--cinza)}
+  .dia small{font-size:14px;line-height:1.2}.dia small::first-letter{text-transform:uppercase}
+  .dia b{font-weight:400;font-size:27px;line-height:1;letter-spacing:-.04em;color:var(--tinta)}
+  .dia.on{background:var(--carvao);color:#fff}.dia.on b{color:var(--barro)}
+  .dia small{display:none}.dia{font-size:14px;line-height:1.2;text-transform:capitalize}
+  .dia[aria-pressed=true]{background:var(--carvao);color:#fff}.dia[aria-pressed=true] b{color:var(--barro)}
+  .dia:disabled{opacity:.4;cursor:default}
+  .gente{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:14px 12px 0;max-width:1080px;margin:0 auto}
   .gente::-webkit-scrollbar{display:none}
-  .gente a{flex:0 0 66px;text-align:center;text-decoration:none;color:var(--cinza);font-size:13px;font-weight:600;line-height:1.25;border-radius:14px;padding:4px 0}
-  .rosto{width:48px;height:48px;margin:0 auto 6px;border-radius:50%;overflow:hidden;background:var(--linho);color:var(--mata);display:grid;place-items:center;font:600 16px var(--serif)}
-  .rosto img{width:100%;height:100%;object-fit:cover}
-  .gente a[aria-current]{color:var(--mata)}
-  .gente a[aria-current] .rosto{box-shadow:0 0 0 2px var(--cal),0 0 0 4px var(--ouro)}
-  main{padding:8px 16px 40px}
-  .quem h1{font:600 22px/1.15 var(--serif);letter-spacing:-.01em;margin:6px 4px 0}
-  .quem p{margin:4px 4px 0;font-size:14.5px;color:var(--cinza)}.quem b{color:var(--tinta)}
-  .cartoes{display:grid;gap:12px;margin-top:14px}
-  .cartao{display:flex;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(11,58,51,.05),0 6px 18px rgba(11,58,51,.06)}
-  .foto{position:relative;flex:0 0 104px;background:var(--mata)}
-  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .txt{flex:1;min-width:0;padding:12px 12px 13px 13px}
-  .txt h2{margin:0;font:600 18.5px/1.15 var(--serif);letter-spacing:-.01em;color:var(--mata);text-wrap:balance}
-  .txt p{margin:3px 0 0;font-size:13.5px;line-height:1.35;color:var(--cinza)}
-  @media(min-width:900px){.cartoes{grid-template-columns:1fr 1fr;gap:14px 16px}.foto{flex-basis:150px}}
-  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px;margin:10px 0 0;padding:0;list-style:none}
-  .horas.larga{grid-template-columns:repeat(2,1fr)}
-  .horas li{min-height:44px;background:#fff;border:1.5px solid var(--fio);border-radius:11px;padding:5px 0;text-align:center;font-size:15.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
-  .horas small{display:block;font-size:11.5px;font-weight:600;color:var(--cinza)}
-  .medidor{display:block;height:4px;margin:4px 9px 1px;border-radius:9px;background:#DCEAE2;overflow:hidden}
-  .medidor i{display:block;height:100%;border-radius:9px;background:#2C6E63}.medidor.quase i{background:#B98A35}.medidor.cheia i{background:#A8482F}
-  .meu .medidor{background:rgba(255,255,255,.3)}.meu .medidor i{background:#F3D9A4!important}
-  .meu .horas li{background:var(--aula);border-color:var(--aula);color:#fff}.meu .horas small{color:#fff}
-  .txt .com{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13.5px;font-weight:600;line-height:1.25;color:var(--tinta)}
-  .com .rs{display:flex;flex:none}.com .rs img{position:static;width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:var(--linho)}.com .rs img+img{margin-left:-9px}
-  .txt .obs{margin-top:8px;font-size:13px}
-  .sem{font:600 20px/1.3 var(--serif);color:var(--mata);margin:34px 4px 10px}
-  .grade{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-variant-numeric:tabular-nums}
-  .grade th{color:var(--cinza);font-size:13px;font-weight:600;padding:4px 0}
-  .grade thead th::first-letter{text-transform:uppercase}
-  .grade .h{width:46px;text-align:left}
-  .grade td{height:40px;padding:0;border-radius:9px;background:var(--linho)}
-  .grade td.tem{background:none}
-  .grade button{width:100%;min-height:40px;height:100%;border-radius:9px;background:var(--aula);color:#fff;font-size:13px;font-weight:700}
-  .grade button+button{margin-top:3px}
-  .tentar{width:100%;padding:14px;border-radius:12px;background:var(--mata);color:#fff;font-weight:700}
-  .vazio{text-align:center;color:var(--cinza);padding:40px 10px}
-  .rod{text-align:center;color:var(--cinza);font-size:14px;margin:30px 0 0}
+  .gente a{flex:1 0 82px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:98px;padding:10px;border-radius:6px;background:var(--carvao);color:var(--barro);text-decoration:none;font-size:15.5px;letter-spacing:-.02em;line-height:1.05}
+  .rosto{align-self:flex-end;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--carvao2);display:grid;place-items:center;font-size:15px}
+  .rosto img{width:100%;height:100%;object-fit:cover}.rosto .ico{width:22px;height:22px}
+  .gente a[aria-current]{background:var(--barro);color:var(--carvao)}.gente a[aria-current] .rosto{background:rgba(255,255,255,.45)}
+  main{padding:0 18px;max-width:1080px;margin:0 auto}
+  .vazio{text-align:center;color:var(--cinza);padding:56px 20px;font-size:16px;line-height:1.5}
+  .carregando{text-align:center;padding:60px 0;color:var(--cinza)}
+  .atv{display:grid;grid-template-columns:1fr 108px;gap:0 14px;padding:22px 0;border-bottom:1px dashed var(--fio)}
+  .atv h2{margin:0;font-size:31px;line-height:.98}
+  .atv p{margin:6px 0 0;font-size:15px;line-height:1.35;color:var(--cinza)}
+  .atv .ex{margin-top:7px;font-size:16px;color:var(--tijolo)}
+  .foto{position:relative;height:108px}
+  .foto img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block;filter:sepia(.18) saturate(.94);background:var(--pedra)}
+  .foto .ico{position:absolute;left:-12px;bottom:-10px;width:42px;height:42px;padding:9px;border-radius:50%;background:var(--carvao);color:var(--barro);box-shadow:0 0 0 3px var(--papel)}
+  .com{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;line-height:1.2}
+  .com .rs{display:flex;flex:none}.com .rs img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff;background:var(--pedra)}.com .rs img+img{margin-left:-8px}
+  .horas{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:5px;margin:18px 0 0;padding:0;list-style:none}
+  .horas.larga{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .horas li{min-height:62px;background:var(--pedra);border-radius:6px;padding:8px 9px 9px;font-size:20px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .horas small{display:block;font-size:14px;letter-spacing:0;margin-top:2px;color:var(--cinza)}
+  .medidor{display:block;height:3px;margin-top:6px;background:#DDD7D3;overflow:hidden;border-radius:2px}.medidor i{display:block;height:100%;background:var(--carvao)}.medidor.quase i,.medidor.cheia i{background:var(--tijolo)}
+  .meu .horas li{background:var(--aula);color:#fff}.meu .horas small{color:#fff}.meu .medidor{background:rgba(255,255,255,.3)}.meu .medidor i{background:#fff!important}
+  .obs{grid-column:1/-1}
+  .sem{font-size:34px;line-height:1;margin:34px 0 12px}
+  .grade{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-variant-numeric:tabular-nums;margin:0 -4px}
+  .grade th{color:var(--cinza);font-size:14px;font-weight:400;padding:4px 0}.grade thead th::first-letter{text-transform:uppercase}
+  .grade .h{width:48px;text-align:left}
+  .grade td{height:44px;padding:0;border-radius:6px;background:var(--pedra)}.grade td.tem{background:none}
+  .grade button{width:100%;min-height:44px;height:100%;border-radius:6px;background:var(--aula);color:#fff;font-size:14.5px}.grade button+button{margin-top:3px}
+  .tentar{width:100%;padding:15px;border-radius:6px;background:var(--barro);font-weight:500}
+  .rod{color:var(--cinza);font-size:14.5px;margin:26px 0 40px}
+  @media(min-width:900px){.capa .wrap{min-height:340px;padding:22px 24px 30px}.barra{padding:12px 24px}.gente{padding:18px 24px 0}.gente a{min-height:128px;padding:14px;font-size:18px}.rosto{width:56px;height:56px}
+    main{padding:0 24px}.cartoes{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.atv{grid-template-columns:1fr 170px;padding:30px 0;align-content:start}.atv h2{font-size:40px}.foto{height:140px}.sem{font-size:44px}}
 </style>
 </head>
 <body>
-<header><div class="w">
-  <div class="topo"><div class="marcas"><img src="logo-header.png" alt="Mar'D Paraty"><img class="bt-logo" src="bodytech.png" alt="Bodytech"></div><span>Professores</span></div>
-  <div class="dias" id="dias"></div>
-</div></header>
-<nav class="gente w" id="gente" aria-label="Professores"></nav>
-<main class="w" id="lista"></main>
+<div class="capa">
+  <img id="capaFoto" alt="">
+  <div class="wrap">
+    <div class="topo"><div class="marcas"><img src="logo-header.png" alt="Mar'D Paraty" style="height:36px;width:auto;display:block"><img class="bt-logo" src="bodytech.png" alt="Bodytech"></div><span>Professores</span></div>
+    <div class="quem"><h1 id="titulo"></h1><div id="sub"></div></div>
+  </div>
+</div>
+<div class="barra"><div class="dias" id="dias"></div></div>
+<nav class="gente" id="gente" aria-label="Professores"></nav>
+<main id="lista"></main>
 <script src="config.js?v=4"></script>
+<script src="icones.js?v=1"></script>
 <script>
 (() => {
   const CFG = window.MARD_CONFIG, $ = s => document.querySelector(s);
@@ -142,14 +156,14 @@
     dias(A, M);
 
     const tema = (CFG.TEMAS || {})[fmt(M.find(a => chave(a.inicio) === diaSel).inicio, { day: "2-digit", month: "2-digit" })];
-    const q = el("div", "quem"); q.append(el("h1", "", nome ? nomeDe(nome) : (tema || ["Programação de todos"])[0]));
+    const q = $("#sub"); q.replaceChildren(); $("#titulo").textContent = nome ? nomeDe(nome) : (tema || ["Programação de todos"])[0];
+    const dm = fmt(M.find(a => chave(a.inicio) === diaSel).inicio, { day: "2-digit", month: "2-digit" }), [cf, foco] = FOTO_DIA[dm] || ["pilates", "50%"], im = $("#capaFoto"), src = `fotos/${cf}.webp`; if (im.getAttribute("src") !== src) im.src = src; im.style.objectPosition = "50% " + foco;
     if (nome) {
       const x = el("p"); q.append(x);
       if (prox) x.append(el("b", "", new Date(prox.inicio).getTime() > agora ? "Próxima aula: " : "Agora: "), `${prox.atividade}, ${fmt(prox.inicio, { weekday: "long" })}, ${fmt(prox.inicio, { day: "2-digit", month: "2-digit" })}, às ${hora(prox.inicio)}`);
       else x.textContent = "Suas aulas já terminaram.";
       if (tema) q.append(el("p", "", `Tema do dia: ${tema[0]}`));
     } else q.append(el("p", "", "Toque no seu nome para ver só as suas aulas."));
-    L.append(q);
 
     const g = el("div", nome ? "cartoes meu" : "cartoes"), D = M.filter(a => chave(a.inicio) === diaSel);
     unicos(D.map(a => a.atividade)).forEach(n => g.append(cartao(D.filter(a => a.atividade === n), nome)));
@@ -161,7 +175,7 @@
   function gente(A, nome) {
     const G = $("#gente"), x = G.scrollLeft; G.replaceChildren();
     const item = (href, rosto, txt, on) => { const a = el("a"); a.href = href; a.append(rosto, txt); if (on) a.setAttribute("aria-current", "true"); G.append(a); return a; };
-    const marca = el("div", "rosto"), im = el("img"); im.src = "icon-192.png"; im.alt = ""; marca.append(im); item("#", marca, "Todos", !nome);
+    const marca = el("div", "rosto"), _ = marca.append(ICONE("tudo")); item("#", marca, "Todos", !nome);
     unicos(A.map(a => a.instrutor)).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(n => {
       const a = item("#" + slug(n), porFoto(el("div", "rosto"), n), curto(n), n === nome); a.setAttribute("aria-label", nomeDe(n));
     });
@@ -176,20 +190,21 @@
       b.onclick = () => irPara(k); return b;
     }));
   }
+  const FOTO_DIA = { "27/12": ["alongamento", "50%"], "28/12": ["caiaque", "55%"], "29/12": ["pilates", "60%"], "30/12": ["escuna", "45%"], "31/12": ["corrida", "18%"] };
   const irPara = k => { diaSel = k; mostrar(); scrollTo(0, 0); $("#dias [aria-pressed=true]").focus({ preventScroll: true }); };
 
   const FOCO = { bike: "88%", escuna: "33%", funcional: "40%", alongamento: "43%", caiaque: "50%", quadra: "30%", "beach-tennis": "56%", wakeboard: "52%", corrida: "35%", volei: "28%" };
   // um cartão por atividade no dia: horário e "inscritos de vagas"
   function cartao(as, nome) {
-    const c = el("section", "cartao"), f = el("div", "foto"), t = el("div", "txt"), i = new Image(), n = norm(as[0].atividade), k = FOTOS.find(x => n.includes(x[0]));
+    const c = el("section", "atv"), f = el("div", "foto"), t = el("div", "txt"), i = new Image(), n = norm(as[0].atividade), k = FOTOS.find(x => n.includes(x[0]));
     i.alt = ""; i.loading = "lazy"; i.onerror = () => i.remove(); const w = k ? k[1] : "pilates"; i.style.objectPosition = FOCO[w] || "50%"; i.src = `fotos/${w}.webp`;
     const dur = unicos(as.map(a => a.duracao_min)).sort((a, b) => a - b), min = `${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`;
     const profs = unicos(as.map(a => a.instrutor));
-    t.append(el("h2", "", as[0].atividade), el("p", "", [min, unicos(as.map(a => a.local)).join(", ")].filter(Boolean).join(" · ")));
-    f.append(i); c.append(f, t);
+    t.append(el("h2", "", as[0].atividade), el("p", "", [min, unicos(as.map(a => a.local)).join(", ")].filter(Boolean).join(", ")));
+    f.append(i, ICONE(as[0].atividade)); c.append(t, f);
     if (!nome) { const d = el("div", "com"), rs = el("span", "rs"); profs.map(perfil).filter(x => x && x.foto).forEach(x => { const m = el("img"); m.src = x.foto; m.alt = ""; rs.append(m); }); if (rs.childNodes.length) d.append(rs); d.append(el("span", "", juntar(profs.map(nomeDe)) || "Professor a definir")); t.append(d); }
-    const op = nome && (as[0].opcoes || []).length, h = el("ul", op ? "horas larga" : "horas"); as.forEach(a => { const b = el("li", "", hora(a.inicio)); (nome && (a.opcoes || []).length ? a.opcoes.map(o => `${o.nome} ${o.inscritos}/${o.vagas}`) : [`${a.inscritos} de ${a.vagas}`]).forEach(x => b.append(el("small", "", x))); { const pc = a.vagas ? Math.min(100, a.inscritos / a.vagas * 100) : 0, m = el("span", "medidor" + (pc >= 100 ? " cheia" : pc >= 75 ? " quase" : "")), z = el("i"); z.style.width = (pc ? Math.max(8, pc) : 0) + "%"; m.append(z); b.append(m); } b.title = "Inscritos e vagas"; h.append(b); }); t.append(h);
-    if (nome) unicos(as.map(a => a.observacao)).forEach(o => t.append(el("p", "obs", o)));
+    const op = nome && (as[0].opcoes || []).length, h = el("ul", op ? "horas larga" : "horas"); as.forEach(a => { const b = el("li", "", hora(a.inicio)); (nome && (a.opcoes || []).length ? a.opcoes.map(o => `${o.nome} ${o.inscritos}/${o.vagas}`) : [`${a.inscritos} de ${a.vagas}`]).forEach(x => b.append(el("small", "", x))); { const pc = a.vagas ? Math.min(100, a.inscritos / a.vagas * 100) : 0, m = el("span", "medidor" + (pc >= 100 ? " cheia" : pc >= 75 ? " quase" : "")), z = el("i"); z.style.width = (pc ? Math.max(8, pc) : 0) + "%"; m.append(z); b.append(m); } b.title = "Inscritos e vagas"; h.append(b); }); c.append(h);
+    if (nome) unicos(as.map(a => a.observacao)).forEach(o => c.append(el("p", "obs", o)));
     return c;
   }
 

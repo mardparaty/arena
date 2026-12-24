@@ -3,8 +3,8 @@
  "short_name": "Mar'D Arena",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#0E3B36",
- "theme_color": "#0E3B36",
+ "background_color": "#2B2A29",
+ "theme_color": "#2B2A29",
  "icons": [
   {
    "src": "icon-192.png",
