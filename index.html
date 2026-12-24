@@ -34,6 +34,7 @@
   .marca{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(40px + env(safe-area-inset-top)) 28px 36px;position:relative;overflow:hidden}
   .marca::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:70px;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C60 20 120 60 200 38 S330 18 400 36 V70 H0Z' fill='%23FAF8F3'/%3E%3Cpath d='M0 30 C70 12 130 48 205 28 S330 10 400 26' fill='none' stroke='%23B98A3C' stroke-width='1.4'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+  .marca{background:linear-gradient(to bottom,rgba(6,38,36,.72),rgba(6,38,36,.5) 45%,rgba(6,38,36,.82)),url(fotos/entrada.webp) 38% 50%/cover}
   .marca .logo-img{width:min(280px,72vw);height:auto;display:block}
   .marca .titulo{font-family:var(--serif);font-style:italic;font-weight:400;font-size:19px;margin-top:20px;color:#E9DFC6;letter-spacing:.01em}
   .cartao-login{background:var(--cal);color:var(--tinta);padding:8px 24px calc(28px + env(safe-area-inset-bottom))}
@@ -195,9 +196,10 @@
 
   /* ---------- VISUAL SIMPLES ---------- */
   header{padding-top:calc(12px + env(safe-area-inset-top))}
-  .ola{font-size:22px;margin:12px 0 0;padding-bottom:16px}
+  .ola{font-size:22px;margin:12px 0 0;padding-bottom:19px}
   nav.abas button{white-space:nowrap;padding:11px 6px}
-  .dias{gap:8px;margin:14px -18px 0;padding:0 18px 16px}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#B99A5B 0 25%,#8DB7C2 25% 50%,#17848C 50% 75%,#1E3A4A 75%)}
+  .dias{gap:8px;margin:14px -18px 0;padding:0 18px 19px}
   .dia{flex:1 0 58px;padding:9px 4px 8px;border-radius:14px;background:rgba(255,255,255,.08);color:#DCE9E4;min-width:0}
   .dia small{font-size:13px}
   .dia b{font-size:25px;color:#fff;opacity:1}
@@ -212,21 +214,21 @@
   .saldo{display:flex;flex-wrap:wrap;gap:2px 16px;margin:12px 20px 0;font-size:14px;color:var(--cinza)}
   .saldo b{color:var(--tinta)}
   main{padding:0 16px}
-  .atv{padding:20px 4px;border-bottom:1px solid var(--fio)}
-  .atv:last-child{border-bottom:0}
-  .atv-top{display:flex;gap:14px;align-items:center}
-  .ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--linho);color:var(--mata);display:grid;place-items:center}
-  .ico svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .atv h3{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.005em}
-  .atv p{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--cinza)}
-  .atv .tem{color:var(--ok);font-weight:700}
-  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:14px}
+  .atv{margin-top:26px}
+  main>.atv:first-child{margin-top:16px}
+  .foto{position:relative;height:176px;border-radius:20px;overflow:hidden;background:var(--mata);display:flex;align-items:flex-end;isolation:isolate}
+  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .foto::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,30,28,.88) 0,rgba(5,30,28,.62) 34%,rgba(5,30,28,0) 74%)}
+  .foto div{padding:16px 18px 15px;color:#fff;min-width:0}
+  .foto h3{margin:0;font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .foto p{margin:5px 0 0;font-size:14px;line-height:1.35;color:#EFEBDF}
+  .tem{margin:12px 2px 0;font-size:14.5px;font-weight:700;color:var(--ok)}
+  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:12px}
   .horas button{min-height:48px;background:#fff;border:1.5px solid var(--fio);border-radius:12px;padding:7px 2px;font-size:16.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
   .horas button:active{border-color:var(--mata)}
   .horas small{display:block;font-size:12px;font-weight:600;color:var(--ouro2)}
   .horas .meu{background:var(--mata);border-color:var(--mata);color:#fff}.horas .meu small{color:#F3D9A4}
   .horas .off{background:none;border-color:transparent;color:#8A928F;font-weight:600}.horas .off small{color:#737B78;font-weight:500}
-  .lug i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mare)}.lug i.x{background:var(--mare)}
   .hora-grupo{margin:24px 0 0;font-size:19px}
   .lin{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--fio)}
   .lin .h{flex:none;width:58px;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--mata)}
@@ -241,7 +243,9 @@
   .rodape-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:12px}
   .rodape-links button{background:none;color:var(--mare);text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:6px 0}
 
-  @media(min-width:700px){.saldo{max-width:688px;margin-left:auto;margin-right:auto}main,.abas-atv,#avisoBox{max-width:720px;margin-left:auto;margin-right:auto}header .wrap{max-width:720px;margin:0 auto}.carteira,.aviso{margin-left:16px;margin-right:16px}}
+  @media(min-width:700px){.saldo{width:100%;max-width:720px;margin-left:auto;margin-right:auto;padding:0 20px}}
+  @media(min-width:900px){main{max-width:1000px!important;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}main>:not(.atv){grid-column:1/-1}main>.atv{margin-top:26px!important}.abas-atv,.saldo,header .wrap{max-width:1000px!important}.foto{height:210px}}
+  @media(min-width:700px){main,.abas-atv,#avisoBox{max-width:720px;margin-left:auto;margin-right:auto}header .wrap{max-width:720px;margin:0 auto}.carteira,.aviso{margin-left:16px;margin-right:16px}}
 </style>
 </head>
 <body>
@@ -482,7 +486,7 @@
     if (c.max_por_dia) r.push(`Até ${c.max_por_dia} aulas por pessoa por dia. Escuna, Wakeboard e Caiaque não contam.`);
     if (pagas.length) r.push("Wakeboard e Caiaque: 1 ingresso vale 1 reserva, somente no dia comprado.");
     if (c.cancelar_ate_min) r.push(`Cancele até ${c.cancelar_ate_min % 60 === 0 ? plural(c.cancelar_ate_min / 60, "hora", "horas") : c.cancelar_ate_min + " min"} antes.`);
-    r.push("Chegue 10 minutos antes.");
+    r.push("Chegue 10 minutos antes. Fotos ilustrativas.");
     const rg = $("#regras"); rg.replaceChildren(document.createTextNode(r.join(" ")));
     const lk = el("div", "rodape-links");
     if (PROFS.length) { const b = el("button", null, "Professores"); b.onclick = verProfessores; lk.appendChild(b); }
@@ -557,36 +561,24 @@
     c.appendChild(el("div", "h", h)); c.appendChild(i); c.appendChild(b); return c;
   }
 
-  // ícones próprios, em traço, no mesmo peso
-  const ICO = {
-    yoga: '<circle cx="12" cy="4.6" r="2"/><path d="M12 8.6v5.2M12 9.2c-2.6.6-4.4 2.6-5.6 5.4M12 9.2c2.6.6 4.4 2.6 5.6 5.4M12 13.8c-3 .3-6.4 1.7-8 4.2 2.600.9 5.400.9 8-.7 2.600 1.600 5.400 1.600 8 .7-1.600-2.500-5-3.900-8-4.200"/>',
-    pilates: '<circle cx="5" cy="13.500" r="1.900"/><path d="M8 15.600c2.200 1.700 4.700 1.700 6.500.200L21 7.500M9.200 13.600l5.600-2.400M3 20h18"/>',
-    along: '<circle cx="7" cy="5" r="2"/><path d="M7.500 9c2.800.400 5.300 1.700 7 4.200M7.500 9L6 15.500l-2 4.500M6 15.500l5 1.500 8.500 3M14.500 13.200l4.500 3.300"/>',
-    bike: '<circle cx="5.800" cy="16" r="3.800"/><circle cx="18.200" cy="16" r="3.800"/><path d="M5.800 16l3.700-7h6l2.700 7M9.500 9l3.200 7h-6.900M12.700 16l2.800-7-.900-3h2.600M8 6.500h3"/>',
-    corrida: '<circle cx="14.500" cy="4.400" r="2"/><path d="M12.800 8.200l-3 5 4 2.600-1 5.200M9.800 13.200L8 17l-4.500.500M12.800 8.200L8.500 8.600 6 11.500M12.800 8.200l3 3.300 3.700-.500"/>',
-    halter: '<path d="M8.500 12h7M6 7.500v9M8.500 6v12M15.500 6v12M18 7.500v9M3.500 10v4M20.500 10v4"/>',
-    raquete: '<ellipse cx="9.800" cy="9" rx="5.800" ry="6.300" transform="rotate(-35 9.800 9)"/><path d="M13.500 14.200l5 6.300M7.500 7.500h.010M11 6.500h.010M9 11h.010M12.300 10h.010"/><circle cx="19" cy="6" r="1.700"/>',
-    bola: '<circle cx="12" cy="12" r="8.500"/><path d="M12 12c-.300-3.500 1.200-6.500 4-7.800M12 12c3.200 1.500 6.500 1.200 8.400-.700M12 12c-2.900 2-4.200 5-3.500 7.800M12 12C8.800 10.500 5.500 11 3.600 13M8 4.500c-.200 3 1 6 4 7.500M17 18.900c.200-3-1.800-5.700-5-6.900"/>',
-    barco: '<path d="M3 16h18l-2.600 4.300H5.600zM12 16V3.500M12 4.500c3.600 2 5.600 5 6 8.700h-6M10 7c-2.200 1.700-3.600 3.700-4 6.200h4"/>',
-    wake: '<circle cx="13" cy="4.500" r="2"/><path d="M12.500 8.300l-2.500 4.500 3.800 2.200-1.300 3M12.500 8.300l4 1.700 4.500-2.500M5.500 15.500l12.500 5M2.500 21c1.300-.900 2.600-.900 3.900 0"/>',
-    caiaque: '<path d="M2.500 15.500c5.500 3.300 13.500 3.300 19 0-5.500-1.700-13.500-1.700-19 0zM7 5l10 7.500M5.500 6.300L7.800 3.300M16.200 14l2.300-3M2.500 20.500c1.600-1 3.200-1 4.800 0s3.200 1 4.700 0 3.200-1 4.700 0 3.200 1 4.800 0"/>',
-    geral: '<path d="M12 3.500l2.500 5.300 5.800.700-4.300 4 1.200 5.700L12 16.300l-5.200 2.900L8 13.500l-4.300-4 5.800-.700z"/>' };
-  function icone(a) {
-    const t = semAcento(a.tipo_exigido || a.atividade), k = [["escuna", "barco"], ["wake", "wake"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "along"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "raquete"], ["volei", "bola"], ["funcional", "halter"], ["academia", "halter"]].find(x => t.includes(x[0]));
-    const d = el("div", "ico"); d.setAttribute("aria-hidden", "true"); d.innerHTML = `<svg viewBox="0 0 24 24">${ICO[k ? k[1] : "geral"]}</svg>`; return d;
+  // foto de cada atividade (pasta fotos/, do site mardparaty.com.br)
+  const FOTOS = [["escuna", "escuna"], ["wake", "wakeboard"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "alongamento"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "beach-tennis"], ["futevolei", "quadra"], ["volei", "volei"], ["campeonato", "volei"], ["funcional", "funcional"], ["academia", "funcional"]];
+  function foto(a) {
+    const t = semAcento(a.tipo_exigido || a.atividade), k = FOTOS.find(x => t.includes(x[0])), i = new Image();
+    i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.onerror = () => i.remove(); i.src = `fotos/${k ? k[1] : "pilates"}.webp`; return i;
   }
 
   // um cartão por atividade no dia, com os horários em botões
   function cartaoAtv(as) {
-    const a0 = as[0], pago = a0.tipo_exigido, p = pago ? infoPaga(pago) : null, c = el("section", "atv"), top = el("div", "atv-top"), tx = el("div");
+    const a0 = as[0], pago = a0.tipo_exigido, p = pago ? infoPaga(pago) : null, c = el("section", "atv"), top = el("div", "foto"), tx = el("div");
     const so = l => [...new Set(l.filter(Boolean))], nomes = so(as.map(a => { const f = acharProf(a.instrutor); return primeiro(f ? f.nome : a.instrutor) === "MCP" ? a.instrutor : primeiro(f ? f.nome : a.instrutor); }));
     const dur = so(as.map(a => a.duracao_min)).sort((x, y) => x - y), locais = so(as.map(a => a.local));
     tx.appendChild(el("h3", null, p ? p.nome : a0.atividade));
     tx.appendChild(el("p", null, p ? [p.preco || p.duracao, locais.join(", ")].filter(Boolean).join(" · ") : [`${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`, nomes.join(" e "), locais.join(", ")].filter(Boolean).join(" · ")));
     const vales = pago ? (dados.exclusivos || []).filter(x => valeNa(x.tipo, a0)) : [], livre = vales.reduce((n, x) => n + Math.max(0, x.qtd - x.usados), 0);
     if (pago === "Wakeboard") tx.appendChild(el("p", null, `${dur[0]} min · até ${a0.vagas} pessoas no barco`));
-    if (vales.length) tx.appendChild(el("p", "tem", livre ? `Você tem ${plural(livre, "ingresso", "ingressos")} para usar` : "Seu ingresso já está reservado"));
-    top.appendChild(icone(a0)); top.appendChild(tx); c.appendChild(top);
+    top.appendChild(foto(a0)); top.appendChild(tx); c.appendChild(top);
+    if (vales.length) c.appendChild(el("p", "tem", livre ? `Você tem ${plural(livre, "ingresso", "ingressos")} para usar` : "Seu ingresso já está reservado"));
     const g = el("div", "horas"); let compra = null;
     const jaTem = pago && !livre && as.some(a => acao(a).minha);
     as.forEach(a => { const x = acao(a); if (jaTem && !x.minha) return; const off = x.cls === "off" && !x.minha, b = el("button", x.minha ? "meu" : off ? "off" : "", hora(a.inicio));
