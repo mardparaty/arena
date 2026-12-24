@@ -36,12 +36,10 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 2. Peça ao Claude para ler este arquivo no repositório `mardparaty/arena`.
 3. Para publicar uma mudança no app, faça commit e push na `main`. O site atualiza em 1 a 2 minutos.
 
-## Visual dos painéis (23/12)
-- App do cliente e painel dos professores usam a mesma linguagem: cores de Paraty (mata `#0B3A33`, areia dourada `#F0D6A0`, cal `#FAF8F3`; o cliente pediu para não trocar a paleta) e fonte Outfit; capa com a foto do dia e o tema em letra grande, blocos de categoria com ícone, lista de atividades com foto pequena e linha tracejada. Verde só nas aulas do professor escolhido. Ícones próprios em `icones.js` (não usar imagens ou ícones de terceiros).
-- **Minha carteira:** um ingresso por dia com acesso (`ingressoDoDia`, paisagens em `FOTO_DIA`). O campo do Termo de uso (`campoTermo`) fica no topo da agenda enquanto pendente e mostra "aceito" depois do clique.
-- **Ingressos do dia:** `jogo()` mostra 3, 2, 1; cada aula reservada carimba um como Usado. **Turma:** `turma()` desenha as vagas e lista nome e Instagram só de quem tocou em "Aparecer na turma" (`cliente_turmas` e `cliente_perfil`, em `supabase/22`); sem essas funções no banco o app mostra só as vagas.
-- As fotos ficam em `fotos/` e vieram de mardparaty.com.br. O vínculo atividade → foto é a lista `FOTOS` em `index.html` e em `professor.html` (mude nos dois).
-- Tema de cada dia (`TEMAS`) e a frase de cada atividade (`EXPLICA`) ficam em `config.js`. Logo da Bodytech: `bodytech.png` (site oficial). Ao mudar `config.js`, suba o número em `config.js?v=` nas duas páginas.
+## Visual dos painéis (24/12, noite)
+- Cara de aplicativo (referência: Academia PointFit no Behance), sempre com as cores de Paraty em versão escura: fundo `#071F1B`, cartões `#0E2F29`/`#16433A`, destaque areia `#F0D6A0`, texto cal `#F6F3EC`. Fonte Outfit. O cliente pediu para não trocar a paleta.
+- App do cliente: saudação com avatar, dias em cápsulas, cartão de destaque do dia, categorias em ícones, atividades em cartões com foto, menu fixo Aulas / Carteira / Perfil (termo, turma, professores, avisos, instalar e sair ficam no Perfil).
+- Painel dos professores no mesmo padrão; verde vivo só nas aulas do professor escolhido. Ícones próprios em `icones.js` (não usar imagens ou ícones de terceiros).
 
 ## Vendas da Ingresse ao vivo (`supabase/19` e `20`)
 - A cada 30 segundos o pg_cron (`ingresse-api`) chama a função `ingresse-sync`, que lê na API Partner Reports os pedidos novos ou alterados e grava em `ingresse_pedidos` (sem documento, telefone ou nascimento).
