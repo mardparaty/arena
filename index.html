@@ -268,10 +268,10 @@
   </div>
   <div class="cartao-login">
     <h2>Agende suas atividades</h2>
-    <p class="intro">Entre com o e-mail que você usou na compra do ingresso.</p>
+    <p class="intro">Entre com o e-mail do seu ingresso.</p>
     <div class="erro-login" id="erroLogin"></div>
     <form id="formEntrar" autocomplete="on">
-      <div class="campo"><label for="eEmail">E-mail da compra</label>
+      <div class="campo"><label for="eEmail">E-mail do ingresso</label>
         <input id="eEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required></div>
       <button class="btn btn-ouro" type="submit">Entrar</button>
     </form>
@@ -325,7 +325,7 @@
   const CORES = { "Wellness": "#4F8A5B", "Esporte": "#2C6E63", "Treinos": "#C07A1E", "Clínicas": "#2F5E8C",
                   "Mini campeonato": "#8A3B3B", "Experiências": "#1F7A8C" };
   const ERROS = {
-    NAO_HABILITADO: "Esse e-mail não está na lista de participantes com acesso às atividades. Use o mesmo e-mail da compra do ingresso.",
+    NAO_HABILITADO: "Não encontramos um ingresso com acesso às atividades nesse e-mail. Use o e-mail da compra ou o que recebeu a cortesia. Se o ingresso acabou de ser emitido, espere 3 minutos e tente de novo.",
     CADASTRO_NAO_ENCONTRADO: "Não encontramos cadastro com esse e-mail e WhatsApp. Se é seu primeiro acesso, toque em \"Primeiro acesso\".",
     JA_CADASTRADO: "Já existe um cadastro com esse e-mail e WhatsApp. Toque em \"Já tenho cadastro\" para entrar.",
     NOME_INVALIDO: "Digite o nome completo (nome e sobrenome).",
@@ -400,7 +400,22 @@
     const email = $("#eEmail").value.trim().toLowerCase();
     if (!/^\S+@\S+\.\S+$/.test(email)) return erroLogin("Digite um e-mail válido.");
     const b = e.target.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Aguarde…";
-    const { data, error } = await sb.rpc("cliente_entrar_email", { p_email: email });
+    const entrar = () => sb.rpc("cliente_entrar_email", { p_email: email });
+    const semAcesso = r => r.error && (r.error.message || "").includes("NAO_HABILITADO");
+    // todo clique em Entrar pede uma leitura nova da Ingresse; quem já está na base não espera por ela
+    const pedido = sb.rpc("acesso_atualizar", { p_disparar: true }).then(r => r, () => ({ error: true }));
+    let r = await entrar();
+    if (semAcesso(r)) {
+      b.textContent = "Procurando seu ingresso…";
+      const semLeitura = !!(await pedido).error, fim = Date.now() + (semLeitura ? 35000 : 25000);
+      while (semAcesso(r) && Date.now() < fim) {
+        await new Promise(ok => setTimeout(ok, 3000));
+        const e = semLeitura ? null : (await sb.rpc("acesso_atualizar", { p_disparar: false })).data;
+        r = await entrar();
+        if (e && e.pronto) break;
+      }
+    }
+    const { data, error } = r;
     b.disabled = false; b.textContent = "Entrar";
     if (error) return erroLogin(msgErro(error));
     token = data.token; try { localStorage.setItem("mard_token3", token); } catch (e) {}

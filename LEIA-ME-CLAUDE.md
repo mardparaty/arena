@@ -45,6 +45,7 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - A cada 30 segundos o pg_cron (`ingresse-api`) chama a função `ingresse-sync`, que lê na API Partner Reports os pedidos novos ou alterados e grava em `ingresse_pedidos` (sem documento, telefone ou nascimento).
 - Em seguida `ingresse_sincronizar()` deixa `ingressos` igual ao resultado de `ingresse_alvo()`: compra vale para quem comprou, cortesia vale para quem recebeu, cancelado ou reembolsado sai. Linhas `origem = 'manual'` não são tocadas.
 - Trava: se o total cair mais de 10% ou mais de 25 linhas forem sair, nada é aplicado e o motivo fica em `ingresse_api_estado.ultimo_erro`. Mudanças ficam em `sync_log`.
+- Cada clique em Entrar no app chama `acesso_atualizar()` (`supabase/22`), que pede uma leitura na hora (no máximo uma a cada 10 s). Se o e-mail ainda não está na base, o app espera a leitura e tenta de novo. O e-mail digitado nunca é cadastrado sem ingresso.
 - Chaves nos Secrets `INGRESSE_CLIENT_ID` e `INGRESSE_CLIENT_SECRET` (nunca no código).
 - O webhook (`ingresse-webhook`) guarda o aviso em `webhook_ingresse` e, se a assinatura for válida, dispara a leitura da API na hora (`supabase/21`); não mexe direto em `ingressos`. A cada hora todos os pedidos são relidos. A regra de tipos fica em `ingresse_tipo` e `importar_mailing`: mude nos dois.
 
