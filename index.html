@@ -700,12 +700,10 @@
   // ---------- GRUPO DE AVISOS (só no primeiro agendamento) ----------
   const LINK_GRUPO = (window.MARD_CONFIG && window.MARD_CONFIG.GRUPO_AVISOS) || "";
   let grupoOk = false;
-  const chaveGrupo = () => "mard_grupo_" + ((dados && dados.eu && dados.eu.email) || "");
   function precisaGrupo(ids, itens) {
     if (!LINK_GRUPO) return false;
     const adicionando = itens ? itens.length > 0 : ids.length > 0;
     if (!adicionando || grupoOk) return false;
-    try { if (localStorage.getItem(chaveGrupo())) return false; } catch (e) {}
     return !dados.aulas.some(o => o.inscritos.length);
   }
   function popupGrupo(continuar) {
@@ -715,9 +713,8 @@
     tx.appendChild(el("small", null, "Horários, mudanças e recados da equipe chegam por lá."));
     box.appendChild(ic); box.appendChild(tx);
     modal("Falta só um passo", ["Para confirmar a sua reserva, entre em nosso grupo geral de avisos."], [["Voltar", "btn-sec", () => toast("Reserva cancelada.", "erro", 3000)], ["Entrar no grupo e confirmar", "btn-verde", async () => {
-      window.open(LINK_GRUPO, "_blank", "noopener"); grupoOk = true;
-      try { localStorage.setItem(chaveGrupo(), "1"); } catch (e) {}
-      await continuar();
+      window.open(LINK_GRUPO, "_blank", "noopener");
+      grupoOk = true; try { await continuar(); } finally { grupoOk = false; }
     }]], box);
     aoFecharFora = () => toast("Reserva cancelada.", "erro", 3000);
   }
