@@ -64,6 +64,6 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - `supabase/23-capoeira-e-termo.sql`: Roda de Capoeira (25 vagas) e termo versão 2. O texto do termo fica em `index.html > TERMOS`; mudou o texto, suba `config.termos_versao`.
 
 ## Entrada com cadastro (25/12, pedido do cliente)
-- Tela de entrada pede nome completo, e-mail da compra e WhatsApp: `cliente_entrar_cadastro` (supabase/27). Não voltar para "só e-mail".
+- 25/12 12:14: o cliente pediu de volta a entrada SÓ COM E-MAIL (`cliente_entrar_email`). A entrada com nome/WhatsApp (`cliente_entrar_cadastro`, supabase/27) e a tela de cadastro das pessoas ficam guardadas: `CADASTRO_NA_ENTRADA = false` em index.html.
 - Mesmo WhatsApp entra no próprio cadastro; WhatsApp novo ocupa o primeiro "Ingresso N"; todos ocupados = CADASTROS_COMPLETOS.
 - Com mais de um ingresso, `cadastrarGrupo()` abre logo depois da entrada: "O seu e-mail consta acesso para X pessoas..." (nome + WhatsApp de cada). Volta a aparecer enquanto faltar alguém.

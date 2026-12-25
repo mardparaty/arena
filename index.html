@@ -447,15 +447,12 @@
   </div>
   <div class="cartao-login">
     <h2>Agende suas atividades</h2>
-    <p class="intro">Faça seu cadastro com o e-mail usado na compra do ingresso.</p>
+    <p class="intro">Entre com o e-mail do seu ingresso.</p>
     <div class="erro-login" id="erroLogin"></div>
     <form id="formEntrar" autocomplete="on">
-      <div class="campo"><label for="eNome">Nome completo</label>
-        <input id="eNome" type="text" autocomplete="name" placeholder="Nome e sobrenome" required></div>
       <div class="campo"><label for="eEmail">E-mail da compra do ingresso</label>
         <input id="eEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required></div>
-      <div class="campo"><label for="eTel">Telefone / WhatsApp</label>
-        <input id="eTel" class="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></div>
+
       <button class="btn btn-ouro" type="submit">Entrar</button>
     </form>
     <div class="ajuda" id="ajuda"></div>
@@ -579,12 +576,10 @@
   function erroLogin(t) { const x = $("#erroLogin"); x.textContent = t; x.style.display = "block"; }
   $("#formEntrar").addEventListener("submit", async e => {
     e.preventDefault(); $("#erroLogin").style.display = "none";
-    const email = $("#eEmail").value.trim().toLowerCase(), nome = $("#eNome").value.trim().replace(/\s+/g, " "), tel = $("#eTel").value.replace(/\D/g, "");
-    if (!/\S+\s+\S+/.test(nome)) return erroLogin("Digite o seu nome completo (nome e sobrenome).");
+    const email = $("#eEmail").value.trim().toLowerCase();
     if (!/^\S+@\S+\.\S+$/.test(email)) return erroLogin("Digite um e-mail válido.");
-    if (tel.length < 10 || tel.length > 11) return erroLogin("Digite o WhatsApp com DDD, por exemplo (11) 99999-9999.");
     const b = e.target.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Aguarde…";
-    const entrar = () => sb.rpc("cliente_entrar_cadastro", { p_email: email, p_nome: nome, p_telefone: tel });
+    const entrar = () => sb.rpc("cliente_entrar_email", { p_email: email });
     const semAcesso = r => r.error && (r.error.message || "").includes("NAO_HABILITADO");
     // todo clique em Entrar pede uma leitura nova da Ingresse; quem já está na base não espera por ela
     const pedido = sb.rpc("acesso_atualizar", { p_disparar: true }).then(r => r, () => ({ error: true }));
@@ -626,8 +621,10 @@
   }
   async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block";
     if (!(await carregar())) return;
-    if (faltamCadastros() > 0) cadastrarGrupo(() => { if (!dados.termos_ok) termos(); });
+    // entrada só com e-mail (pedido do cliente em 25/12, 12:14): sem tela de cadastro das pessoas. Para voltar: CADASTRO_NA_ENTRADA = true
+    if (CADASTRO_NA_ENTRADA && faltamCadastros() > 0) cadastrarGrupo(() => { if (!dados.termos_ok) termos(); });
     else if (!dados.termos_ok) termos(); }
+  const CADASTRO_NA_ENTRADA = false;
 
   // ---------- CADASTRO DAS PESSOAS DO MESMO E-MAIL ----------
   const semCadastro = p => /^Ingresso \d+$/.test(p.nome || "");
