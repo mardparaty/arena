@@ -34,7 +34,8 @@ window.MARD_CONFIG = {
     { nome: "Laís Giannini", funcao: "Funcional", foto: "prof/lais.jpg" },
     { nome: "Ana Carolina Melo", funcao: "Pilates e Yoga", foto: "prof/ana.jpg" },
     { nome: "William Rodrigues", funcao: "Bike", foto: "prof/will.jpg" },
-    { nome: "Thiago Ribeiro", funcao: "Capoeira" }
+    { nome: "Thiago Ribeiro", funcao: "Capoeira", foto: "prof/thiago.jpg" },
+    { nome: "Paulo Roberto", funcao: "Esportes de areia", foto: "prof/paulo.jpg" }
   ],
 
   // Tema de cada dia (do site mardparaty.com.br): nome e uma frase curta
