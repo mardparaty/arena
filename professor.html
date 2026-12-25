@@ -78,8 +78,8 @@
   const chave = d => fmt(d, { year: "numeric", month: "2-digit", day: "2-digit" }).split("/").reverse().join("-");
   const norm = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const iniciais = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
-  const guardar = v => { try { v ? localStorage.setItem("mard_prof", v) : localStorage.removeItem("mard_prof"); } catch (e) {} };
-  let senha = ""; try { senha = localStorage.getItem("mard_prof") || ""; } catch (e) {}
+  const guardar = v => { try { v ? localStorage.setItem("mard_prof_codigo", v) : localStorage.removeItem("mard_prof_codigo"); } catch (e) {} };
+  let senha = ""; try { senha = localStorage.getItem("mard_prof_codigo") || ""; } catch (e) {}
   let dados = null, nomes = null, diaSel = "", profSel = "", aberta = new Set(), erro = "", digitado = "";
   const FOTOS = [["escuna", "escuna", "#8a6a2a"], ["wake", "wakeboard", "#2F5E8C"], ["caiaque", "caiaque", "#1F8C78"], ["yoga", "yoga", "#4E7F35"], ["pilates", "pilates", "#1F8C78"], ["along", "alongamento", "#4E7F35"], ["bike", "bike", "#A9772C"], ["corrida", "corrida", "#A9482F"], ["tennis", "beach-tennis", "#A9772C"], ["futevolei", "quadra", "#1F8C78"], ["volei", "volei", "#2F5E8C"], ["funcional", "funcional", "#A9482F"], ["academia", "funcional", "#4A5250"]];
   const perfil = n => { const P = CFG.PROFESSORES || [], x = norm(n); return P.find(p => norm(p.nome) === x) || P.find(p => x.split(/\s+/).every(w => norm(p.nome).split(/\s+/).includes(w))); };
