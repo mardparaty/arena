@@ -62,3 +62,8 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 
 - Miniaturas usam as fotos de `fotos/` com a cor da arte; capa do dia abre ao tocar na foto do Início (`config.js > ATRACOES`).
 - `supabase/23-capoeira-e-termo.sql`: Roda de Capoeira (25 vagas) e termo versão 2. O texto do termo fica em `index.html > TERMOS`; mudou o texto, suba `config.termos_versao`.
+
+## Entrada com cadastro (25/12, pedido do cliente)
+- Tela de entrada pede nome completo, e-mail da compra e WhatsApp: `cliente_entrar_cadastro` (supabase/27). Não voltar para "só e-mail".
+- Mesmo WhatsApp entra no próprio cadastro; WhatsApp novo ocupa o primeiro "Ingresso N"; todos ocupados = CADASTROS_COMPLETOS.
+- Com mais de um ingresso, `cadastrarGrupo()` abre logo depois da entrada: "O seu e-mail consta acesso para X pessoas..." (nome + WhatsApp de cada). Volta a aparecer enquanto faltar alguém.
