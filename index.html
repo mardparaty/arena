@@ -45,6 +45,8 @@
   .campo input{width:100%;padding:16px 18px;border-radius:16px;border:1px solid var(--linha);background:var(--fundo);color:var(--cal);font-size:16px}
   .campo input::placeholder{color:#6F8C83}
   .campo input:focus{border-color:var(--areia);outline:none}
+  .pessoa-cad{border:1px solid var(--fio);border-radius:16px;padding:14px 14px 4px;margin-top:12px}
+  .pessoa-cad>b{display:block;margin-bottom:10px;font-size:15px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:16px 18px;font-weight:600;font-size:16px}
   .btn-ouro{background:var(--areia);color:var(--mata);width:100%}
   .btn[disabled]{opacity:.6;cursor:default}
@@ -445,11 +447,15 @@
   </div>
   <div class="cartao-login">
     <h2>Agende suas atividades</h2>
-    <p class="intro">Entre com o e-mail do seu ingresso.</p>
+    <p class="intro">Faça seu cadastro com o e-mail usado na compra do ingresso.</p>
     <div class="erro-login" id="erroLogin"></div>
     <form id="formEntrar" autocomplete="on">
-      <div class="campo"><label for="eEmail">E-mail do ingresso</label>
+      <div class="campo"><label for="eNome">Nome completo</label>
+        <input id="eNome" type="text" autocomplete="name" placeholder="Nome e sobrenome" required></div>
+      <div class="campo"><label for="eEmail">E-mail da compra do ingresso</label>
         <input id="eEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required></div>
+      <div class="campo"><label for="eTel">Telefone / WhatsApp</label>
+        <input id="eTel" class="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></div>
       <button class="btn btn-ouro" type="submit">Entrar</button>
     </form>
     <div class="ajuda" id="ajuda"></div>
@@ -509,6 +515,7 @@
     RESERVAS_ENCERRADAS: "As reservas para essa aula já foram encerradas.",
     CANCELAMENTO_ENCERRADO: "O prazo para cancelar ou tirar pessoas dessa aula já passou.",
     AULA_NAO_ENCONTRADA: "Essa aula não está mais disponível.",
+    CADASTROS_COMPLETOS: "Todos os cadastros deste e-mail já foram feitos. Entre com o WhatsApp de uma das pessoas cadastradas ou fale com a equipe.",
     NOME_PERFIL: "Digite o seu nome, com pelo menos 2 letras.",
     INSTAGRAM_INVALIDO: "Confira o Instagram: use só o seu @, por exemplo @seunome.",
     FOTO_INVALIDA: "Não consegui usar essa foto. Escolha outra."
@@ -572,10 +579,12 @@
   function erroLogin(t) { const x = $("#erroLogin"); x.textContent = t; x.style.display = "block"; }
   $("#formEntrar").addEventListener("submit", async e => {
     e.preventDefault(); $("#erroLogin").style.display = "none";
-    const email = $("#eEmail").value.trim().toLowerCase();
+    const email = $("#eEmail").value.trim().toLowerCase(), nome = $("#eNome").value.trim().replace(/\s+/g, " "), tel = $("#eTel").value.replace(/\D/g, "");
+    if (!/\S+\s+\S+/.test(nome)) return erroLogin("Digite o seu nome completo (nome e sobrenome).");
     if (!/^\S+@\S+\.\S+$/.test(email)) return erroLogin("Digite um e-mail válido.");
+    if (tel.length < 10 || tel.length > 11) return erroLogin("Digite o WhatsApp com DDD, por exemplo (11) 99999-9999.");
     const b = e.target.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Aguarde…";
-    const entrar = () => sb.rpc("cliente_entrar_email", { p_email: email });
+    const entrar = () => sb.rpc("cliente_entrar_cadastro", { p_email: email, p_nome: nome, p_telefone: tel });
     const semAcesso = r => r.error && (r.error.message || "").includes("NAO_HABILITADO");
     // todo clique em Entrar pede uma leitura nova da Ingresse; quem já está na base não espera por ela
     const pedido = sb.rpc("acesso_atualizar", { p_disparar: true }).then(r => r, () => ({ error: true }));
@@ -615,7 +624,47 @@
     data.social = tu && !tu.error && tu.data && tu.data.turmas ? tu.data : null;
     dados = data; carregadoEm = Date.now(); render(); return true;
   }
-  async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block"; if (await carregar() && !dados.termos_ok) termos(); }
+  async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block";
+    if (!(await carregar())) return;
+    if (faltamCadastros() > 0) cadastrarGrupo(() => { if (!dados.termos_ok) termos(); });
+    else if (!dados.termos_ok) termos(); }
+
+  // ---------- CADASTRO DAS PESSOAS DO MESMO E-MAIL ----------
+  const semCadastro = p => /^Ingresso \d+$/.test(p.nome || "");
+  const faltamCadastros = () => dados.pessoas.filter(semCadastro).length + Math.max(0, (dados.limite_cadastros || 0) - dados.pessoas.length);
+  function cadastrarGrupo(depois) {
+    const total = Math.max(dados.limite_cadastros || 0, dados.pessoas.length), vagos = dados.pessoas.filter(semCadastro);
+    const novos = Math.max(0, total - dados.pessoas.length), feitos = dados.pessoas.filter(p => !semCadastro(p));
+    const box = el("div", "grupo-cad");
+    if (feitos.length) { const ok = el("div", "pessoas"); feitos.forEach(p => { const d = el("div", "pessoa"); const t = el("div");
+      t.appendChild(el("b", null, "✓ " + p.nome + (p.id === dados.eu.id ? " (você)" : ""))); t.appendChild(el("small", null, "Cadastro feito")); d.appendChild(t); ok.appendChild(d); }); box.appendChild(ok); }
+    const campos = [], ordem = [...vagos.map(p => p.id), ...Array(novos).fill(null)];
+    ordem.forEach((id, i) => {
+      const bloco = el("div", "pessoa-cad"); bloco.appendChild(el("b", null, `Pessoa ${feitos.length + i + 1}`));
+      const mk = (lab, ph, tel) => { const d = el("div", "campo"); const l = el("label", null, lab); const inp = el("input"); inp.placeholder = ph;
+        if (tel) { inp.type = "tel"; inp.inputMode = "tel"; inp.addEventListener("input", mascaraTel); } else inp.autocomplete = "off"; d.append(l, inp); bloco.appendChild(d); return inp; };
+      campos.push({ id, n: mk("Nome completo", "Nome e sobrenome"), t: mk("Telefone / WhatsApp", "(11) 99999-9999", true) }); box.appendChild(bloco);
+    });
+    const falta = ordem.length;
+    modal("Cadastre as pessoas do seu ingresso", [`O seu e-mail consta acesso para ${total} pessoas. Por gentileza, faça o cadastro ${falta === total ? `das ${total} pessoas` : `das outras ${falta === 1 ? "1 pessoa" : falta + " pessoas"}`}.`],
+      [["Depois", "btn-sec", () => { if (depois) setTimeout(depois, 300); }], ["Salvar cadastros", "btn-verde", async () => {
+        for (const [i, c] of campos.entries()) {
+          const nome = c.n.value.trim().replace(/\s+/g, " "), tel = c.t.value.replace(/\D/g, "");
+          if (!/\S+\s+\S+/.test(nome)) { toast(`Digite o nome completo da pessoa ${feitos.length + i + 1}.`, "erro"); c.n.focus(); return false; }
+          if (tel.length < 10 || tel.length > 11) { toast(`Digite o WhatsApp com DDD da pessoa ${feitos.length + i + 1}.`, "erro"); c.t.focus(); return false; }
+        }
+        const tels = campos.map(c => c.t.value.replace(/\D/g, ""));
+        if (new Set(tels).size < tels.length) { toast("Cada pessoa precisa de um WhatsApp diferente.", "erro"); return false; }
+        for (const c of campos) {
+          const nome = c.n.value.trim(), tel = c.t.value;
+          const { error } = c.id ? await sb.rpc("cliente_atualizar_pessoa", { p_token: token, p_cadastro: c.id, p_nome: nome, p_telefone: tel })
+                                 : await sb.rpc("cliente_adicionar_pessoa", { p_token: token, p_nome: nome, p_telefone: tel });
+          if (error) { toast(`${nome}: ${msgErro(error)}`, "erro"); await carregar(true); return false; }
+        }
+        await carregar(true); toast(`Cadastro das ${total} pessoas concluído! 🎉`, "ok");
+        if (depois) setTimeout(depois, 400);
+      }]], box);
+  }
 
   // ---------- TERMO DE PARTICIPAÇÃO ----------
   const TERMOS = [

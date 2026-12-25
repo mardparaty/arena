@@ -1,0 +1,3 @@
+-- MAR'D PARATY — Entrada com nome, e-mail da compra e WhatsApp (pedido do cliente em 25/12). Aplicado como migração "entrada_com_cadastro".
+-- Quem já tem cadastro com esse WhatsApp entra nele; senão ocupa o primeiro lugar sem cadastro ("Ingresso N"). Todos ocupados: CADASTROS_COMPLETOS|limite.
+-- O app (index.html > cadastrarGrupo) pede em seguida o nome e o WhatsApp das outras pessoas do ingresso.
