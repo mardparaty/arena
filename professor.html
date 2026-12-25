@@ -143,8 +143,9 @@
         const u = el("ul", "nomes"), quem = nomes ? nomes[a.id] || [] : null;
         if (!a.inscritos) u.appendChild(el("li", "vazio", "Ninguém reservou ainda."));
         else if (!quem) u.appendChild(el("li", "vazio", "Digite o código da equipe, no alto da tela, para ver os nomes."));
-        else quem.forEach((q, i) => { const li = el("li"); li.appendChild(el("span", "", `${i + 1}. ${q.nome || "Sem nome cadastrado"}${q.opcao ? " (" + q.opcao + ")" : ""}`));
+        else quem.forEach((q, i) => { const li = el("li"); li.appendChild(el("span", "", `${i + 1}. ${q.nome || "Sem nome cadastrado"}${q.opcao ? " (" + q.opcao + ")" : ""}${q.influ ? " *" : ""}`));
           if (/^[a-z0-9._]{1,30}$/.test(q.instagram || "")) { const l = el("a", "", "@" + q.instagram); l.href = `https://www.instagram.com/${q.instagram}/`; l.target = "_blank"; l.rel = "noopener noreferrer"; li.appendChild(l); } u.appendChild(li); });
+        if (quem && quem.some(q => "influ" in q)) { const n = quem.filter(q => q.influ).length, p = quem.length - n; u.appendChild(el("li", "vazio", `${p} ${p === 1 ? "pagante" : "pagantes"}, ${n} ${n === 1 ? "influenciadora" : "influenciadoras"} (*)`)); }
         c.appendChild(u); if (a.observacao) c.appendChild(el("p", "obs", a.observacao));
       }
       L.appendChild(c);
