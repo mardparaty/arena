@@ -417,7 +417,22 @@
     .ficha,.menu{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
     .foto{height:200px}
   }
+  /* teste de tamanho dos cartões: abrir com ?col=3 ou ?col=4; sem isso nada muda */
+  html[data-col] .grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  html[data-col] .carrossel{gap:8px}
+  html[data-col] .carrossel .orbe{flex-basis:min(150px,calc((100vw - 56px)/3.25))}
+  html[data-col] .orbe{aspect-ratio:3/4;border-radius:20px}
+  html[data-col] .orbe b{left:9px;right:7px;top:10px;font-size:13.5px;line-height:1.15;overflow-wrap:break-word}
+  html[data-col] .orbe small{left:9px;right:6px;bottom:9px;font-size:11.5px}
+  html[data-col] .orbe i{display:none}
+  html[data-col] .orbe.meu{box-shadow:inset 0 0 0 2px var(--areia)}
+  html[data-col="4"] .grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  html[data-col="4"] .carrossel .orbe{flex-basis:min(150px,calc((100vw - 56px)/4.25))}
+  html[data-col="4"] .orbe{border-radius:16px}
+  html[data-col="4"] .orbe b{left:6px;right:4px;top:8px;font-size:11.5px}
+  html[data-col="4"] .orbe small{left:6px;right:4px;bottom:7px;font-size:10px}
 </style>
+<script>(function(c){if(c==="3"||c==="4")document.documentElement.dataset.col=c})(new URLSearchParams(location.search).get("col"))</script>
 </head>
 <body>
 
