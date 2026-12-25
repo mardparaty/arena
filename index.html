@@ -484,7 +484,7 @@
 <div class="modal" id="modal"><div class="folha" id="folha"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script src="icones.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1292,7 +1292,7 @@
   }
   function verProfessores() {
     const box = el("div", "profs");
-    PROFS.forEach(p => { const d = el("div", "prof"); d.appendChild(avatar(p, 84)); d.appendChild(el("b", null, p.nome)); d.appendChild(el("small", null, p.funcao)); box.appendChild(d); });
+    PROFS.filter(p => p.bodytech !== false).forEach(p => { const d = el("div", "prof"); d.appendChild(avatar(p, 84)); d.appendChild(el("b", null, p.nome)); d.appendChild(el("small", null, p.funcao)); box.appendChild(d); });
     modal("Professores Bodytech", ["Quem vai comandar as atividades da Arena."], [["Fechar", "btn-sec"]], box);
   }
 
