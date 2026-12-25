@@ -735,8 +735,14 @@
     t.appendChild(el("h2", null, tm[0])); t.appendChild(el("p", null, tm[1])); t.appendChild(el("span", "ver-dia", "Atrações e detalhes do dia")); h.append(im, t); h.onclick = abrirCapa;
     const n = el("div", "numeros"), max = MAXDIA(), usados = dados.pessoas.reduce((s, p) => s + Math.min(max, doDia.filter(o => !o.tipo_exigido && o.inscritos.includes(p.id)).length), 0), total = max * dados.pessoas.length, livres = total - usados;
     const c1 = el("button", "numero"); c1.type = "button"; c1.appendChild(el("small", null, "Aulas livres"));
+    if (!doDia.some(o => !o.tipo_exigido && (o.direito > 0 || o.inscritos.length))) {
+      // o ingresso não inclui aulas neste dia (ex.: pacote do dia de outra festa)
+      c1.appendChild(el("b", null, "0")); c1.appendChild(el("span", null, "Seu ingresso não inclui aulas neste dia"));
+    } else {
     const b1 = el("b", null, max ? String(livres) : "∞"); if (max) b1.appendChild(el("i", null, `de ${total}`)); c1.appendChild(b1);
-    c1.appendChild(el("span", "emos", max && total <= 6 ? "🎟️".repeat(livres) + "✅".repeat(usados) : "🎟️")); c1.onclick = () => $("#abaMinhas").onclick();
+    c1.appendChild(el("span", "emos", max && total <= 6 ? "🎟️".repeat(livres) + "✅".repeat(usados) : "🎟️"));
+    }
+    c1.onclick = () => $("#abaMinhas").onclick();
     const agora = new Date(dados.agora).getTime() + (Date.now() - carregadoEm);
     const prox = dados.aulas.filter(a => a.inscritos.length && new Date(fim(a)).getTime() > agora).sort((a, b) => a.inicio < b.inicio ? -1 : 1)[0];
     const c2 = el("button", "numero"); c2.type = "button"; const outroDia = prox && fmt(prox.inicio, { day: "2-digit" }) !== fmt(iso, { day: "2-digit" }); c2.appendChild(el("small", null, outroDia ? `Próxima aula, dia ${fmt(prox.inicio, { day: "2-digit" })}` : "Próxima aula"));
