@@ -35,7 +35,9 @@ window.MARD_CONFIG = {
     { nome: "Ana Carolina Melo", funcao: "Pilates e Yoga", foto: "prof/ana.jpg" },
     { nome: "William Rodrigues", funcao: "Bike", foto: "prof/will.jpg" },
     { nome: "Thiago Ribeiro", funcao: "Capoeira", foto: "prof/thiago.jpg", bodytech: false },
-    { nome: "Paulo Roberto", funcao: "Esportes de areia", foto: "prof/paulo.jpg", bodytech: false }
+    { nome: "Paulo Roberto", funcao: "Esportes de areia", foto: "prof/paulo.jpg", bodytech: false },
+    { nome: "Hugo Batista", funcao: "Corrida", foto: "prof/hugo.jpg", bodytech: false },
+    { nome: "MCP RJ", funcao: "Corrida", foto: "prof/hugo.jpg", bodytech: false } // mesmo professor: nome que ainda está nas aulas do banco
   ],
 
   // Tema de cada dia (do site mardparaty.com.br): nome e uma frase curta
