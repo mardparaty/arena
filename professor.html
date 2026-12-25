@@ -68,7 +68,7 @@
   <main id="lista"><p class="aviso">Carregando aulas…</p></main>
   <p class="rod" id="rod"></p>
 </div>
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
 <script>
 (() => {
   const CFG = window.MARD_CONFIG, $ = s => document.querySelector(s);
@@ -81,7 +81,7 @@
   const guardar = v => { try { v ? localStorage.setItem("mard_prof_codigo", v) : localStorage.removeItem("mard_prof_codigo"); } catch (e) {} };
   let senha = ""; try { senha = localStorage.getItem("mard_prof_codigo") || ""; } catch (e) {}
   let dados = null, nomes = null, diaSel = "", profSel = "", aberta = new Set(), erro = "", digitado = "";
-  const FOTOS = [["escuna", "escuna", "#8a6a2a"], ["wake", "wakeboard", "#2F5E8C"], ["caiaque", "caiaque", "#1F8C78"], ["yoga", "yoga", "#4E7F35"], ["pilates", "pilates", "#1F8C78"], ["along", "alongamento", "#4E7F35"], ["bike", "bike", "#A9772C"], ["corrida", "corrida", "#A9482F"], ["tennis", "beach-tennis", "#A9772C"], ["futevolei", "quadra", "#1F8C78"], ["volei", "volei", "#2F5E8C"], ["funcional", "funcional", "#A9482F"], ["academia", "funcional", "#4A5250"]];
+  const FOTOS = [["escuna", "escuna", "#8a6a2a"], ["wake", "wakeboard", "#2F5E8C"], ["caiaque", "caiaque", "#1F8C78"], ["yoga", "yoga", "#4E7F35"], ["pilates", "pilates", "#1F8C78"], ["along", "alongamento", "#4E7F35"], ["bike", "bike", "#A9772C"], ["corrida", "corrida", "#A9482F"], ["tennis", "beach-tennis", "#A9772C"], ["futevolei", "quadra", "#1F8C78"], ["volei", "volei", "#2F5E8C"], ["funcional", "funcional", "#A9482F"], ["academia", "funcional", "#4A5250"], ["capoeira", "capoeira", "#A9772C"]];
   const perfil = n => { const P = CFG.PROFESSORES || [], x = norm(n); return P.find(p => norm(p.nome) === x) || P.find(p => x.split(/\s+/).every(w => norm(p.nome).split(/\s+/).includes(w))); };
 
   async function rpc(nome, corpo) {
@@ -132,7 +132,7 @@
     D.forEach(a => {
       if (hora(a.inicio) !== h) { h = hora(a.inicio); L.appendChild(el("h2", "", h)); }
       const k = FOTOS.find(f => norm(a.atividade).includes(f[0])), c = el("section", "aula"), top = el("button"), foto = el("span", "foto"), info = el("span", "info"), conta = el("span", "conta");
-      foto.style.setProperty("--cor", k ? k[2] : "#1F8C78"); const im = el("img"); im.src = `fotos/${k ? k[1] : "pilates"}.webp`; im.alt = ""; im.loading = "lazy"; im.onerror = () => im.remove(); foto.appendChild(im);
+      foto.style.setProperty("--cor", k ? k[2] : "#1F8C78"); const im = el("img"); im.src = k && k[1] === "capoeira" ? CFG.FOTO_CAPOEIRA : `fotos/${k ? k[1] : "pilates"}.webp`; if (k && k[1] === "capoeira") im.style.objectPosition = "28%"; im.alt = ""; im.loading = "lazy"; im.onerror = () => im.remove(); foto.appendChild(im);
       const pc = a.vagas ? Math.min(100, a.inscritos / a.vagas * 100) : 0, barra = el("span", "barra" + (pc >= 100 ? " cheia" : pc >= 75 ? " quase" : "")), z = el("i"); z.style.width = pc + "%"; barra.appendChild(z);
       info.append(el("b", "", a.atividade), el("span", "", [a.instrutor || "Professor a definir", a.local].filter(Boolean).join(", ")), barra);
       conta.append(el("b", "", a.inscritos), `de ${a.vagas}`);

@@ -26,11 +26,15 @@ window.MARD_CONFIG = {
   CODIGO_PROFESSORES: "0270b21080",
 
   // Professores Bodytech: "nome" precisa ser igual ao campo Professor da aula no painel
+  // foto de capoeira na praia (Pexels, uso livre): pexels.com/photo/4238903
+  FOTO_CAPOEIRA: "https://images.pexels.com/photos/4238903/pexels-photo-4238903.jpeg?auto=compress&cs=tinysrgb&w=900",
+
   PROFESSORES: [
     { nome: "Carol Neves", funcao: "Atleta", foto: "prof/carol.jpg" },
     { nome: "Laís Giannini", funcao: "Funcional", foto: "prof/lais.jpg" },
     { nome: "Ana Carolina Melo", funcao: "Pilates e Yoga", foto: "prof/ana.jpg" },
-    { nome: "William Rodrigues", funcao: "Bike", foto: "prof/will.jpg" }
+    { nome: "William Rodrigues", funcao: "Bike", foto: "prof/will.jpg" },
+    { nome: "Thiago Ribeiro", funcao: "Capoeira" }
   ],
 
   // Tema de cada dia (do site mardparaty.com.br): nome e uma frase curta

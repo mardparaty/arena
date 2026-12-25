@@ -484,7 +484,7 @@
 <div class="modal" id="modal"><div class="folha" id="folha"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=6"></script>
+<script src="config.js?v=8"></script>
 <script src="icones.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1123,11 +1123,11 @@
   }
 
   // foto de cada atividade (pasta fotos/, do site mardparaty.com.br)
-  const FOTOS = [["escuna", "escuna"], ["wake", "wakeboard"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "alongamento"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "beach-tennis"], ["futevolei", "quadra"], ["volei", "volei"], ["campeonato", "volei"], ["funcional", "funcional"], ["academia", "funcional"], ["sunset", "escuna"]];
-  const FOCO = { bike: "88%", escuna: "33%", funcional: "40%", alongamento: "43%", caiaque: "50%", quadra: "30%", "beach-tennis": "56%", wakeboard: "52%", corrida: "35%", volei: "28%" };
+  const FOTOS = [["escuna", "escuna"], ["wake", "wakeboard"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "alongamento"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "beach-tennis"], ["futevolei", "quadra"], ["volei", "volei"], ["campeonato", "volei"], ["funcional", "funcional"], ["academia", "funcional"], ["sunset", "escuna"], ["capoeira", "capoeira"]];
+  const FOCO = { capoeira: "28%", bike: "88%", escuna: "33%", funcional: "40%", alongamento: "43%", caiaque: "50%", quadra: "30%", "beach-tennis": "56%", wakeboard: "52%", corrida: "35%", volei: "28%" };
   function foto(a) {
     const t = semAcento(a.tipo_exigido || a.atividade), k = FOTOS.find(x => t.includes(x[0])), i = new Image();
-    i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.onerror = () => i.remove(); const n = k ? k[1] : "pilates"; i.style.objectPosition = FOCO[n] || "50%"; i.src = `fotos/${n}.webp`; return i;
+    i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.onerror = () => i.remove(); const n = k ? k[1] : "pilates"; i.style.objectPosition = FOCO[n] || "50%"; i.src = n === "capoeira" ? CFG.FOTO_CAPOEIRA : `fotos/${n}.webp`; return i;
   }
 
 
