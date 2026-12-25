@@ -1,0 +1,8 @@
+-- MAR'D PARATY — Pacote diário (ingresso "Pacote diário" do grupo "DD/12 | PACOTES ESPORTES") libera os esportes do PRÓPRIO DIA,
+-- com ou sem ingresso de festa. Pedido do cliente em 25/12. Festa + retirada da pulseira continua liberando o dia da festa (25).
+-- Aplicado no banco pela migração "pacote_diario_libera_o_proprio_dia": a função completa é a ingresse_alvo() atual do banco.
+-- Trecho que mudou dentro de n:
+--   union all -- pacote diário com data: libera o próprio dia, com ou sem festa
+--   select email, 'Avulso ' || dia || '/12', q, nome, novo from c where k = '_pac' and dia is not null
+--   union all -- pacote diário sem data: vale o dia da festa do mesmo e-mail
+--   ... (o antigo, agora só para _pac sem data)
