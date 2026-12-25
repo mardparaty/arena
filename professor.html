@@ -6,220 +6,165 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Mar'D Paraty · Professores da Arena</title>
-<meta name="theme-color" content="#071F1B">
+<meta name="theme-color" content="#060D0B">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Arena Mar'D Paraty como aplicativo: noite de mata, dourado de areia, cal. Superfícies em camadas, cantos generosos, menu fixo. */
-  :root{
-    color-scheme:dark;
-    --fundo:#071F1B; --c1:#0E2F29; --c2:#16433A; --linha:rgba(246,243,236,.11); --cal:#F6F3EC; --mut:#A3BBB2;
-    --areia:#F0D6A0; --mata:#0B3A33; --selo:#EFA58C; --ok:#8AD6AD; --verm:#B4432E;
-    --sans:"Outfit",system-ui,-apple-system,sans-serif;
-  }
+  :root{color-scheme:dark;--fundo:#060D0B;--c1:#101B17;--c2:#1C2A25;--mut:#93A49D;--papel:#F4F3ED;--tinta:#0A110F;--areia:#F0D6A0;--ok:#8AD6AD;--selo:#EFA58C}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:var(--fundo);color:var(--cal);font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased}
-  button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
-  input{font:inherit}
+  body{margin:0;background:var(--fundo);color:var(--papel);font:16px "Urbanist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
   :focus-visible{outline:2px solid var(--areia);outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-  .ico{display:block;width:24px;height:24px;fill:currentColor}
-  h1,h2,h3,h4{font-weight:500;letter-spacing:-.025em;text-wrap:balance}
-
-  :root{--aula:#1F8A52} /* verde vivo só nas aulas do professor escolhido */
-  body{padding-bottom:env(safe-area-inset-bottom)}
-  .capa{position:relative;max-width:1080px;margin:0 auto;color:#fff}
-  .capa>img{position:absolute;left:18px;right:18px;top:calc(72px + env(safe-area-inset-top));width:calc(100% - 36px);height:calc(100% - 72px - env(safe-area-inset-top));object-fit:cover;border-radius:26px}
-  .capa::after{content:"";position:absolute;left:18px;right:18px;top:calc(72px + env(safe-area-inset-top));bottom:0;border-radius:26px;background:linear-gradient(to top,rgba(7,31,27,.92),rgba(7,31,27,.15) 80%)}
-  .capa .wrap{position:relative;z-index:1}
-  .topo{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 0;height:calc(72px + env(safe-area-inset-top))}
-  .marcas{display:flex;align-items:center;gap:13px}
-  .marcas img{display:block}.marcas .bt-logo{height:22px;width:auto;padding-left:13px;border-left:1px solid var(--linha);box-sizing:content-box}
-  .topo>span{background:var(--areia);color:var(--mata);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600}
-  .quem{display:flex;flex-direction:column;justify-content:flex-end;min-height:184px;padding:20px 38px}
-  .capa h1{margin:0;font-size:clamp(30px,8.6vw,48px);line-height:1.02}
-  .capa p{margin:7px 0 0;font-size:15px}
-  .barra{position:sticky;top:0;z-index:5;background:var(--fundo);padding:max(12px,env(safe-area-inset-top)) 18px 10px}
-  .dias{display:flex;gap:8px;max-width:1044px;margin:0 auto}
-  .dia{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0 7px;border-radius:99px;background:var(--c1);color:var(--mut);font-size:13.5px;line-height:1;text-transform:capitalize}
-  .dia b{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c2);color:var(--cal);font-weight:500;font-size:17px}
-  .dia[aria-pressed=true]{background:var(--areia);color:var(--mata)}.dia[aria-pressed=true] b{background:var(--mata);color:var(--areia)}
-  .dia:disabled{opacity:.35;cursor:default}
-  .gente{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:12px 12px 2px;max-width:1080px;margin:0 auto}
-  .gente::-webkit-scrollbar{display:none}
-  .gente a{flex:1 0 76px;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--mut);font-size:13.5px;line-height:1.15;text-align:center}
-  .rosto{width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--c1);color:var(--areia);display:grid;place-items:center;font-size:15px;font-weight:600;box-shadow:0 0 0 2px var(--fundo),0 0 0 4px transparent;margin-top:4px}
-  .rosto img{width:100%;height:100%;object-fit:cover}.rosto .ico{width:26px;height:26px}
-  .gente a[aria-current]{color:var(--cal);font-weight:500}.gente a[aria-current] .rosto{box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--areia)}
-  main{padding:0 18px;max-width:1080px;margin:0 auto}
-  .vazio{text-align:center;color:var(--mut);padding:56px 20px;line-height:1.5}
-  .atv{display:flex;flex-direction:column;margin-top:16px;background:var(--c1);border-radius:26px;overflow:hidden}
-  .foto{position:relative;order:-1;height:140px}
-  .foto img{width:100%;height:100%;object-fit:cover;display:block}
-  .foto .ico{position:absolute;right:14px;top:14px;width:44px;height:44px;padding:10px;border-radius:15px;background:var(--areia);color:var(--mata);--corte:var(--areia)}
-  .atv .txt{padding:14px 18px 0}
-  .atv h2{margin:0 0 4px;font-size:24px;line-height:1.05}
-  .atv p{margin:0;font-size:14.5px;line-height:1.4;color:var(--mut)}
-  .com{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14.5px;line-height:1.2}
-  .com .rs{display:flex;flex:none}.com .rs img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--c1)}.com .rs img+img{margin-left:-9px}
-  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:7px;margin:0;padding:14px;list-style:none}
-  .horas.larga{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-  .horas li{min-height:66px;background:var(--c2);border-radius:18px;padding:9px 11px 10px;font-size:19px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
-  .horas small{display:block;font-size:13px;font-weight:400;margin-top:2px;color:var(--mut)}
-  .medidor{display:block;height:4px;margin-top:7px;background:rgba(246,243,236,.14);overflow:hidden;border-radius:4px}.medidor i{display:block;height:100%;background:var(--ok);border-radius:4px}.medidor.quase i{background:var(--areia)}.medidor.cheia i{background:var(--selo)}
-  .meu .horas li{background:var(--aula);color:#fff}.meu .horas small{color:#fff}.meu .medidor{background:rgba(255,255,255,.3)}.meu .medidor i{background:#fff!important}
-  .obs{padding:0 18px 16px}
-  .sem{font-size:24px;margin:30px 0 10px}
-  .grade{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-variant-numeric:tabular-nums;background:var(--c1);border-radius:24px;padding:8px}
-  .grade th{color:var(--mut);font-size:13.5px;font-weight:400;padding:4px 0}.grade thead th::first-letter{text-transform:uppercase}
-  .grade .h{width:46px;text-align:left}
-  .grade td{height:44px;padding:0;border-radius:12px;background:var(--c2)}.grade td.tem{background:none}
-  .grade button{width:100%;min-height:44px;height:100%;border-radius:12px;background:var(--aula);color:#fff;font-size:14.5px;font-weight:600}.grade button+button{margin-top:3px}
-  .tentar{width:100%;padding:15px;border-radius:99px;background:var(--areia);color:var(--mata);font-weight:600}
-  .rod{color:#86A298;font-size:14px;margin:24px 0 40px}
-  @media(min-width:900px){.quem{min-height:260px}.capa h1{font-size:48px}.gente{justify-content:center}.gente a{flex:0 0 96px}
-    .cartoes{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.foto{height:180px}}
+  .wrap{max-width:620px;margin:0 auto;padding:0 16px}
+  .topo{display:flex;align-items:center;justify-content:space-between;padding-top:calc(16px + env(safe-area-inset-top))}
+  .marcas{display:flex;align-items:center;gap:12px}.marcas img{height:34px}.marcas img+img{height:21px;padding-left:12px;border-left:1px solid var(--c2)}
+  .sair{background:var(--c1);border-radius:99px;padding:10px 16px;font-size:14px}
+  h1{font-weight:400;font-size:44px;line-height:1;letter-spacing:-.02em;margin:22px 0 4px}
+  .sub{margin:0 0 18px;color:var(--mut)}
+  .dias{display:flex;gap:6px}
+  .dia{flex:1;border-radius:24px;padding:10px 0;color:var(--mut);font-size:14px;text-transform:capitalize}
+  .dia b{display:block;font-size:30px;font-weight:300;line-height:1.05}
+  .dia[aria-pressed=true]{background:var(--c2);color:var(--papel)}.dia[aria-pressed=true] b{color:var(--areia);font-weight:500}
+  .gente{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:4px 12px}
+  .gente button{flex:0 0 74px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:6px}
+  .rosto{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--c2);display:grid;place-items:center;font-weight:600;border:2px solid transparent}
+  .rosto img{width:100%;height:100%;object-fit:cover}
+  .gente [aria-pressed=true]{color:var(--papel)}.gente [aria-pressed=true] .rosto{border-color:var(--areia)}
+  .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+  .numeros div{background:var(--papel);color:var(--tinta);border-radius:22px;padding:12px 14px;font-size:13px}
+  .numeros b{display:block;font-size:32px;font-weight:300;line-height:1.1}
+  .libera{display:flex;gap:8px;margin-top:12px;background:var(--areia);color:var(--tinta);border-radius:24px;padding:14px;flex-wrap:wrap}
+  .libera label{width:100%;font-weight:600}
+  .libera input{flex:1;min-width:0;border:0;border-radius:99px;padding:12px 16px;background:#fff;color:var(--tinta);text-transform:uppercase;letter-spacing:.1em}
+  .libera button{background:var(--tinta);color:var(--papel);border-radius:99px;padding:12px 18px;font-weight:600}
+  .libera p{margin:0;width:100%;font-size:14px}
+  h2{font-weight:400;font-size:26px;margin:24px 4px 8px}
+  .aula{background:var(--c1);border-radius:24px;margin-bottom:8px;overflow:hidden}
+  .aula>button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px}
+  .foto{flex:none;width:76px;height:76px;border-radius:20px;overflow:hidden;background:var(--cor);isolation:isolate}
+  .foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);mix-blend-mode:luminosity;opacity:.8}
+  .info{flex:1;min-width:0}.info b{display:block;font-weight:500;font-size:18px;line-height:1.15}
+  .info span{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
+  .barra{height:5px;border-radius:5px;background:var(--c2);margin-top:8px;overflow:hidden}.barra i{display:block;height:100%;background:var(--ok)}.barra.quase i{background:var(--areia)}.barra.cheia i{background:var(--selo)}
+  .conta{flex:none;text-align:right;font-size:13px;color:var(--mut);padding-right:4px}.conta b{display:block;font-size:28px;font-weight:300;line-height:1;color:var(--papel)}
+  .nomes{list-style:none;margin:0;padding:0 16px 12px}
+  .nomes li{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--c2)}
+  .nomes a{color:var(--areia)}.nomes .vazio{color:var(--mut);justify-content:flex-start}
+  .obs{margin:0;padding:0 16px 14px;font-size:13.5px;color:var(--mut)}
+  .aviso{color:var(--mut);text-align:center;padding:40px 16px}
+  .rod{color:var(--mut);font-size:13.5px;text-align:center;margin:20px 0 0}
 </style>
 </head>
 <body>
-<div class="capa">
-  <img id="capaFoto" alt="">
-  <div class="wrap">
-    <div class="topo"><div class="marcas"><img src="logo-header.png" alt="Mar'D Paraty" style="height:36px;width:auto;display:block"><img class="bt-logo" src="bodytech.png" alt="Bodytech"></div><span>Professores</span></div>
-    <div class="quem"><h1 id="titulo"></h1><div id="sub"></div></div>
-  </div>
+<div class="wrap">
+  <div class="topo"><div class="marcas"><img src="logo-header.png" alt="Mar'D Paraty"><img src="bodytech.png" alt="Bodytech"></div><button class="sair" id="sair" hidden>Ocultar nomes</button></div>
+  <h1>Turmas</h1>
+  <p class="sub" id="sub">Painel dos professores</p>
+  <div class="dias" id="dias"></div>
+  <div class="gente" id="gente"></div>
+  <div class="numeros" id="numeros"></div>
+  <div id="libera"></div>
+  <main id="lista"><p class="aviso">Carregando aulas…</p></main>
+  <p class="rod" id="rod"></p>
 </div>
-<div class="barra"><div class="dias" id="dias"></div></div>
-<nav class="gente" id="gente" aria-label="Professores"></nav>
-<main id="lista"></main>
-<script src="config.js?v=4"></script>
-<script src="icones.js?v=3"></script>
+<script src="config.js?v=7"></script>
 <script>
 (() => {
   const CFG = window.MARD_CONFIG, $ = s => document.querySelector(s);
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const fmt = (d, o) => new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", ...o }).format(new Date(d));
   const hora = d => fmt(d, { hour: "2-digit", minute: "2-digit" });
+  const chave = d => fmt(d, { year: "numeric", month: "2-digit", day: "2-digit" }).split("/").reverse().join("-");
   const norm = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  const slug = t => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const juntar = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : l[0] || "";
-  const unicos = l => [...new Set(l.filter(Boolean))];
-  const chave = x => fmt(x, { year: "numeric", month: "2-digit", day: "2-digit" });
-  const diaLongo = x => { const k = fmt(x, { weekday: "long", day: "2-digit", month: "long" }); return k[0].toUpperCase() + k.slice(1); };
-  const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
-  let dados = null, versao = "", diaSel = "";
-  // foto de cada atividade (as mesmas do app dos clientes)
-  const FOTOS = [["escuna", "escuna"], ["wake", "wakeboard"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "alongamento"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "beach-tennis"], ["futevolei", "quadra"], ["volei", "volei"], ["campeonato", "volei"], ["funcional", "funcional"], ["academia", "funcional"]];
+  const iniciais = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+  const guardar = v => { try { v ? localStorage.setItem("mard_prof", v) : localStorage.removeItem("mard_prof"); } catch (e) {} };
+  let senha = ""; try { senha = localStorage.getItem("mard_prof") || ""; } catch (e) {}
+  let dados = null, nomes = null, diaSel = "", profSel = "", aberta = new Set(), erro = "", digitado = "";
+  const FOTOS = [["escuna", "escuna", "#8a6a2a"], ["wake", "wakeboard", "#2F5E8C"], ["caiaque", "caiaque", "#1F8C78"], ["yoga", "yoga", "#4E7F35"], ["pilates", "pilates", "#1F8C78"], ["along", "alongamento", "#4E7F35"], ["bike", "bike", "#A9772C"], ["corrida", "corrida", "#A9482F"], ["tennis", "beach-tennis", "#A9772C"], ["futevolei", "quadra", "#1F8C78"], ["volei", "volei", "#2F5E8C"], ["funcional", "funcional", "#A9482F"], ["academia", "funcional", "#4A5250"]];
+  const perfil = n => { const P = CFG.PROFESSORES || [], x = norm(n); return P.find(p => norm(p.nome) === x) || P.find(p => x.split(/\s+/).every(w => norm(p.nome).split(/\s+/).includes(w))); };
 
-  function perfil(nome) {
-    const n = norm(nome), P = CFG.PROFESSORES || [];
-    return P.find(p => norm(p.nome) === n) || P.find(p => n.split(/\s+/).every(w => norm(p.nome).split(/\s+/).includes(w)));
+  async function rpc(nome, corpo) {
+    const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${nome}`, { method: "POST", headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+    const j = await r.json().catch(() => null);
+    if (!r.ok) throw Object.assign(new Error((j && j.message) || "ERRO"), { status: r.status });
+    return j;
   }
-  function porFoto(F, nome) {
-    const p = perfil(nome); F.replaceChildren();
-    if (p && p.foto) { const i = el("img"); i.src = p.foto; i.alt = ""; F.append(i); }
-    else F.textContent = nome.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
-    return F;
-  }
-
-  async function carregar() {
-    try {
-      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/professor_grade", { method: "POST",
-        headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({ p_codigo: CFG.CODIGO_PROFESSORES }) });
-      if (!r.ok) throw 0;
-      dados = await r.json(); const v = JSON.stringify(dados.aulas);
-      if (v !== versao) { versao = v; const y = scrollY; mostrar(); scrollTo(0, y); }
-      else rodape(`Atualizado às ${hora(dados.agora)}`);
-    } catch (e) {
-      if (dados) return rodape("Sem conexão: os números podem estar desatualizados.");
-      const b = el("button", "tentar", "Tentar de novo"); b.onclick = () => { $("#lista").replaceChildren(el("div", "vazio", "Carregando aulas…")); carregar(); };
-      $("#lista").replaceChildren(el("div", "vazio", "Não foi possível carregar as aulas agora."), b);
+  async function carregarNomes() {
+    if (!senha) { nomes = null; return; }
+    try { nomes = await rpc("professor_nomes", { p_codigo: CFG.CODIGO_PROFESSORES, p_senha: senha }); erro = ""; }
+    catch (e) {
+      if (e.message === "SENHA_INVALIDA") { senha = ""; guardar(""); nomes = null; erro = "Código incorreto. Peça o código à equipe."; }
+      else if (e.status === 404) { senha = ""; guardar(""); nomes = null; erro = "Os nomes ainda não foram ativados pela equipe."; }
+      else erro = "Sem conexão. Tente de novo.";
     }
   }
-  const rodape = t => { const x = $("#rod"); if (x) x.textContent = t; };
-
-  const nomeDe = n => { const p = perfil(n); return p ? p.nome : n; };
-  const curto = n => /^[A-Z]{3}\b/.test(n) ? n : nomeDe(n).split(" ")[0];
-  const fimDe = a => new Date(a.inicio).getTime() + a.duracao_min * 6e4;
+  async function carregar() {
+    try { dados = await rpc("professor_grade", { p_codigo: CFG.CODIGO_PROFESSORES }); await carregarNomes(); mostrar(); }
+    catch (e) {
+      if (dados) $("#rod").textContent = "Sem conexão: os números podem estar desatualizados.";
+      else { const b = el("button", "sair", "Tentar de novo"); b.onclick = carregar; const p = el("p", "aviso", "Não foi possível carregar as aulas. "); p.appendChild(b); $("#lista").replaceChildren(p); }
+    }
+  }
 
   function mostrar() {
-    if (!dados) return;
-    const A = dados.aulas, L = $("#lista"), nome = unicos(A.map(a => a.instrutor)).find(n => slug(n) === location.hash.slice(1)) || "";
-    const M = nome ? A.filter(a => a.instrutor === nome) : A, agora = new Date(dados.agora).getTime(), prox = M.find(a => fimDe(a) > agora);
-    document.title = `${nome ? nomeDe(nome) : "Professores da Arena"} · Mar'D Paraty`;
-    L.replaceChildren(); gente(A, nome);
-    if (!A.length) return L.append(el("div", "vazio", "Nenhuma aula programada."));
-    if (!M.some(a => chave(a.inicio) === diaSel)) diaSel = chave((prox || M[0]).inicio);
-    dias(A, M);
+    const A = dados.aulas, L = $("#lista");
+    if (!A.length) { L.replaceChildren(el("p", "aviso", "Nenhuma aula programada.")); return; }
+    const dias = [...new Map(A.map(a => [chave(a.inicio), a.inicio])).entries()];
+    if (!dias.some(d => d[0] === diaSel)) { const hoje = chave(dados.agora); diaSel = (dias.find(d => d[0] >= hoje) || dias[0])[0]; }
+    $("#dias").replaceChildren(...dias.map(([k, i]) => { const b = el("button", "dia"); b.append(el("b", "", fmt(i, { day: "2-digit" })), fmt(i, { weekday: "short" }).replace(".", "")); b.setAttribute("aria-pressed", k === diaSel); b.onclick = () => { diaSel = k; mostrar(); }; return b; }));
 
-    const tema = (CFG.TEMAS || {})[fmt(M.find(a => chave(a.inicio) === diaSel).inicio, { day: "2-digit", month: "2-digit" })];
-    const q = $("#sub"); q.replaceChildren(); $("#titulo").textContent = nome ? nomeDe(nome) : (tema || ["Programação de todos"])[0];
-    const dm = fmt(M.find(a => chave(a.inicio) === diaSel).inicio, { day: "2-digit", month: "2-digit" }), [cf, foco] = FOTO_DIA[dm] || ["pilates", "50%"], im = $("#capaFoto"), src = `fotos/${cf}.webp`; if (im.getAttribute("src") !== src) im.src = src; im.style.objectPosition = "50% " + foco;
-    if (nome) {
-      const x = el("p"); q.append(x);
-      if (prox) x.append(el("b", "", new Date(prox.inicio).getTime() > agora ? "Próxima aula: " : "Agora: "), `${prox.atividade}, ${fmt(prox.inicio, { weekday: "long" })}, ${fmt(prox.inicio, { day: "2-digit", month: "2-digit" })}, às ${hora(prox.inicio)}`);
-      else x.textContent = "Suas aulas já terminaram.";
-      if (tema) q.append(el("p", "", `Tema do dia: ${tema[0]}`));
-    } else q.append(el("p", "", "Toque no seu nome para ver só as suas aulas."));
+    const profs = [...new Set(A.map(a => a.instrutor).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const G = $("#gente"), x = G.scrollLeft;
+    G.replaceChildren(...["", ...profs].map(n => { const b = el("button"), r = el("span", "rosto"), p = n && perfil(n);
+      if (p && p.foto) { const i = el("img"); i.src = p.foto; i.alt = ""; r.appendChild(i); } else r.textContent = n ? iniciais(n) : "✦";
+      b.append(r, n ? n.split(" ")[0] : "Todos"); b.setAttribute("aria-pressed", n === profSel); b.onclick = () => { profSel = n; mostrar(); }; return b; }));
+    G.scrollLeft = x;
 
-    const g = el("div", nome ? "cartoes meu" : "cartoes"), D = M.filter(a => chave(a.inicio) === diaSel);
-    unicos(D.map(a => a.atividade)).forEach(n => g.append(cartao(D.filter(a => a.atividade === n), nome)));
-    L.append(g);
-    if (nome) L.append(el("h2", "sem", "Minha semana"), grade(M));
-    const f = el("p", "rod", `Atualizado às ${hora(dados.agora)}`); f.id = "rod"; L.append(f);
-  }
+    const D = A.filter(a => chave(a.inicio) === diaSel && (!profSel || a.instrutor === profSel));
+    const tema = (CFG.TEMAS || {})[fmt(dias.find(d => d[0] === diaSel)[1], { day: "2-digit", month: "2-digit" })];
+    $("#sub").textContent = tema ? tema[0] : "Painel dos professores";
+    const res = D.reduce((n, a) => n + a.inscritos, 0), livres = D.reduce((n, a) => n + Math.max(0, a.vagas - a.inscritos), 0);
+    $("#numeros").replaceChildren(...[[D.length, "horários"], [res, "reservas"], [livres, "vagas livres"]].map(([n, t]) => { const d = el("div"); d.append(el("b", "", n), t); return d; }));
+    liberar();
 
-  function gente(A, nome) {
-    const G = $("#gente"), x = G.scrollLeft; G.replaceChildren();
-    const item = (href, rosto, txt, on) => { const a = el("a"); a.href = href; a.append(rosto, txt); if (on) a.setAttribute("aria-current", "true"); G.append(a); return a; };
-    const marca = el("div", "rosto"), _ = marca.append(ICONE("tudo")); item("#", marca, "Todos", !nome);
-    unicos(A.map(a => a.instrutor)).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(n => {
-      const a = item("#" + slug(n), porFoto(el("div", "rosto"), n), curto(n), n === nome); a.setAttribute("aria-label", nomeDe(n));
+    L.replaceChildren(); let h = "";
+    D.forEach(a => {
+      if (hora(a.inicio) !== h) { h = hora(a.inicio); L.appendChild(el("h2", "", h)); }
+      const k = FOTOS.find(f => norm(a.atividade).includes(f[0])), c = el("section", "aula"), top = el("button"), foto = el("span", "foto"), info = el("span", "info"), conta = el("span", "conta");
+      foto.style.setProperty("--cor", k ? k[2] : "#1F8C78"); const im = el("img"); im.src = `fotos/${k ? k[1] : "pilates"}.webp`; im.alt = ""; im.loading = "lazy"; im.onerror = () => im.remove(); foto.appendChild(im);
+      const pc = a.vagas ? Math.min(100, a.inscritos / a.vagas * 100) : 0, barra = el("span", "barra" + (pc >= 100 ? " cheia" : pc >= 75 ? " quase" : "")), z = el("i"); z.style.width = pc + "%"; barra.appendChild(z);
+      info.append(el("b", "", a.atividade), el("span", "", [a.instrutor || "Professor a definir", a.local].filter(Boolean).join(", ")), barra);
+      conta.append(el("b", "", a.inscritos), `de ${a.vagas}`);
+      top.append(foto, info, conta); top.setAttribute("aria-expanded", aberta.has(a.id));
+      top.onclick = () => { aberta.has(a.id) ? aberta.delete(a.id) : aberta.add(a.id); const y = scrollY; mostrar(); scrollTo(0, y); };
+      c.appendChild(top);
+      if (aberta.has(a.id)) {
+        const u = el("ul", "nomes"), quem = nomes ? nomes[a.id] || [] : null;
+        if (!a.inscritos) u.appendChild(el("li", "vazio", "Ninguém reservou ainda."));
+        else if (!quem) u.appendChild(el("li", "vazio", "Digite o código da equipe, no alto da tela, para ver os nomes."));
+        else quem.forEach((q, i) => { const li = el("li"); li.appendChild(el("span", "", `${i + 1}. ${q.nome || "Sem nome cadastrado"}${q.opcao ? " (" + q.opcao + ")" : ""}`));
+          if (/^[a-z0-9._]{1,30}$/.test(q.instagram || "")) { const l = el("a", "", "@" + q.instagram); l.href = `https://www.instagram.com/${q.instagram}/`; l.target = "_blank"; l.rel = "noopener noreferrer"; li.appendChild(l); } u.appendChild(li); });
+        c.appendChild(u); if (a.observacao) c.appendChild(el("p", "obs", a.observacao));
+      }
+      L.appendChild(c);
     });
-    G.scrollLeft = x; const on = G.querySelector("[aria-current]");
-    if (on.offsetLeft - G.offsetLeft < G.scrollLeft || on.offsetLeft - G.offsetLeft + 90 > G.scrollLeft + G.clientWidth) G.scrollLeft = on.offsetLeft - G.offsetLeft - G.clientWidth / 2 + 38;
+    if (!D.length) L.appendChild(el("p", "aviso", "Sem aulas neste dia."));
+    $("#rod").textContent = `Atualizado às ${hora(dados.agora)}`;
   }
 
-  function dias(A, M) {
-    $("#dias").replaceChildren(...[...new Map(A.map(a => [chave(a.inicio), a.inicio])).entries()].map(([k, i]) => {
-      const b = el("button", "dia", fmt(i, { weekday: "short" }).replace(".", "")); b.append(el("b", "", fmt(i, { day: "2-digit" })));
-      b.setAttribute("aria-label", diaLongo(i)); b.setAttribute("aria-pressed", k === diaSel); b.disabled = !M.some(a => chave(a.inicio) === k);
-      b.onclick = () => irPara(k); return b;
-    }));
+  function liberar() {
+    const box = $("#libera"); $("#sair").hidden = !nomes;
+    if (nomes) { box.replaceChildren(); return; }
+    if (box.contains(document.activeElement)) return;
+    const f = el("form", "libera"), l = el("label", "", "Ver os nomes de quem reservou"), i = el("input"), b = el("button", "", "Abrir");
+    i.id = "cod"; l.htmlFor = "cod"; i.placeholder = "Código"; i.autocomplete = "off"; i.maxLength = 12; i.value = digitado; i.oninput = () => digitado = i.value;
+    f.append(l, i, b); if (erro) { const p = el("p", "", erro); p.setAttribute("role", "alert"); f.appendChild(p); }
+    f.onsubmit = async e => { e.preventDefault(); if (!i.value.trim()) return; senha = i.value.trim(); guardar(senha); b.disabled = true; await carregarNomes(); digitado = ""; document.activeElement.blur(); box.replaceChildren(); mostrar(); };
+    box.replaceChildren(f);
   }
-  const FOTO_DIA = { "27/12": ["alongamento", "50%"], "28/12": ["caiaque", "55%"], "29/12": ["pilates", "60%"], "30/12": ["escuna", "45%"], "31/12": ["corrida", "18%"] };
-  const irPara = k => { diaSel = k; mostrar(); scrollTo(0, 0); $("#dias [aria-pressed=true]").focus({ preventScroll: true }); };
-
-  const FOCO = { bike: "88%", escuna: "33%", funcional: "40%", alongamento: "43%", caiaque: "50%", quadra: "30%", "beach-tennis": "56%", wakeboard: "52%", corrida: "35%", volei: "28%" };
-  // um cartão por atividade no dia: horário e "inscritos de vagas"
-  function cartao(as, nome) {
-    const c = el("section", "atv"), f = el("div", "foto"), t = el("div", "txt"), i = new Image(), n = norm(as[0].atividade), k = FOTOS.find(x => n.includes(x[0]));
-    i.alt = ""; i.loading = "lazy"; i.onerror = () => i.remove(); const w = k ? k[1] : "pilates"; i.style.objectPosition = FOCO[w] || "50%"; i.src = `fotos/${w}.webp`;
-    const dur = unicos(as.map(a => a.duracao_min)).sort((a, b) => a - b), min = `${dur.length > 1 ? `${dur[0]} a ${dur[dur.length - 1]}` : dur[0]} min`;
-    const profs = unicos(as.map(a => a.instrutor));
-    t.append(el("h2", "", as[0].atividade), el("p", "", [min, unicos(as.map(a => a.local)).join(", ")].filter(Boolean).join(", ")));
-    f.append(i, ICONE(as[0].atividade)); c.append(t, f);
-    if (!nome) { const d = el("div", "com"), rs = el("span", "rs"); profs.map(perfil).filter(x => x && x.foto).forEach(x => { const m = el("img"); m.src = x.foto; m.alt = ""; rs.append(m); }); if (rs.childNodes.length) d.append(rs); d.append(el("span", "", juntar(profs.map(nomeDe)) || "Professor a definir")); t.append(d); }
-    const op = nome && (as[0].opcoes || []).length, h = el("ul", op ? "horas larga" : "horas"); as.forEach(a => { const b = el("li", "", hora(a.inicio)); (nome && (a.opcoes || []).length ? a.opcoes.map(o => `${o.nome} ${o.inscritos}/${o.vagas}`) : [`${a.inscritos} de ${a.vagas}`]).forEach(x => b.append(el("small", "", x))); { const pc = a.vagas ? Math.min(100, a.inscritos / a.vagas * 100) : 0, m = el("span", "medidor" + (pc >= 100 ? " cheia" : pc >= 75 ? " quase" : "")), z = el("i"); z.style.width = (pc ? Math.max(8, pc) : 0) + "%"; m.append(z); b.append(m); } b.title = "Inscritos e vagas"; h.append(b); }); c.append(h);
-    if (nome) unicos(as.map(a => a.observacao)).forEach(o => c.append(el("p", "obs", o)));
-    return c;
-  }
-
-  // a semana do professor: só os horários em que há aula, com o número de inscritos
-  function grade(M) {
-    const T = el("table", "grade"), H = T.createTHead().insertRow(), B = T.createTBody();
-    const ds = [...new Map(M.map(a => [chave(a.inicio), a.inicio])).entries()], th = (cls, txt, e) => { const x = el("th", cls, txt); x.scope = e; return x; };
-    H.append(th("h", "", "col")); ds.forEach(([, i]) => H.append(th("", `${fmt(i, { weekday: "short" }).replace(".", "")} ${fmt(i, { day: "2-digit" })}`, "col")));
-    unicos(M.map(a => hora(a.inicio))).sort().forEach(h => { const R = B.insertRow(); R.append(th("h", h, "row"));
-      ds.forEach(([k]) => { const c = R.insertCell(); M.filter(a => chave(a.inicio) === k && hora(a.inicio) === h).forEach(a => {
-        const b = el("button", "", `${a.inscritos}/${a.vagas}`); b.setAttribute("aria-label", `${a.atividade}, ${diaLongo(a.inicio)}, ${h}, ${a.inscritos} de ${a.vagas}`); b.title = a.atividade; b.onclick = () => irPara(k); c.className = "tem"; c.append(b); }); }); });
-    return T;
-  }
-  addEventListener("hashchange", () => { mostrar(); scrollTo(0, 0); });
+  $("#sair").onclick = () => { senha = ""; guardar(""); nomes = null; mostrar(); };
   setInterval(() => { if (dados && !document.hidden) carregar(); }, 60000);
-  $("#lista").append(el("div", "vazio", "Carregando aulas…"));
   carregar();
 })();
 </script>

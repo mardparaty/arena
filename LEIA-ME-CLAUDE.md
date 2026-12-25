@@ -67,3 +67,7 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - 25/12 12:14: o cliente pediu de volta a entrada SÓ COM E-MAIL (`cliente_entrar_email`). A entrada com nome/WhatsApp (`cliente_entrar_cadastro`, supabase/27) e a tela de cadastro das pessoas ficam guardadas: `CADASTRO_NA_ENTRADA = false` em index.html.
 - Mesmo WhatsApp entra no próprio cadastro; WhatsApp novo ocupa o primeiro "Ingresso N"; todos ocupados = CADASTROS_COMPLETOS.
 - Com mais de um ingresso, `cadastrarGrupo()` abre logo depois da entrada: "O seu e-mail consta acesso para X pessoas..." (nome + WhatsApp de cada). Volta a aparecer enquanto faltar alguém.
+
+## Painel dos professores (25/12)
+- `professor.html` refeito no padrão do app: dia, professor, horários, vagas e, com o código da equipe, nomes de quem reservou.
+- Nomes vêm de `professor_nomes` (`supabase/28`). O código fica só no banco (`professor_senha`), nunca no repositório.
