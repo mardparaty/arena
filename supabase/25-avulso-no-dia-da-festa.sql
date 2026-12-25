@@ -10,3 +10,8 @@ language sql stable security definer set search_path = public as $$
               else t.tipo in ('Passaporte', 'Mini pacote') or t.tipo like 'Avulso __/__' end;
 $$;
 revoke all on function public._direito_aula(text, text, date) from public, anon, authenticated;
+
+-- Vale para qualquer festa de 27 a 31/12: cria os tipos dos dias 28 e 30 também (hoje só há festas em 27, 29 e 31).
+insert into public.tipos_ingresso (tipo, acesso_inicio, acesso_fim, exclusivo)
+select 'Avulso ' || to_char(d, 'DD/MM'), d::date, d::date, false from generate_series(date '2026-12-27', date '2026-12-31', interval '1 day') d
+on conflict (tipo) do nothing;
