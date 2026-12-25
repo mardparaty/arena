@@ -17,8 +17,8 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - **Ingressos** (tabela `ingressos`):
   - Passaporte: 27 a 31/12.
   - Mini pacote: 29 a 31/12.
-  - Avulso DD/12: festa com retirada de pulseira no mesmo pedido.
-  - Pacote diário com festa no mesmo e-mail: vale o dia da festa.
+  - Wellness: só Passaporte e Mini pacote (supabase/24). Avulso DD/12 (festa) fica registrado, mas não libera aulas.
+  - Atividades pagas (Escuna, Wakeboard, Caiaque e Stand Up) liberam só a própria atividade.
 - **Atividades exclusivas** (`aulas.tipo_exigido`):
   - Quais são: Wakeboard, Caiaque e Stand Up (a pessoa escolhe a opção) e Escuna.
   - Todos veem essas aulas, mas só reserva quem tem o ingresso: 1 ingresso dá 1 reserva.

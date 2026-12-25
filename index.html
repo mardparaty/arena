@@ -678,7 +678,7 @@
     else if (aba === "rota") lista.append(...telaRota());
     else if (aba === "perfil") lista.append(...telaPerfil());
     else {
-      const exc = (dados.exclusivos || []).filter(x => x.qtd > 0), ing = (dados.ingressos || []).filter(x => x.qtd > 0 && !exc.some(e => e.tipo === x.tipo));
+      const exc = (dados.exclusivos || []).filter(x => x.qtd > 0), ing = (dados.ingressos || []).filter(x => x.qtd > 0 && /^(Passaporte|Mini pacote)$/.test(x.tipo));
       if (ing.length) { const w = el("div", "passes"); ing.forEach(x => { const d = el("div", "passe"); d.appendChild(el("b", null, "🎟️ " + x.qtd + "×")); d.appendChild(document.createTextNode(" " + x.tipo)); w.appendChild(d); }); lista.appendChild(w); }
       if (exc.length) { const g = el("div", "extras"); exc.forEach(x => { for (let i = 0; i < Math.min(x.qtd, 12); i++) g.appendChild(cupom(" pago", "1", x.tipo, i < x.usados)); }); lista.appendChild(g); }
       lista.appendChild(campoTermo());
@@ -913,7 +913,7 @@
   }
   const extrasDe = (k, cat) => { const a = dados.aulas.find(o => chaveDia(o.inicio) === k); return a ? extras().filter(x => x.dia === diaMes(a.inicio) && (cat === "Tudo" || x.cat === cat)) : []; };
   function totalIngressos() {
-    const exc = (dados.exclusivos || []).filter(x => x.qtd > 0), ing = (dados.ingressos || []).filter(x => x.qtd > 0 && !exc.some(e => e.tipo === x.tipo));
+    const exc = (dados.exclusivos || []).filter(x => x.qtd > 0), ing = (dados.ingressos || []).filter(x => x.qtd > 0 && /^(Passaporte|Mini pacote)$/.test(x.tipo));
     return ing.reduce((n, x) => n + x.qtd, 0) + exc.reduce((n, x) => n + Math.max(0, x.qtd - x.usados), 0);
   }
   function rosto(nome) {
