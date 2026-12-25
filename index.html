@@ -417,7 +417,7 @@
     .ficha,.menu{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
     .foto{height:200px}
   }
-  /* teste de tamanho dos cartões: abrir com ?col=3 ou ?col=4; sem isso nada muda */
+  /* cartões: 3 por linha é o padrão; ?col=4 aperta, ?col=2 volta ao tamanho antigo */
   html[data-col] .grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   html[data-col] .carrossel{gap:8px}
   html[data-col] .carrossel .orbe{flex-basis:min(150px,calc((100vw - 56px)/3.25))}
@@ -432,7 +432,7 @@
   html[data-col="4"] .orbe b{left:6px;right:4px;top:8px;font-size:11.5px}
   html[data-col="4"] .orbe small{left:6px;right:4px;bottom:7px;font-size:10px}
 </style>
-<script>(function(c){if(c==="3"||c==="4")document.documentElement.dataset.col=c})(new URLSearchParams(location.search).get("col"))</script>
+<script>(function(c){if(c!=="2")document.documentElement.dataset.col=c==="4"?"4":"3"})(new URLSearchParams(location.search).get("col"))</script>
 </head>
 <body>
 
