@@ -318,6 +318,9 @@
   /* ---------- CARTÕES COM LUZ ---------- */
   .orbe{position:relative;display:block;aspect-ratio:4/5;border-radius:30px;overflow:hidden;text-align:left;padding:0;color:#fff;background:#0E1B16;isolation:isolate}
   .orbe svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+  .orbe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:grayscale(1) contrast(1.05);mix-blend-mode:luminosity;opacity:.78}
+  .orbe:has(img)::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(to bottom,rgba(4,14,11,.6),rgba(4,14,11,0) 34%,rgba(4,14,11,0) 62%,rgba(4,14,11,.75))}
+  .orbe b,.orbe small,.orbe i{z-index:1}
   .orbe b{position:absolute;left:15px;right:44px;top:14px;font-weight:500;font-size:17px;line-height:1.1;text-shadow:0 1px 10px rgba(0,0,0,.5)}
   .orbe small{position:absolute;left:15px;right:12px;bottom:13px;font-size:13px;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.7)}
   .orbe i{position:absolute;right:11px;top:11px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
@@ -367,6 +370,19 @@
   .t-cta button{width:100%;border-radius:99px;padding:19px;font-size:17px;font-weight:600;background:var(--areia);color:var(--tinta);box-shadow:0 12px 28px rgba(0,0,0,.4)}
   .t-cta button.leve{background:var(--c2);color:var(--cal)}.t-cta button.off{background:var(--c2);color:var(--mut)}
   .t-cta p{margin:0;text-align:center;font-size:12.5px;color:var(--mut)}
+
+  /* ---------- CAPA DO DIA ---------- */
+  .ver-dia{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:99px;background:var(--papel);color:var(--tinta);font-size:14px;font-weight:600}
+  .t-capa.dia-capa>img{filter:saturate(.85);mix-blend-mode:normal;opacity:1}
+  .dia-capa small{display:block;font-size:14px;margin-bottom:6px;color:#D5DEDA}
+  .capa-sec{margin:12px 0 0;font-size:24px;font-weight:400}
+  .atracao{background:var(--papel);color:var(--tinta);border-radius:28px;padding:18px 20px}
+  .atracao small{display:block;font-size:13px;color:#5F6D68}.atracao b{display:block;font-size:27px;font-weight:400;line-height:1.1;margin:6px 0 4px}.atracao span{font-size:15px}
+  .prog{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:28px;background:var(--c1)}
+  .prog .orbe{flex:none;width:84px;aspect-ratio:1;border-radius:22px}
+  .prog>span:last-child{min-width:0}.prog b{display:block;font-weight:500;font-size:16.5px;line-height:1.15}.prog em{display:block;font-style:normal;font-size:14px;color:var(--areia);margin-top:3px;line-height:1.3}.prog small{display:block;font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px}
+  .dicas{margin:0;padding:0 0 0 18px;color:var(--mut);font-size:14.5px;line-height:1.7}
+  .termo ol{margin:8px 0;padding-left:20px;color:#C6D6CF;font-size:14.5px;line-height:1.45}.termo li{margin:4px 0}
 
   /* ---------- MINHA AGENDA (caminho) ---------- */
   .rota{position:relative;margin-top:14px}
@@ -450,7 +466,7 @@
 <div class="modal" id="modal"><div class="folha" id="folha"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=5"></script>
+<script src="config.js?v=6"></script>
 <script src="icones.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -589,20 +605,23 @@
   // ---------- TERMO DE PARTICIPAÇÃO ----------
   const TERMOS = [
     ["Uso de imagem e voz", "Autorizo, de forma gratuita, a captação e o uso da minha imagem e voz em fotos e vídeos feitos nas festas e nas atividades de esportes e wellness do Réveillon Mar'D Paraty, para divulgação do evento em redes sociais, site e materiais de comunicação, sem limite de tempo ou território."],
-    ["Aptidão física", "Declaro que estou apto(a) a praticar atividades físicas, que não tenho restrição médica para as atividades que vou reservar e que, em caso de dúvida, procurei orientação médica antes de participar. Informarei a equipe sobre qualquer condição de saúde relevante."],
-    ["Responsabilidade", "Participo das atividades por livre e espontânea vontade e sigo as orientações dos professores e da equipe. A organização não se responsabiliza por mal súbito, lesões ou problemas de saúde decorrentes da prática das atividades, ressalvado o que a lei determina."],
+    ["Questionário de saúde", "Declaro que respondo NÃO a todas as perguntas:", ["Algum médico já disse que tenho problema de coração ou de pressão, que exija acompanhamento?", "Sinto dor no peito em atividade física, ou senti no último mês?", "Tenho tontura, desequilíbrio ou já perdi a consciência?", "Tenho problema ósseo ou nas articulações que o exercício possa agravar?", "Uso remédio contínuo, ou para pressão ou coração?", "Faço tratamento médico ou fiz cirurgia que o exercício possa afetar?", "Sei de outra razão para não fazer atividade física (inclusive gravidez)?"], "Se a resposta for SIM a qualquer uma, só participo depois de apresentar à equipe um atestado médico que me libere."],
+    ["Riscos que assumo conhecer", "Atividades físicas, no mar, na areia e em trilha envolvem riscos como quedas, lesões, mal-estar, mal súbito, calor e sol, afogamento, choque com equipamentos e animais ou insetos. Escolho participar por livre vontade."],
+    ["Meus compromissos", "Não participo sob efeito de álcool ou outras substâncias, nem me sentindo mal. Sigo as orientações dos professores e da equipe, uso os equipamentos de segurança (colete é obrigatório nas atividades no mar), me hidrato, e paro e aviso a equipe ao primeiro sinal de mal-estar. Informo antes se não souber nadar."],
+    ["Emergência", "Autorizo a equipe a prestar os primeiros socorros, chamar atendimento médico e me encaminhar a um hospital, se necessário."],
+    ["Responsabilidade", "Respondo pela verdade destas declarações. A organização não responde por dano causado exclusivamente por mim ou por terceiro, inclusive por informação de saúde omitida ou orientação descumprida. Nada neste termo retira direitos garantidos por lei."],
+    ["Menores de 18 anos", "Só participam com o responsável legal, que responde o questionário e aceita este termo em nome do menor, entrega autorização por escrito à equipe e acompanha a atividade ou indica quem acompanhe."],
     ["Atividades ao ar livre", "Atividades ao ar livre, como o Yoga na cachoeira e os passeios, dependem das condições do tempo e podem ser canceladas ou remarcadas pela organização."],
-    ["Participantes", "Ao reservar para outras pessoas do meu e-mail, declaro que elas conhecem e concordam com este termo."]
+    ["Outras pessoas", "Só reservo para outra pessoa se ela leu este termo, respondeu o questionário de saúde e concordou. A equipe pode pedir a assinatura de cada participante antes da atividade."]
   ];
   function termos(depois) {
     const box = el("div"), sc = el("div", "termos"); box.appendChild(sc);
-    TERMOS.forEach(([t, x]) => { const d = el("div", "termo"); d.appendChild(el("b", null, t)); d.appendChild(el("p", null, x)); sc.appendChild(d); });
+    TERMOS.forEach(([t, x, itens, depoisTxt]) => { const d = el("div", "termo"); d.appendChild(el("b", null, t)); d.appendChild(el("p", null, x)); if (itens) { const ol = el("ol"); itens.forEach(q => ol.appendChild(el("li", null, q))); d.append(ol, el("p", null, depoisTxt)); } sc.appendChild(d); });
     if (dados.termos_ok) { const f = el("div", "termo-uso ok"); f.appendChild(el("span", "cx", "✓")); f.appendChild(el("b", null, "Termo de uso aceito")); box.appendChild(f); return modal("Termo de uso", [], [["Fechar", "btn-sec"]], box); }
-    const lb = el("label", "termo-ok"), ck = el("input"); ck.type = "checkbox"; lb.appendChild(ck);
-    lb.appendChild(el("span", null, "Li e aceito o Termo de uso, incluindo o uso de imagem e a declaração de aptidão física."));
-    box.appendChild(lb);
-    modal("Termo de uso", ["Leia e marque a caixa para liberar as reservas:"], [["Agora não", "btn-sec"], ["Aceitar", "btn-verde", async () => {
-      if (!ck.checked) { toast("Marque a caixa \"Li e aceito\" para continuar.", "erro"); return false; }
+    const marca = txt => { const lb = el("label", "termo-ok"), c = el("input"); c.type = "checkbox"; lb.append(c, el("span", null, txt)); box.appendChild(lb); return c; };
+    const saude = marca("Respondo NÃO a todas as perguntas de saúde, ou vou apresentar atestado médico antes de participar."), ck = marca("Li e aceito o Termo, incluindo riscos, responsabilidades e uso de imagem.");
+    modal("Termo de uso", ["Leia e marque as duas caixas para liberar as reservas:"], [["Agora não", "btn-sec"], ["Aceitar", "btn-verde", async () => {
+      if (!ck.checked || !saude.checked) { toast("Marque as duas caixas para continuar.", "erro"); return false; }
       const { error } = await sb.rpc("cliente_aceitar_termos", { p_token: token, p_versao: dados.termos_versao });
       if (error) { toast(msgErro(error), "erro"); return false; }
       await carregar(true); toast("Termo de uso aceito. Boas atividades!", "ok"); if (depois) depois();
@@ -673,18 +692,20 @@
     d.innerHTML = `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${id}a" cx="50%" cy="68%" r="75%"><stop offset="0" stop-color="${meio}"/><stop offset="1" stop-color="${f}"/></radialGradient><linearGradient id="${id}b" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${luz}"/><stop offset=".75" stop-color="${meio}" stop-opacity=".35"/></linearGradient><filter id="${id}c" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter></defs><rect width="100" height="125" fill="url(#${id}a)"/><path d="${FORMAS[m[2]]}" fill="url(#${id}b)" filter="url(#${id}c)"/></svg>`;
     return d.firstChild;
   }
+  // a mesma foto da tela da atividade, com a cor da arte por baixo
+  function mini(alvo, nome) { if (FOTOS.some(x => semAcento(nome).includes(x[0]))) alvo.appendChild(foto({ atividade: nome })); }
   const nomeAtv = a => a.tipo_exigido ? infoPaga(a.tipo_exigido).nome : a.atividade;
   const chaveAtv = a => a.tipo_exigido || a.atividade;
   function porAtividade(lista) { const g = new Map(); lista.forEach(a => { const k = chaveAtv(a); g.has(k) ? g.get(k).push(a) : g.set(k, [a]); }); return [...g.entries()]; }
   function cartaoLuz(k, as) {
     const meu = as.some(a => a.inscritos.length), abertos = as.filter(a => acao(a).cls !== "off").length, b = el("button", "orbe" + (meu ? " meu" : "")); b.type = "button";
-    b.appendChild(arte(k)); b.appendChild(el("b", null, nomeAtv(as[0]))); b.appendChild(el("i", null, meu ? "✓" : "→"));
+    b.appendChild(arte(k)); mini(b, k); b.appendChild(el("b", null, nomeAtv(as[0]))); b.appendChild(el("i", null, meu ? "✓" : "→"));
     const meus = as.filter(a => a.inscritos.length).map(a => hora(a.inicio));
     b.appendChild(el("small", null, meu ? `Reservado ${meus.join(" e ")}` : abertos ? plural(abertos, "horário", "horários") : { Lotada: "Lotada", Conflito: "Choca com outra aula", Limite: "Limite do dia", Encerrada: "Encerrada", Usado: "Ingresso em uso" }[acao(as[0]).txt] || "Indisponível"));
     b.onclick = () => abrirTela(k); return b;
   }
   function cartaoFechado(nome, xs) {
-    const b = el("button", "orbe fechado"); b.type = "button"; b.appendChild(arte(nome, true)); b.appendChild(el("b", null, nome)); b.appendChild(el("i", null, "🔒"));
+    const b = el("button", "orbe fechado"); b.type = "button"; b.appendChild(arte(nome, true)); mini(b, nome); b.appendChild(el("b", null, nome)); b.appendChild(el("i", null, "🔒"));
     b.appendChild(el("small", null, `${xs.map(x => x.ini).join(" e ")} · ${xs[0].situacao}`));
     b.onclick = () => modal(nome, [...xs.map(x => `${x.ini} às ${x.fim} · ${x.local}`), xs[0].situacao], [["Fechar", "btn-sec"]]); return b;
   }
@@ -696,7 +717,7 @@
     const doDia = doDiaSel(), iso = doDia.length ? doDia[0].inicio : null; if (!iso) return [el("div", "vazio", "Nenhuma atividade disponível para o seu ingresso.")];
     const tm = (CFG.TEMAS || {})[diaMes(iso)] || [fmt(iso, { weekday: "long" }), ""], [ft, foco] = FOTO_DIA[diaMes(iso)] || ["entrada", "50%"];
     const h = el("button", "heroi"), im = new Image(), t = el("div"); h.type = "button"; im.alt = ""; im.src = `fotos/${ft}.webp`; im.style.objectPosition = "50% " + foco;
-    t.appendChild(el("h2", null, tm[0])); t.appendChild(el("p", null, tm[1])); h.append(im, t); h.onclick = () => $("#abaAgenda").onclick();
+    t.appendChild(el("h2", null, tm[0])); t.appendChild(el("p", null, tm[1])); t.appendChild(el("span", "ver-dia", "Atrações e detalhes do dia")); h.append(im, t); h.onclick = abrirCapa;
     const n = el("div", "numeros"), max = MAXDIA(), usados = dados.pessoas.reduce((s, p) => s + Math.min(max, doDia.filter(o => !o.tipo_exigido && o.inscritos.includes(p.id)).length), 0), total = max * dados.pessoas.length, livres = total - usados;
     const c1 = el("button", "numero"); c1.type = "button"; c1.appendChild(el("small", null, "Aulas livres"));
     const b1 = el("b", null, max ? String(livres) : "∞"); if (max) b1.appendChild(el("i", null, `de ${total}`)); c1.appendChild(b1);
@@ -731,10 +752,10 @@
   // ---------- MINHA AGENDA ----------
   function telaRota() {
     const meus = doDiaSel().filter(a => a.inscritos.length).sort((a, b) => a.inicio < b.inicio ? -1 : 1);
-    if (!meus.length) { const c = el("div", "convite"), o = el("div", "orbe"), b = el("button", "bt", "Ver o programa"); o.appendChild(arte("yoga")); b.type = "button"; b.onclick = () => $("#abaAgenda").onclick();
+    if (!meus.length) { const c = el("div", "convite"), o = el("div", "orbe"), b = el("button", "bt", "Ver o programa"); o.appendChild(arte("yoga")); mini(o, "yoga"); b.type = "button"; b.onclick = () => $("#abaAgenda").onclick();
       c.append(o, el("h3", null, "Seu dia está livre"), el("p", null, "Escolha uma aula para começar."), b); return [c]; }
     const r = el("div", "rota");
-    meus.forEach(a => { const b = el("button", "no"), o = el("span", "orbe"), t = el("span"), pf = acharProf(a.instrutor); b.type = "button"; o.appendChild(arte(chaveAtv(a)));
+    meus.forEach(a => { const b = el("button", "no"), o = el("span", "orbe"), t = el("span"), pf = acharProf(a.instrutor); b.type = "button"; o.appendChild(arte(chaveAtv(a))); mini(o, chaveAtv(a));
       t.appendChild(el("time", null, hora(a.inicio))); t.appendChild(el("b", null, nomeAtv(a))); t.appendChild(el("small", null, [pf ? pf.nome : a.instrutor, a.local].filter(Boolean).join(" · ")));
       if (dados.pessoas.length > 1) t.appendChild(el("small", null, textoMeu(a)));
       b.append(o, t); b.onclick = () => abrirTela(chaveAtv(a), a.id); r.appendChild(b); });
@@ -746,7 +767,33 @@
   function abrirTela(k, id) { tela = { k, dia: diaSel, id: id || null }; history.pushState({ tela: 1 }, ""); renderTela(); $("#tela").scrollTop = 0; }
   function fecharTela() { tela = null; $("#tela").classList.remove("show"); $("#tela").replaceChildren(); document.body.style.overflow = ""; }
   window.addEventListener("popstate", () => { if (tela) { fecharModal(); fecharTela(); } });
+  function abrirCapa() { tela = { capa: true }; history.pushState({ tela: 1 }, ""); renderTela(); $("#tela").scrollTop = 0; }
+  function renderCapa() {
+    const doDia = doDiaSel(); if (!doDia.length) return fecharTela();
+    const iso = doDia[0].inicio, dm = diaMes(iso), tm = (CFG.TEMAS || {})[dm] || [fmt(iso, { weekday: "long" }), ""], [ft, foco] = FOTO_DIA[dm] || ["entrada", "50%"], inf = (CFG.ATRACOES || {})[dm];
+    const cont = el("div", "t-in"), capa = el("header", "t-capa dia-capa"), corpo = el("div", "t-corpo"), volta = el("button", "t-volta", "←"), im = new Image(), nm = el("div", "t-nome"), d = fmt(iso, { weekday: "long", day: "2-digit", month: "long" });
+    volta.type = "button"; volta.setAttribute("aria-label", "Voltar"); volta.onclick = () => history.back();
+    im.alt = ""; im.src = `fotos/${ft}.webp`; im.style.objectPosition = "50% " + foco;
+    nm.appendChild(el("small", null, d[0].toUpperCase() + d.slice(1))); nm.appendChild(el("h2", null, tm[0])); nm.appendChild(el("p", null, tm[1])); capa.append(im, volta, nm);
+    const titulo = t => corpo.appendChild(el("h3", "capa-sec", t));
+    if (inf) {
+      titulo("Atrações");
+      inf.shows.forEach(([quando, nome, quem, onde]) => { const c = el("div", "atracao"); c.appendChild(el("small", null, [quando, onde].filter(Boolean).join(" · "))); c.appendChild(el("b", null, nome)); c.appendChild(el("span", null, quem)); corpo.appendChild(c); });
+    }
+    titulo("Programação");
+    const linhas = porAtividade(doDia).map(([k, as]) => { const a = as[0], ex = (CFG.EXPLICA || []).find(y => semAcento(a.tipo_exigido || a.atividade).includes(y[0])), pf = [...new Set(as.map(o => o.instrutor).filter(Boolean))].map(n => (acharProf(n) || { nome: n }).nome);
+      return { h: hora(a.inicio), nome: nomeAtv(a), horas: as.map(o => hora(o.inicio)).join(" · "), det: [ex && ex[1], a.tipo_exigido && infoPaga(a.tipo_exigido).preco].filter(Boolean).join(" · "), onde: [[...new Set(as.map(o => o.local).filter(Boolean))].join(", "), pf.join(" e ")].filter(Boolean).join(" · "), k }; });
+    soltosDoDia().forEach(([nome, xs]) => linhas.push({ h: xs[0].ini, nome, horas: xs.map(x => `${x.ini} às ${x.fim}`).join(" · "), det: xs[0].situacao, onde: xs[0].local }));
+    linhas.sort((a, b) => a.h < b.h ? -1 : 1).forEach(l => { const r = el(l.k ? "button" : "div", "prog"), o = el("span", "orbe"), t = el("span"); o.appendChild(arte(l.nome, !l.k)); mini(o, l.k || l.nome);
+      t.appendChild(el("b", null, l.nome)); t.appendChild(el("em", null, l.horas)); if (l.det) t.appendChild(el("small", null, l.det)); if (l.onde) t.appendChild(el("small", null, l.onde)); r.append(o, t);
+      if (l.k) { r.type = "button"; r.onclick = () => { tela = { k: l.k, dia: diaSel, id: null }; renderTela(); $("#tela").scrollTop = 0; }; } corpo.appendChild(r); });
+    titulo("Bom saber");
+    const ul = el("ul", "dicas"); [inf && inf.horario, "Chegue 10 minutos antes de cada atividade.", "Leve protetor solar, água e toalha.", "Atividades ao ar livre dependem do tempo.", "A programação pode mudar. Fotos ilustrativas."].filter(Boolean).forEach(x => ul.appendChild(el("li", null, x))); corpo.appendChild(ul);
+    cont.append(capa, corpo);
+    const t = $("#tela"), pos = t.scrollTop; t.replaceChildren(cont); t.classList.add("show"); t.scrollTop = pos; document.body.style.overflow = "hidden";
+  }
   function renderTela() {
+    if (tela.capa) return renderCapa();
     const todas = dados.aulas.filter(a => chaveAtv(a) === tela.k); if (!todas.length) return fecharTela();
     const dias = [...new Map(todas.map(a => [chaveDia(a.inicio), a.inicio])).entries()];
     if (!dias.some(d => d[0] === tela.dia)) tela.dia = dias[0][0];
@@ -1009,7 +1056,7 @@
   }
 
   // foto de cada atividade (pasta fotos/, do site mardparaty.com.br)
-  const FOTOS = [["escuna", "escuna"], ["wake", "wakeboard"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "alongamento"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "beach-tennis"], ["futevolei", "quadra"], ["volei", "volei"], ["campeonato", "volei"], ["funcional", "funcional"], ["academia", "funcional"]];
+  const FOTOS = [["escuna", "escuna"], ["wake", "wakeboard"], ["caiaque", "caiaque"], ["yoga", "yoga"], ["pilates", "pilates"], ["along", "alongamento"], ["bike", "bike"], ["corrida", "corrida"], ["tennis", "beach-tennis"], ["futevolei", "quadra"], ["volei", "volei"], ["campeonato", "volei"], ["funcional", "funcional"], ["academia", "funcional"], ["sunset", "escuna"]];
   const FOCO = { bike: "88%", escuna: "33%", funcional: "40%", alongamento: "43%", caiaque: "50%", quadra: "30%", "beach-tennis": "56%", wakeboard: "52%", corrida: "35%", volei: "28%" };
   function foto(a) {
     const t = semAcento(a.tipo_exigido || a.atividade), k = FOTOS.find(x => t.includes(x[0])), i = new Image();

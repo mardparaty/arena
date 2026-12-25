@@ -59,3 +59,6 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 ## Desenho atual (24/12, referência Luma no Behance)
 - Telas: Início (claro), Programa (cartões com luz por atividade, ou horários), tela da atividade, Minha agenda, Carteira; Perfil pelo avatar. Fonte Urbanist. Cores de Paraty (preto de mata, papel, areia).
 - A arte dos cartões é SVG gerado em `arte()`; não há imagens novas.
+
+- Miniaturas usam as fotos de `fotos/` com a cor da arte; capa do dia abre ao tocar na foto do Início (`config.js > ATRACOES`).
+- `supabase/23-capoeira-e-termo.sql`: Roda de Capoeira (25 vagas) e termo versão 2. O texto do termo fica em `index.html > TERMOS`; mudou o texto, suba `config.termos_versao`.

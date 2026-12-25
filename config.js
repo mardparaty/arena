@@ -42,6 +42,15 @@ window.MARD_CONFIG = {
     "31/12": ["Maré Mansa", "Um dia leve antes da virada."]
   },
 
+  // Shows e festas de cada dia (do site mardparaty.com.br), para a capa do dia: [quando, nome, atrações, onde]
+  ATRACOES: {
+    "27/12": { horario: "Beach Club aberto das 11h às 20h.", shows: [["A partir das 18h", "Festa de abertura", "Ashibah e Gudi. Open bar.", "Beach Club"]] },
+    "28/12": { horario: "Beach Club aberto das 11h às 20h.", shows: [["Das 17h às 22h", "Sunset Ventos do Vale", "SambaLove", "Beach Club"]] },
+    "29/12": { horario: "Beach Club aberto das 11h às 20h.", shows: [["No pôr do sol", "Sunset Som das Marés", "Aglomerou", "Beach Club"], ["A partir das 21h", "Vale do Vento", "DJ Levi e Lozanello. Open bar.", "Rodovia Rio-Santos, km 574"]] },
+    "30/12": { horario: "Beach Club aberto das 11h às 20h.", shows: [["No pôr do sol", "Sunset Travessia das Tribos", "André Moraes", "Beach Club"], ["Das 14h às 18h", "Escuna Estrela da Manhã", "Sunset com DJs. Vendido à parte.", "Saída do Beach Club"]] },
+    "31/12": { horario: "Beach Club aberto das 11h às 18h.", shows: [["A partir das 21h", "Réveillon da Maré", "Emmanuel Jal. Open bar e open food.", "Rodovia Rio-Santos, km 574"]] }
+  },
+
   // Programação da planilha que ainda não tem reserva no app. Quando a atividade for mostrada no painel (com vagas), a linha daqui some sozinha.
   PROGRAMACAO: [
     { dia: "27/12", ini: "10:00", fim: "12:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
@@ -55,12 +64,12 @@ window.MARD_CONFIG = {
     { dia: "27/12", ini: "18:00", fim: "22:00", nome: "Sunset no Beach Club", cat: "Experiências", local: "Beach Club", situacao: "Sem reserva", emoji: "🌅" },
     { dia: "28/12", ini: "10:00", fim: "12:00", nome: "Mini torneio de Beach Tennis", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
     { dia: "28/12", ini: "14:00", fim: "16:00", nome: "Mini torneio de Futevôlei", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
-    { dia: "28/12", ini: "16:00", fim: "17:00", nome: "Roda de Capoeira", cat: "Experiências", local: "Areia (local a confirmar)", situacao: "A confirmar", emoji: "🤸" },
+    { dia: "28/12", ini: "16:00", fim: "17:00", nome: "Roda de Capoeira", cat: "Experiências", local: "Areia (local a confirmar)", situacao: "25 vagas, reserva em breve", emoji: "🤸" },
     { dia: "28/12", ini: "17:00", fim: "22:00", nome: "Sunset no Beach Club", cat: "Experiências", local: "Beach Club", situacao: "Sem reserva", emoji: "🌅" },
-    { dia: "30/12", ini: "10:00", fim: "13:00", nome: "Trekking Tribo Indígena", cat: "Experiências", local: "Saída do Beach Club", situacao: "Inscrições em breve", emoji: "🥾" },
+    { dia: "30/12", ini: "10:00", fim: "13:00", nome: "Trekking Tribo Indígena", cat: "Experiências", local: "Saída do Beach Club, até a Aldeia Itaxim Guarani", situacao: "Inscrições em breve", emoji: "🥾" },
     { dia: "30/12", ini: "10:00", fim: "12:00", nome: "Mini torneio de Vôlei de Dupla", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
     { dia: "30/12", ini: "14:00", fim: "16:00", nome: "Mini torneio de Vôlei de Dupla", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
-    { dia: "30/12", ini: "16:00", fim: "17:00", nome: "Roda de Capoeira", cat: "Experiências", local: "Areia (local a confirmar)", situacao: "A confirmar", emoji: "🤸" },
+    { dia: "30/12", ini: "16:00", fim: "17:00", nome: "Roda de Capoeira", cat: "Experiências", local: "Areia (local a confirmar)", situacao: "25 vagas, reserva em breve", emoji: "🤸" },
     { dia: "31/12", ini: "10:00", fim: "15:00", nome: "Bike livre", cat: "Treinos", local: "Arena Bodytech", situacao: "Livre", emoji: "🚴" },
     { dia: "31/12", ini: "10:00", fim: "15:00", nome: "Academia livre", cat: "Treinos", local: "Arena Bodytech", situacao: "Livre", emoji: "🏋️" },
     { dia: "31/12", ini: "10:00", fim: "15:00", nome: "Futevôlei, Beach Tennis e Vôlei livres", cat: "Clínicas", local: "Quadra do Beach Club", situacao: "Livre", emoji: "🏐" }
@@ -72,6 +81,6 @@ window.MARD_CONFIG = {
     ["yoga", "Respiração e equilíbrio"], ["pilates", "Força, postura e controle"], ["along", "Mobilidade e relaxamento"],
     ["bike", "Pedal em grupo à beira-mar"], ["corrida", "5 km em grupo pela praia"], ["campeonato", "Disputa na areia, com prêmios"],
     ["tennis", "Fundamentos e jogo na areia"], ["futevolei", "Técnica e jogo com professor"], ["volei", "Jogo em dupla na areia"],
-    ["funcional", "Circuito de força na areia"], ["academia", "Treino livre ao ar livre"]
+    ["capoeira", "Roda, música e movimento na areia"], ["funcional", "Circuito de força na areia"], ["academia", "Treino livre ao ar livre"]
   ]
 };
