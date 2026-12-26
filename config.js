@@ -71,12 +71,10 @@ window.MARD_CONFIG = {
     { dia: "27/12", ini: "18:00", fim: "22:00", nome: "Sunset no Beach Club", cat: "Experiências", local: "Beach Club", situacao: "Sem reserva", emoji: "🌅" },
     { dia: "28/12", ini: "10:00", fim: "12:00", nome: "Mini torneio de Beach Tennis", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
     { dia: "28/12", ini: "14:00", fim: "16:00", nome: "Mini torneio de Futevôlei", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
-    { dia: "28/12", ini: "16:00", fim: "17:00", nome: "Roda de Capoeira", cat: "Experiências", local: "Areia (local a confirmar)", situacao: "25 vagas, reserva em breve", emoji: "🤸" },
     { dia: "28/12", ini: "17:00", fim: "22:00", nome: "Sunset no Beach Club", cat: "Experiências", local: "Beach Club", situacao: "Sem reserva", emoji: "🌅" },
     { dia: "30/12", ini: "10:00", fim: "13:00", nome: "Trekking Tribo Indígena", cat: "Experiências", local: "Saída do Beach Club, até a Aldeia Itaxim Guarani", situacao: "Inscrições em breve", emoji: "🥾" },
     { dia: "30/12", ini: "10:00", fim: "12:00", nome: "Mini torneio de Vôlei de Dupla", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
     { dia: "30/12", ini: "14:00", fim: "16:00", nome: "Mini torneio de Vôlei de Dupla", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
-    { dia: "30/12", ini: "16:00", fim: "17:00", nome: "Roda de Capoeira", cat: "Experiências", local: "Areia (local a confirmar)", situacao: "25 vagas, reserva em breve", emoji: "🤸" },
     { dia: "31/12", ini: "10:00", fim: "15:00", nome: "Bike livre", cat: "Treinos", local: "Arena Bodytech", situacao: "Livre", emoji: "🚴" },
     { dia: "31/12", ini: "10:00", fim: "15:00", nome: "Academia livre", cat: "Treinos", local: "Arena Bodytech", situacao: "Livre", emoji: "🏋️" },
     { dia: "31/12", ini: "10:00", fim: "15:00", nome: "Futevôlei, Beach Tennis e Vôlei livres", cat: "Clínicas", local: "Quadra do Beach Club", situacao: "Livre", emoji: "🏐" }
