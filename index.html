@@ -621,10 +621,14 @@
   }
   async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block";
     if (!(await carregar())) return;
+    // quem ainda não tem nome e @ entra direto na tela de perfil (pedido de 25/12, 23:34)
+    guiando = perfilFalta(); if (guiando) { aba = "perfil"; perfilDe = dados.eu.id; marcarAba(); render(); window.scrollTo({ top: 0 }); }
     // entrada só com e-mail (pedido do cliente em 25/12, 12:14): sem tela de cadastro das pessoas. Para voltar: CADASTRO_NA_ENTRADA = true
     if (CADASTRO_NA_ENTRADA && faltamCadastros() > 0) cadastrarGrupo(() => { if (!dados.termos_ok) termos(); });
     else if (!dados.termos_ok) termos(); }
   const CADASTRO_NA_ENTRADA = false;
+  let guiando = false;
+  const perfilFalta = () => { const m = dados.social && dados.social.meus[dados.eu.id]; return !!m && !(m.publico && m.instagram); };
 
   // ---------- CADASTRO DAS PESSOAS DO MESMO E-MAIL ----------
   const semCadastro = p => /^Ingresso \d+$/.test(p.nome || "");
@@ -1047,9 +1051,9 @@
     arq.type = "file"; arq.accept = "image/*"; if (m.foto) imagem(prev, m.foto); pick.append(prev, legenda, arq); f.appendChild(pick);
     arq.onchange = async () => { if (!arq.files[0]) return; try { foto = await miniatura(arq.files[0]); imagem(prev, foto); legenda.textContent = "Trocar foto"; } catch (e) { toast(ERROS.FOTO_INVALIDA, "erro"); } };
     const cp = (lab, val, ph) => { const d = el("div", "campo"), l = el("label", null, lab), i = el("input"); i.value = val; i.placeholder = ph; i.maxLength = 80; l.appendChild(i); d.appendChild(l); f.appendChild(d); return i; };
-    const n = cp("Nome", nomeReal(m.nome), "Como quer aparecer"), g = cp("Instagram (opcional)", m.instagram ? "@" + m.instagram : "", "@seunome"); n.autocapitalize = "words"; g.autocapitalize = "none";
+    const n = cp("Nome", nomeReal(m.nome), "Como quer aparecer"), g = cp("Seu @ do Instagram", m.instagram ? "@" + m.instagram : "", "@seunome"); n.autocapitalize = "words"; g.autocapitalize = "none";
     const salva = async pub => { const { error } = await sb.rpc("cliente_perfil", { p_token: token, p_cadastro: id, p_nome: n.value, p_instagram: g.value, p_publico: pub, p_foto: foto });
-      if (error) return toast(msgErro(error), "erro"); if (depois) depois(); await carregar(true); toast(pub ? "Pronto! Você aparece nas suas turmas." : "Seu nome e foto não aparecem mais.", "ok"); };
+      if (error) return toast(msgErro(error), "erro"); if (depois) depois(); if (guiando && pub && g.value.trim()) { guiando = false; aba = "inicio"; marcarAba(); window.scrollTo({ top: 0 }); } await carregar(true); toast(pub ? "Pronto! Você aparece nas suas turmas." : "Seu nome e foto não aparecem mais.", "ok"); };
     f.appendChild(el("button", "btn btn-verde", m.publico ? "Salvar" : "Salvar e aparecer na turma"));
     f.onsubmit = e => { e.preventDefault(); salva(true); };
     if (m.publico) { const b = el("button", "link-cancelar", "Não aparecer mais (apaga a foto)"); b.type = "button"; b.onclick = () => salva(false); f.appendChild(b); }
@@ -1061,8 +1065,13 @@
     const ids = dados.pessoas.map(p => p.id).filter(id => dados.social.meus[id]); if (!ids.length) return [];
     if (!ids.includes(perfilDe)) perfilDe = ids.includes(dados.eu.id) ? dados.eu.id : ids[0];
     const out = [];
+    if (guiando && perfilFalta()) {
+      const c = el("div", "aviso"); c.appendChild(el("b", null, "Antes de começar: coloque seu nome e seu @")); c.appendChild(el("div", null, "Assim a turma sabe quem vai, e você também vê quem estará na sua aula.")); c.style.margin = "0 0 14px"; out.push(c);
+    }
     if (ids.length > 1) { const c = el("div", "quem-chips"); ids.forEach(id => { const b = el("button", "chip" + (id === perfilDe ? " on" : ""), nomeDe(id)); b.type = "button"; b.onclick = () => { perfilDe = id; render(); }; c.appendChild(b); }); out.push(c); }
-    out.push(formPerfil(perfilDe)); return out;
+    out.push(formPerfil(perfilDe));
+    if (guiando && perfilFalta()) { const b = el("button", "link-cancelar", "Agora não"); b.type = "button"; b.onclick = () => { guiando = false; aba = "inicio"; marcarAba(); render(); window.scrollTo({ top: 0 }); }; out.push(b); }
+    return out;
   }
   function perfil(id) { modal("Aparecer na turma", [], [["Fechar", "btn-sec"]], formPerfil(id, fecharModal)); }
   const fotos = {}; // fotos já baixadas, por pessoa e versão
