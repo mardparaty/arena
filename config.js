@@ -59,6 +59,12 @@ window.MARD_CONFIG = {
   },
 
   // Programação da planilha que ainda não tem reserva no app. Quando a atividade for mostrada no painel (com vagas), a linha daqui some sozinha.
+  // Comunicados da tela Início. "ate" = quando o comunicado sai do ar.
+  COMUNICADOS: [
+    { titulo: "Aulas de domingo, 27/12", ate: "2026-12-28T00:00:00-03:00",
+      texto: "Cachoeira das Sete Quedas\n09h Yoga com Ana Carolina (lotado)\n10h Alongamento com Ana Carolina\n\nEndereço: Estrada da Pedra Branca, Paraty, RJ, 23970-000\n\nSaia cedo. Tem trecho de terra: vá com calma e, de preferência, de carro alto.\nLeve água, toalha, repelente e calçado que não escorregue.",
+      links: [["Ver no mapa", "https://www.google.com/maps/search/?api=1&query=Cachoeira+das+Sete+Quedas+Paraty"], ["Grupo de caronas", "https://chat.whatsapp.com/KpQZyaGFHIN67fYuqkGYYm?s=cl&p=i&iam=2"], ["Ver o cartaz", "cachoeira.html"]] }
+  ],
   PROGRAMACAO: [
     { dia: "27/12", ini: "10:00", fim: "12:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
     { dia: "27/12", ini: "14:00", fim: "16:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },

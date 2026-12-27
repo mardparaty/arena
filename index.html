@@ -75,6 +75,10 @@
   .dia.sem{opacity:.35}
   .dia .pt{position:absolute;bottom:35px;left:calc(50% + 11px);width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--c1)}
   .aviso{margin:14px 18px 0;background:var(--c2);border-radius:20px;padding:15px 16px;font-size:15px;line-height:1.45}
+  .aviso.comunicado{background:#fff;color:var(--tinta);font-size:16px;line-height:1.5}
+  .comunicado h2{font-size:19px;margin:0 0 8px;color:var(--tinta)}.comunicado p{margin:0;white-space:pre-line;color:var(--tinta)}
+  .comunicado div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .comunicado a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--areia);color:var(--tinta);font-weight:700;font-size:14px;text-decoration:none}
 
   /* ---------- INGRESSOS DO DIA ---------- */
   .cups{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;min-width:0}
@@ -484,7 +488,7 @@
 <div class="modal" id="modal"><div class="folha" id="folha"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=12"></script>
+<script src="config.js?v=13"></script>
 <script src="icones.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -714,7 +718,9 @@
       b.onclick = () => { diaSel = k; render(); }; dv.appendChild(b); });
 
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
-    if (aba === "inicio" && Date.now() < Date.parse("2026-12-28T00:00:00-03:00")) { const c = el("a", "aviso", "💧 Cachoeira das Sete Quedas, dom 27/12: endereço, caronas e recomendações →"); c.href = "cachoeira.html"; c.style.display = "block"; c.style.color = "inherit"; c.style.textDecoration = "none"; av.appendChild(c); }
+    if (aba === "inicio") (CFG.COMUNICADOS || []).filter(m => Date.now() < Date.parse(m.ate)).forEach(m => {
+      const c = el("section", "aviso comunicado"); c.appendChild(el("h2", null, "📣 " + m.titulo)); c.appendChild(el("p", null, m.texto));
+      const l = el("div"); (m.links || []).forEach(([t, u]) => { const x = el("a", null, t); x.href = u; if (/^https:/.test(u)) { x.target = "_blank"; x.rel = "noopener"; } l.appendChild(x); }); c.appendChild(l); av.appendChild(c); });
     if (aba === "inicio" && !dados.termos_ok) av.appendChild(campoTermo());
     const eu = nomeReal(dados.eu.nome);
     const bEu = $("#btnEu"), mf = dados.social && (dados.social.meus[dados.eu.id] || {}).foto; bEu.textContent = eu ? iniciais(eu) : "EU"; if (mf) imagem(bEu, mf);
