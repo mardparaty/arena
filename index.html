@@ -461,7 +461,6 @@
       <button class="btn btn-ouro" type="submit">Entrar</button>
     </form>
     <div class="ajuda" id="ajuda"></div>
-    <a class="btn-comunicado" href="comunicado.html">📢 Comunicado</a>
   </div>
 </section>
 
@@ -627,8 +626,12 @@
     data.social = tu && !tu.error && tu.data && tu.data.turmas ? tu.data : null;
     dados = data; carregadoEm = Date.now(); render(); return true;
   }
+  // quem veio do link do comunicado ou da cachoeira volta para lá depois de entrar
+  const VOLTA = ["comunicado", "cachoeira"].find(p => p === new URLSearchParams(location.search).get("volta"));
+  if (VOLTA) $("#login .intro").textContent = "Entre com o e-mail do seu ingresso para ver o comunicado.";
   async function iniciarApp() { $("#login").style.display = "none"; $("#app").style.display = "block";
     if (!(await carregar())) return;
+    if (VOLTA) return location.replace(VOLTA + ".html");
     // quem ainda não tem nome e @ entra direto na tela de perfil (pedido de 25/12, 23:34)
     guiando = perfilFalta(); if (guiando) { aba = "perfil"; perfilDe = dados.eu.id; marcarAba(); render(); window.scrollTo({ top: 0 }); }
     // entrada só com e-mail (pedido do cliente em 25/12, 12:14): sem tela de cadastro das pessoas. Para voltar: CADASTRO_NA_ENTRADA = true
