@@ -60,26 +60,35 @@ window.MARD_CONFIG = {
 
   // Programação da planilha que ainda não tem reserva no app. Quando a atividade for mostrada no painel (com vagas), a linha daqui some sozinha.
   // Recados extras, além do que sai da grade: { dia: "2026-12-28", titulo: "...", texto: "...", links: [] }
-  COMUNICADOS: [],
+  COMUNICADOS: [
+    {"dia": "2026-12-27", "titulo": "Novos horários por causa do calor", "texto": "Em respeito a vocês e pelo bem-estar de todos, ajustamos os horários por conta do calor excessivo. As atividades seguem normalmente.\n\n• Aulas da manhã no Beach Club: 3 horas mais cedo (9h vira 6h, 10h vira 7h, 11h vira 8h, 12h vira 9h, 13h vira 10h).\n• Pausa das 11h às 14h para evitar o sol forte.\n• A partir das 14h: mesmos horários de antes.\n• Sua reserva continua valendo, no novo horário.\n\nVale a partir de amanhã, 28/12.", "links": []},
+    {"dia": "2026-12-28", "titulo": "Novos horários por causa do calor", "texto": "Em respeito a vocês e pelo bem-estar de todos, ajustamos os horários por conta do calor excessivo. As atividades seguem normalmente.\n\n• Aulas da manhã no Beach Club: 3 horas mais cedo (9h vira 6h, 10h vira 7h, 11h vira 8h, 12h vira 9h, 13h vira 10h).\n• Pausa das 11h às 14h para evitar o sol forte.\n• A partir das 14h: mesmos horários de antes.\n• Sua reserva continua valendo, no novo horário.\n• Cachoeira: mesmos horários de antes.", "links": []},
+    {"dia": "2026-12-28", "titulo": "Wakeboard: horário a combinar", "texto": "Uma saída, em horário combinado com quem quiser ir. Agende pelo WhatsApp.", "links": [["Agendar no WhatsApp", "https://wa.me/5511975354938"]]},
+    {"dia": "2026-12-29", "titulo": "Novos horários por causa do calor", "texto": "Em respeito a vocês e pelo bem-estar de todos, ajustamos os horários por conta do calor excessivo. As atividades seguem normalmente.\n\n• Aulas da manhã no Beach Club: 3 horas mais cedo (9h vira 6h, 10h vira 7h, 11h vira 8h, 12h vira 9h, 13h vira 10h).\n• Pausa das 11h às 14h para evitar o sol forte.\n• A partir das 14h: mesmos horários de antes.\n• Sua reserva continua valendo, no novo horário.", "links": []},
+    {"dia": "2026-12-29", "titulo": "Wakeboard: horário a combinar", "texto": "Uma saída, em horário combinado com quem quiser ir. Agende pelo WhatsApp.", "links": [["Agendar no WhatsApp", "https://wa.me/5511975354938"]]},
+    {"dia": "2026-12-30", "titulo": "Novos horários por causa do calor", "texto": "Em respeito a vocês e pelo bem-estar de todos, ajustamos os horários por conta do calor excessivo. As atividades seguem normalmente.\n\n• Aulas da manhã no Beach Club: 3 horas mais cedo (9h vira 6h, 10h vira 7h, 11h vira 8h, 12h vira 9h, 13h vira 10h).\n• Pausa das 11h às 14h para evitar o sol forte.\n• A partir das 14h: mesmos horários de antes.\n• Sua reserva continua valendo, no novo horário.", "links": []},
+    {"dia": "2026-12-30", "titulo": "Wakeboard: horário a combinar", "texto": "Uma saída, em horário combinado com quem quiser ir. Agende pelo WhatsApp.", "links": [["Agendar no WhatsApp", "https://wa.me/5511975354938"]]},
+    {"dia": "2026-12-31", "titulo": "Novos horários por causa do calor", "texto": "Em respeito a vocês e pelo bem-estar de todos, ajustamos os horários por conta do calor excessivo. As atividades seguem normalmente.\n\n• Aulas da manhã no Beach Club: 3 horas mais cedo (9h vira 6h, 10h vira 7h, 11h vira 8h, 12h vira 9h, 13h vira 10h).\n• Pausa das 11h às 14h para evitar o sol forte.\n• A partir das 14h: mesmos horários de antes.\n• Sua reserva continua valendo, no novo horário.\n• Dia 31: Yoga 7h, Pilates 8h, Alongamento 9h.", "links": []},
+  ],
   PROGRAMACAO: [
-    { dia: "27/12", ini: "10:00", fim: "12:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "27/12", ini: "14:00", fim: "16:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "28/12", ini: "10:00", fim: "12:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "28/12", ini: "14:00", fim: "16:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "29/12", ini: "10:00", fim: "12:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "29/12", ini: "14:00", fim: "16:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "30/12", ini: "10:00", fim: "12:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "30/12", ini: "14:00", fim: "16:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
+    { dia: "27/12", ini: "10:00", fim: "12:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
+    { dia: "27/12", ini: "14:00", fim: "16:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
+    { dia: "28/12", ini: "07:00", fim: "09:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
+    { dia: "28/12", ini: "14:00", fim: "16:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
+    { dia: "29/12", ini: "07:00", fim: "09:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
+    { dia: "29/12", ini: "14:00", fim: "16:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
+    { dia: "30/12", ini: "07:00", fim: "09:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
+    { dia: "30/12", ini: "14:00", fim: "16:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
     { dia: "27/12", ini: "18:00", fim: "22:00", nome: "Sunset no Beach Club", cat: "Experiências", local: "Beach Club", situacao: "Sem reserva", emoji: "🌅" },
-    { dia: "28/12", ini: "10:00", fim: "12:00", nome: "Mini torneio de Beach Tennis", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
+    { dia: "28/12", ini: "07:00", fim: "09:00", nome: "Mini torneio de Beach Tennis", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
     { dia: "28/12", ini: "14:00", fim: "16:00", nome: "Mini torneio de Futevôlei", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
     { dia: "28/12", ini: "17:00", fim: "22:00", nome: "Sunset no Beach Club", cat: "Experiências", local: "Beach Club", situacao: "Sem reserva", emoji: "🌅" },
-    { dia: "30/12", ini: "10:00", fim: "13:00", nome: "Trekking Tribo Indígena", cat: "Experiências", local: "Saída do Beach Club, até a Aldeia Itaxim Guarani", situacao: "Inscrições em breve", emoji: "🥾" },
-    { dia: "30/12", ini: "10:00", fim: "12:00", nome: "Mini torneio de Vôlei de Dupla", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
+    { dia: "30/12", ini: "07:00", fim: "10:00", nome: "Trekking Tribo Indígena", cat: "Experiências", local: "Saída do Beach Club, até a Aldeia Itaxim Guarani", situacao: "Inscrições em breve", emoji: "🥾" },
+    { dia: "30/12", ini: "07:00", fim: "09:00", nome: "Mini torneio de Vôlei de Dupla", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
     { dia: "30/12", ini: "14:00", fim: "16:00", nome: "Mini torneio de Vôlei de Dupla", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
-    { dia: "31/12", ini: "10:00", fim: "15:00", nome: "Bike livre", cat: "Treinos", local: "Arena Bodytech", situacao: "Livre", emoji: "🚴" },
-    { dia: "31/12", ini: "10:00", fim: "15:00", nome: "Academia livre", cat: "Treinos", local: "Arena Bodytech", situacao: "Livre", emoji: "🏋️" },
-    { dia: "31/12", ini: "10:00", fim: "15:00", nome: "Futevôlei, Beach Tennis e Vôlei livres", cat: "Clínicas", local: "Quadra do Beach Club", situacao: "Livre", emoji: "🏐" }
+    { dia: "31/12", ini: "07:00", fim: "11:00", nome: "Bike livre", cat: "Treinos", local: "Arena Bodytech", situacao: "Livre", emoji: "🚴" },
+    { dia: "31/12", ini: "07:00", fim: "11:00", nome: "Academia livre", cat: "Treinos", local: "Arena Bodytech", situacao: "Livre", emoji: "🏋️" },
+    { dia: "31/12", ini: "07:00", fim: "11:00", nome: "Futevôlei, Beach Tennis e Vôlei livres", cat: "Clínicas", local: "Quadra do Beach Club", situacao: "Livre", emoji: "🏐" }
   ],
 
   // Uma linha sobre cada atividade: vale a primeira cujo trecho aparece no nome (sem acento)
