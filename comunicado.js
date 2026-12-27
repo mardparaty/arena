@@ -31,7 +31,7 @@
   window.comunicadoDoDia = (aulas, dia) => {
     const doDia = (aulas || []).filter(a => diaDe(a.inicio) === dia).sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
     const onde = re => doDia.filter(a => re.test(a.local || ""));
-    const cach = onde(/cachoeira/i), beach = onde(/beach club|arena bodytech/i), outros = doDia.filter(a => !cach.includes(a) && !beach.includes(a));
+    const cach = onde(/cachoeira/i), beach = onde(/beach club|arena bodytech|praia|areia/i), outros = doDia.filter(a => !cach.includes(a) && !beach.includes(a));
     const out = [];
     ((window.MARD_CONFIG || {}).COMUNICADOS || []).filter(m => m.dia === dia).forEach(m => out.push(cartao("📢 " + m.titulo, "Toque para ler", [], [m.texto], m.links || [])));
     if (cach.length) out.push(cartao("💧 Cachoeira das Sete Quedas", resumo(cach), porAtividade(cach),
