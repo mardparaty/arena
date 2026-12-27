@@ -62,8 +62,8 @@ window.MARD_CONFIG = {
   // Comunicados da tela Início. "ate" = quando o comunicado sai do ar.
   COMUNICADOS: [
     { titulo: "Aulas de domingo, 27/12", ate: "2026-12-28T00:00:00-03:00",
-      texto: "Cachoeira das Sete Quedas\n09h Yoga com Ana Carolina (lotado)\n10h Alongamento com Ana Carolina\n\nEndereço: Estrada da Pedra Branca, Paraty, RJ, 23970-000\n\nSaia cedo. Tem trecho de terra: vá com calma e, de preferência, de carro alto.\nLeve água, toalha, repelente e calçado que não escorregue.",
-      links: [["Ver no mapa", "https://www.google.com/maps/search/?api=1&query=Cachoeira+das+Sete+Quedas+Paraty"], ["Grupo de caronas", "https://chat.whatsapp.com/KpQZyaGFHIN67fYuqkGYYm?s=cl&p=i&iam=2"], ["Ver o cartaz", "cachoeira.html"]] }
+      texto: "Cachoeira das Sete Quedas\n09h Yoga com Ana Carolina (lotado)\n10h Alongamento com Ana Carolina\n\nEndereço: Estrada da Pedra Branca, Paraty, RJ, 23970-000\n\nBeach Club: Avenida Jabaquara, 115, Paraty, RJ\n\nSaia cedo. Tem trecho de terra: vá com calma e, de preferência, de carro alto.\nLeve água, toalha, repelente e calçado que não escorregue.",
+      links: [["Ver mapa até a cachoeira", "https://www.google.com/maps/search/?api=1&query=Cachoeira+das+Sete+Quedas+Paraty"], ["Ver mapa até o Beach Club", "https://www.google.com/maps/search/?api=1&query=Avenida+Jabaquara+115+Paraty+RJ"], ["Grupo de caronas", "https://chat.whatsapp.com/KpQZyaGFHIN67fYuqkGYYm?s=cl&p=i&iam=2"], ["Ver o cartaz", "cachoeira.html"]] }
   ],
   PROGRAMACAO: [
     { dia: "27/12", ini: "10:00", fim: "12:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
