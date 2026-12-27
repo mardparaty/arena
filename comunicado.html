@@ -17,6 +17,10 @@ h2{font-size:20px;margin-bottom:10px}
 p{white-space:pre-line}
 section div{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 section a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:#F0D6A0;color:#0A110F;font-weight:700;text-decoration:none}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+nav button{font:inherit;min-height:52px;border:0;border-radius:18px;background:#101B17;color:#93A49D;cursor:pointer}
+nav button[aria-pressed=true]{background:#F0D6A0;color:#0A110F;font-weight:700}
+#lista{display:flex;flex-direction:column;gap:16px}
 .voltar{color:#93A49D;text-decoration:none}
 </style>
 </head>
@@ -24,19 +28,27 @@ section a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;
 <main>
 <img class="marca" src="logo-header.png" alt="Mar'D Paraty">
 <h1>Comunicado 📢</h1>
+<nav id="dias" aria-label="Dia"></nav>
 <div id="lista"></div>
 <a class="voltar" href="./">← Voltar para a agenda</a>
 </main>
-<script src="config.js?v=14"></script>
+<script src="config.js?v=15"></script>
 <script>
 (() => {
   const el = (t, txt) => { const e = document.createElement(t); if (txt) e.textContent = txt; return e; };
-  const ativos = window.MARD_CONFIG.COMUNICADOS || [], lista = document.getElementById("lista");
-  ativos.filter(m => Date.now() < Date.parse(m.ate)).forEach(m => {
-    const c = el("section"), l = el("div"); c.append(el("h2", m.titulo), el("p", m.texto));
-    (m.links || []).forEach(([t, u]) => { const a = el("a", t); a.href = u; l.appendChild(a); }); c.appendChild(l); lista.appendChild(c);
-  });
-  if (!lista.children.length) lista.appendChild(el("p", "Nenhum comunicado no momento."));
+  const todos = window.MARD_CONFIG.COMUNICADOS || [], lista = document.getElementById("lista"), nav = document.getElementById("dias");
+  const DIAS = [["2026-12-27", "Dom"], ["2026-12-28", "Seg"], ["2026-12-29", "Ter"], ["2026-12-30", "Qua"], ["2026-12-31", "Qui"]];
+  const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+  const mostrar = dia => {
+    [...nav.children].forEach(b => b.setAttribute("aria-pressed", b.value === dia)); lista.replaceChildren();
+    todos.filter(m => m.dia === dia).forEach(m => {
+      const c = el("section"), l = el("div"); c.append(el("h2", m.titulo), el("p", m.texto));
+      (m.links || []).forEach(([t, u]) => { const a = el("a", t); a.href = u; l.appendChild(a); }); c.appendChild(l); lista.appendChild(c);
+    });
+    if (!lista.children.length) lista.appendChild(el("p", "Nenhum comunicado para este dia ainda."));
+  };
+  DIAS.forEach(([d, s]) => { const b = el("button", d.slice(8) + " " + s); b.type = "button"; b.value = d; b.onclick = () => mostrar(d); nav.appendChild(b); });
+  mostrar(DIAS.some(d => d[0] === hoje) ? hoje : DIAS[0][0]);
 })();
 </script>
 </body>
