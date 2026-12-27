@@ -65,10 +65,12 @@
   <div class="gente" id="gente"></div>
   <div class="numeros" id="numeros"></div>
   <div id="libera"></div>
+  <section id="recados" aria-label="Comunicado do dia"></section>
   <main id="lista"><p class="aviso">Carregando aulas…</p></main>
   <p class="rod" id="rod"></p>
 </div>
-<script src="config.js?v=12"></script>
+<script src="config.js?v=16"></script>
+<script src="comunicado.js?v=4"></script>
 <script>
 (() => {
   const CFG = window.MARD_CONFIG, $ = s => document.querySelector(s);
@@ -127,6 +129,12 @@
     const res = D.reduce((n, a) => n + a.inscritos, 0), livres = D.reduce((n, a) => n + Math.max(0, a.vagas - a.inscritos), 0);
     $("#numeros").replaceChildren(...[[D.length, "horários"], [res, "reservas"], [livres, "vagas livres"]].map(([n, t]) => { const d = el("div"); d.append(el("b", "", n), t); return d; }));
     liberar();
+
+    // comunicado do dia (locais, endereço e como chegar), sempre com todas as turmas do dia
+    const R = $("#recados"), abertos = new Set([...R.querySelectorAll(".mc[open] summary b")].map(b => b.textContent));
+    const cs = window.comunicadoDoDia(A, new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date(D.length ? D[0].inicio : dias.find(d => d[0] === diaSel)[1])), { semCartaz: true });
+    cs.forEach(c => c.open = abertos.has(c.querySelector("summary b").textContent));
+    R.replaceChildren(el("h2", "", "Comunicado 📢"), ...cs);
 
     L.replaceChildren(); let h = "";
     D.forEach(a => {

@@ -28,7 +28,7 @@
   }
   const resumo = lista => { const n = porAtividade(lista).map(x => x[0]); return n.length > 3 ? `${n.slice(0, 3).join(", ")} e mais ${n.length - 3}` : n.join(", "); };
 
-  window.comunicadoDoDia = (aulas, dia) => {
+  window.comunicadoDoDia = (aulas, dia, opcoes = {}) => {
     const doDia = (aulas || []).filter(a => diaDe(a.inicio) === dia).sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
     const onde = re => doDia.filter(a => re.test(a.local || ""));
     const cach = onde(/cachoeira/i), beach = onde(/beach club|arena bodytech|praia|areia/i), outros = doDia.filter(a => !cach.includes(a) && !beach.includes(a));
@@ -36,7 +36,7 @@
     ((window.MARD_CONFIG || {}).COMUNICADOS || []).filter(m => m.dia === dia).forEach(m => out.push(cartao("📢 " + m.titulo, "Toque para ler", [], [m.texto], m.links || [])));
     if (cach.length) out.push(cartao("💧 Cachoeira das Sete Quedas", resumo(cach), porAtividade(cach),
       ["Estrada da Pedra Branca, Paraty, RJ, 23970-000", "Saia cedo. Tem trecho de terra: vá com calma e, de preferência, de carro alto.", "Leve água, toalha, repelente e calçado que não escorregue.", "Em caso de chuva ou mau tempo, a aula pode ser cancelada ou remarcada."],
-      [["Ver mapa até a cachoeira", mapa("Cachoeira das Sete Quedas Paraty")], ["Grupo de caronas", CARONAS], ...(dia === "2026-12-27" ? [["Ver o cartaz", "cachoeira.html"]] : [])]));
+      [["Ver mapa até a cachoeira", mapa("Cachoeira das Sete Quedas Paraty")], ["Grupo de caronas", CARONAS], ...(dia === "2026-12-27" && !opcoes.semCartaz ? [["Ver o cartaz", "cachoeira.html"]] : [])]));
     if (beach.length) out.push(cartao("🏖️ Beach Club", resumo(beach), porAtividade(beach), ["Avenida Jabaquara, 115, Paraty, RJ"], [["Ver mapa até o Beach Club", mapa("Avenida Jabaquara 115 Paraty RJ")]]));
     if (outros.length) out.push(cartao("📍 Outros locais", resumo(outros), porAtividade(outros).map(([n, h]) => [n, `${h} · ${outros.find(a => a.atividade === n).local || "Local a confirmar"}`]), [], []));
     return out;
