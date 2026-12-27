@@ -714,6 +714,7 @@
       b.onclick = () => { diaSel = k; render(); }; dv.appendChild(b); });
 
     const av = $("#avisoBox"); av.replaceChildren(); if (dados.config.aviso) av.appendChild(el("div", "aviso", dados.config.aviso));
+    if (aba === "inicio" && Date.now() < Date.parse("2026-12-28T00:00:00-03:00")) { const c = el("a", "aviso", "💧 Cachoeira das Sete Quedas, dom 27/12: endereço, caronas e recomendações →"); c.href = "cachoeira.html"; c.style.display = "block"; c.style.color = "inherit"; c.style.textDecoration = "none"; av.appendChild(c); }
     if (aba === "inicio" && !dados.termos_ok) av.appendChild(campoTermo());
     const eu = nomeReal(dados.eu.nome);
     const bEu = $("#btnEu"), mf = dados.social && (dados.social.meus[dados.eu.id] || {}).foto; bEu.textContent = eu ? iniciais(eu) : "EU"; if (mf) imagem(bEu, mf);
