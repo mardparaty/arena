@@ -59,12 +59,8 @@ window.MARD_CONFIG = {
   },
 
   // Programação da planilha que ainda não tem reserva no app. Quando a atividade for mostrada no painel (com vagas), a linha daqui some sozinha.
-  // Comunicados: um por dia de atividade. "dia" = data em que ele aparece (AAAA-MM-DD).
-  COMUNICADOS: [
-    { titulo: "Aulas de domingo, 27/12", dia: "2026-12-27",
-      texto: "Cachoeira das Sete Quedas\n09h Yoga com Ana Carolina (lotado)\n10h Alongamento com Ana Carolina\n\nEndereço: Estrada da Pedra Branca, Paraty, RJ, 23970-000\n\nBeach Club: Avenida Jabaquara, 115, Paraty, RJ\n\nSaia cedo. Tem trecho de terra: vá com calma e, de preferência, de carro alto.\nLeve água, toalha, repelente e calçado que não escorregue.",
-      links: [["Ver mapa até a cachoeira", "https://www.google.com/maps/search/?api=1&query=Cachoeira+das+Sete+Quedas+Paraty"], ["Ver mapa até o Beach Club", "https://www.google.com/maps/search/?api=1&query=Avenida+Jabaquara+115+Paraty+RJ"], ["Grupo de caronas", "https://chat.whatsapp.com/KpQZyaGFHIN67fYuqkGYYm?s=cl&p=i&iam=2"], ["Ver o cartaz", "cachoeira.html"]] }
-  ],
+  // Recados extras, além do que sai da grade: { dia: "2026-12-28", titulo: "...", texto: "...", links: [] }
+  COMUNICADOS: [],
   PROGRAMACAO: [
     { dia: "27/12", ini: "10:00", fim: "12:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
     { dia: "27/12", ini: "14:00", fim: "16:00", nome: "Academia com influenciador", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },

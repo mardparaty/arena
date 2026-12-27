@@ -12,15 +12,10 @@ body{background:#060D0B;color:#F4F3ED;font-family:Urbanist,system-ui,sans-serif;
 main{max-width:520px;margin:0 auto;padding:24px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
 .marca{height:48px;align-self:flex-start}
 h1{font-size:34px;font-weight:600}
-section{background:#fff;color:#0A110F;border-radius:24px;padding:20px}
-h2{font-size:20px;margin-bottom:10px}
-p{white-space:pre-line}
-section div{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-section a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:#F0D6A0;color:#0A110F;font-weight:700;text-decoration:none}
 nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 nav button{font:inherit;min-height:52px;border:0;border-radius:18px;background:#101B17;color:#93A49D;cursor:pointer}
 nav button[aria-pressed=true]{background:#F0D6A0;color:#0A110F;font-weight:700}
-#lista{display:flex;flex-direction:column;gap:16px}
+#lista .mc{margin:0 0 10px}
 .voltar{color:#93A49D;text-decoration:none}
 </style>
 </head>
@@ -32,23 +27,24 @@ nav button[aria-pressed=true]{background:#F0D6A0;color:#0A110F;font-weight:700}
 <div id="lista"></div>
 <a class="voltar" href="./">← Voltar para a agenda</a>
 </main>
-<script src="config.js?v=15"></script>
+<script src="config.js?v=16"></script>
+<script src="comunicado.js?v=2"></script>
 <script>
 (() => {
   const el = (t, txt) => { const e = document.createElement(t); if (txt) e.textContent = txt; return e; };
-  const todos = window.MARD_CONFIG.COMUNICADOS || [], lista = document.getElementById("lista"), nav = document.getElementById("dias");
+  const CFG = window.MARD_CONFIG, lista = document.getElementById("lista"), nav = document.getElementById("dias");
   const DIAS = [["2026-12-27", "Dom"], ["2026-12-28", "Seg"], ["2026-12-29", "Ter"], ["2026-12-30", "Qua"], ["2026-12-31", "Qui"]];
   const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
-  const mostrar = dia => {
-    [...nav.children].forEach(b => b.setAttribute("aria-pressed", b.value === dia)); lista.replaceChildren();
-    todos.filter(m => m.dia === dia).forEach(m => {
-      const c = el("section"), l = el("div"); c.append(el("h2", m.titulo), el("p", m.texto));
-      (m.links || []).forEach(([t, u]) => { const a = el("a", t); a.href = u; l.appendChild(a); }); c.appendChild(l); lista.appendChild(c);
-    });
-    if (!lista.children.length) lista.appendChild(el("p", "Nenhum comunicado para este dia ainda."));
+  let dia = DIAS.some(d => d[0] === hoje) ? hoje : DIAS[0][0], aulas = null, falha = false;
+  const mostrar = () => {
+    [...nav.children].forEach(b => b.setAttribute("aria-pressed", b.value === dia));
+    if (!aulas) { lista.replaceChildren(el("p", falha ? "Não foi possível carregar. Atualize a página." : "Carregando…")); return; }
+    const cs = window.comunicadoDoDia(aulas, dia); lista.replaceChildren(...(cs.length ? cs : [el("p", "Nenhum comunicado para este dia.")]));
   };
-  DIAS.forEach(([d, s]) => { const b = el("button", d.slice(8) + " " + s); b.type = "button"; b.value = d; b.onclick = () => mostrar(d); nav.appendChild(b); });
-  mostrar(DIAS.some(d => d[0] === hoje) ? hoje : DIAS[0][0]);
+  DIAS.forEach(([d, s]) => { const b = el("button", d.slice(8) + " " + s); b.type = "button"; b.value = d; b.onclick = () => { dia = d; mostrar(); }; nav.appendChild(b); });
+  mostrar();
+  fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/professor_grade`, { method: "POST", headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_codigo: CFG.CODIGO_PROFESSORES }) })
+    .then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(j => { aulas = j.aulas; mostrar(); }).catch(() => { falha = true; mostrar(); });
 })();
 </script>
 </body>
