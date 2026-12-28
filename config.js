@@ -62,14 +62,6 @@ window.MARD_CONFIG = {
   // Recados extras, além do que sai da grade: { dia: "2026-12-28", titulo: "...", texto: "...", links: [] }
   COMUNICADOS: [],
   PROGRAMACAO: [
-    { dia: "27/12", ini: "10:00", fim: "12:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "27/12", ini: "14:00", fim: "16:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "28/12", ini: "10:00", fim: "12:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "28/12", ini: "14:00", fim: "16:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "29/12", ini: "10:00", fim: "12:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "29/12", ini: "14:00", fim: "16:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "30/12", ini: "10:00", fim: "12:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
-    { dia: "30/12", ini: "14:00", fim: "16:00", nome: "Academia", cat: "Treinos", local: "Beach Club", situacao: "Em breve", emoji: "🏋️" },
     { dia: "27/12", ini: "18:00", fim: "22:00", nome: "Sunset no Beach Club", cat: "Experiências", local: "Beach Club", situacao: "Sem reserva", emoji: "🌅" },
     { dia: "28/12", ini: "10:00", fim: "12:00", nome: "Mini torneio de Beach Tennis", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },
     { dia: "28/12", ini: "14:00", fim: "16:00", nome: "Mini torneio de Futevôlei", cat: "Mini campeonato", local: "Beach Club", situacao: "Inscrições em breve", emoji: "🏆" },

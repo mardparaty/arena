@@ -54,7 +54,7 @@ Guia para quem for continuar o trabalho, pessoa ou Claude.
 - Aulas abre em "Por horário" (quadro) com foto do professor; "Por atividade" mostra os cartões. Um toque em + reserva quando há uma pessoa e não há opção a escolher (com "Desfazer"); senão abre a escolha.
 - Ingressos aparecem como emoji (🎟️ livre, ✅ usado). Carteira com contador no topo.
 - Perfil: nome, foto da galeria (miniatura de 192 px) e Instagram, visíveis só se a pessoa salvar. Depende de `supabase/22-atualiza-ao-entrar.sql`.
-- `config.js > PROGRAMACAO`: itens da planilha ainda sem reserva (capoeira, trekking, torneios, academia (abre com supabase/33), sunsets, 31/12 livre). Some sozinho quando a aula é mostrada no painel.
+- `config.js > PROGRAMACAO`: itens da planilha ainda sem reserva (capoeira, trekking, torneios, sunsets, 31/12 livre). Some sozinho quando a aula é mostrada no painel.
 
 ## Desenho atual (24/12, referência Luma no Behance)
 - Telas: Início (claro), Programa (cartões com luz por atividade, ou horários), tela da atividade, Minha agenda, Carteira; Perfil pelo avatar. Fonte Urbanist. Cores de Paraty (preto de mata, papel, areia).
