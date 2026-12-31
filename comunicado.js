@@ -29,11 +29,15 @@
   const resumo = lista => { const n = porAtividade(lista).map(x => x[0]); return n.length > 3 ? `${n.slice(0, 3).join(", ")} e mais ${n.length - 3}` : n.join(", "); };
 
   window.comunicadoDoDia = (aulas, dia, opcoes = {}) => {
-    const doDia = (aulas || []).filter(a => diaDe(a.inicio) === dia).sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
+    const todas = (aulas || []).filter(a => diaDe(a.inicio) === dia).sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
+    const aldeia = todas.filter(a => /trekking|tribo/i.test(a.atividade)), doDia = todas.filter(a => !aldeia.includes(a)); // a visita à aldeia tem cartão próprio
     const onde = re => doDia.filter(a => re.test(a.local || ""));
     const cach = onde(/cachoeira/i), beach = onde(/beach club|arena bodytech|praia|areia/i), pousada = onde(/pousada jabaquara/i), outros = doDia.filter(a => !cach.includes(a) && !beach.includes(a) && !pousada.includes(a));
     const out = [];
     ((window.MARD_CONFIG || {}).COMUNICADOS || []).filter(m => m.dia === dia).forEach(m => out.push(cartao("📢 " + m.titulo, "Toque para ler", [], [m.texto], m.links || [])));
+    if (aldeia.length) out.push(cartao("🌿 Aldeia Itaxim Guarani", `Trekking das Tribos · ${hora(aldeia[0].inicio)}, encontro na aldeia`, [["Encontro direto na aldeia", hora(aldeia[0].inicio)], ["Distância do Beach Club", "Cerca de 17 km, 30 min de carro"]],
+      ["É uma visita a um local de cultura indígena.", "Estrada de Paraty-Mirim, Paraty, RJ, 23970-000", "O encontro é lá mesmo. Observe o tempo de trajeto e saia com folga para chegar no horário."],
+      [["Ver mapa até a aldeia", mapa("Aldeia Itaxim Guarani M'Biá Paraty Mirim")], ["Grupo de transfer", CARONAS]]));
     if (cach.length) out.push(cartao("💧 Cachoeira das Sete Quedas", resumo(cach), porAtividade(cach),
       ["Estrada da Pedra Branca, Paraty, RJ, 23970-000", "Saia cedo. Tem trecho de terra: vá com calma e, de preferência, de carro alto.", "Leve água, toalha, repelente e calçado que não escorregue.", "Em caso de chuva ou mau tempo, a aula pode ser cancelada ou remarcada."],
       [["Ver mapa até a cachoeira", mapa("Cachoeira das Sete Quedas Paraty")], ["Grupo de caronas", CARONAS], ...(dia === "2026-12-27" && !opcoes.semCartaz ? [["Ver o cartaz", "cachoeira.html"]] : [])]));
